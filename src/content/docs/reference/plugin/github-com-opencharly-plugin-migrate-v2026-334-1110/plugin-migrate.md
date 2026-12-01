@@ -141,4 +141,4 @@ The CUE schema below is the authoritative grammar for this plugin's input. It is
 
 ---
 
-See also the [candy reference](/reference/candy/github-com-opencharly-plugin-migrate-v2026-332-0323/plugin-migrate/) for this candy's install surface.
+See also the [candy reference](/reference/candy/github-com-opencharly-plugin-migrate-v2026-334-1110/plugin-migrate/) for this candy's install surface.
