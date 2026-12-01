@@ -53,4 +53,4 @@ The CUE schema below is the authoritative grammar for this plugin's input. It is
 
 ---
 
-See also the [candy reference](/reference/candy/github-com-opencharly-plugin-example-builder-v2026-272-0107/plugin-example-builder/) for this candy's install surface.
+See also the [candy reference](/reference/candy/github-com-opencharly-plugin-example-builder-v2026-334-1027/plugin-example-builder/) for this candy's install surface.

@@ -16,3 +16,4 @@ This box composes:
 
 - `@github.com/opencharly/layer-supervisord:v2026.271.1817`
 - `@github.com/opencharly/pod-web-layer:v2026.274.0635`
+- `check-enc-volumes`

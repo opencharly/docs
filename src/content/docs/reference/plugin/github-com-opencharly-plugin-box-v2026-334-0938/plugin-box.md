@@ -102,4 +102,4 @@ The CUE schema below is the authoritative grammar for this plugin's input. It is
 
 ---
 
-See also the [candy reference](/reference/candy/github-com-opencharly-plugin-box-v2026-331-0902/plugin-box/) for this candy's install surface.
+See also the [candy reference](/reference/candy/github-com-opencharly-plugin-box-v2026-334-0938/plugin-box/) for this candy's install surface.

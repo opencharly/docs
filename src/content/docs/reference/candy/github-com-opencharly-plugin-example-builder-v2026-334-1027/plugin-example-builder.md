@@ -7,8 +7,8 @@ description: "Reference OUT-OF-TREE charly plugin proving the BUILD-TIME plugin-
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-example-builder:v2026.272.0107` |
-| **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-example-builder-v2026-272-0107/plugin-example-builder/) |
+| **Repo** | `box/github.com/opencharly/plugin-example-builder:v2026.334.1027` |
+| **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-example-builder-v2026-334-1027/plugin-example-builder/) |
 
 Reference OUT-OF-TREE charly plugin proving the BUILD-TIME plugin-execution
 BUILDER leg — a standalone Go module (go.mod + main.go) serving the

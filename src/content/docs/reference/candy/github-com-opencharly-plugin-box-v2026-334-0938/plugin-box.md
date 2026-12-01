@@ -7,8 +7,8 @@ description: "The build-mode `charly box …` verb HANDLERS relocated into a COM
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-box:v2026.331.0902` |
-| **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-box-v2026-331-0902/plugin-box/) |
+| **Repo** | `box/github.com/opencharly/plugin-box:v2026.334.0938` |
+| **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-box-v2026-334-0938/plugin-box/) |
 
 The build-mode `charly box …` verb HANDLERS relocated into a COMPILED-IN command plugin
 candy (P15, K5). `charly box` is a SHARED command group whose subcommands have different
