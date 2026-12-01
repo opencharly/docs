@@ -61,7 +61,7 @@ permissions:
 # a gitlink by nature and needs no record here.
 env:
   CHARLY_REPO: https://github.com/opencharly/charly.git
-  CHARLY_PIN: a3e24e9108821e44abad090fae5911a5d6ad618f
+  CHARLY_PIN: f883c7ac927cfa880fe4152e86f2c4649beca264
   UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
   UMBRELLA_PIN: ab6b2fde5784db8c3c9289fdd342bf64af979568
 
@@ -230,7 +230,7 @@ jobs:
       # actually compiles here, rather than keying its cache on /tmp/charly.
       - name: Fetch the pinned docs generator
         timeout-minutes: 10
-        run: git clone --depth 1 --branch v2026.328.0705 https://github.com/opencharly/plugin-docs.git .docs-generator
+        run: git clone --depth 1 --branch v2026.335.1800 https://github.com/opencharly/plugin-docs.git .docs-generator
 
       - uses: actions/setup-go@v7
         timeout-minutes: 10

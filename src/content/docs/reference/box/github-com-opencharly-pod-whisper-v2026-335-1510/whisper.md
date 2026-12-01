@@ -7,8 +7,8 @@ description: "OpenAI-compatible Whisper speech-to-text on the CachyOS (x86_64_v3
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/distro-cachyos:v2026.330.1852` |
-| **Base** | `cachyos` |
+| **Repo** | `box/github.com/opencharly/pod-whisper:v2026.335.1510` |
+| **Base** | `cachyos.cachyos` |
 
 OpenAI-compatible Whisper speech-to-text on the CachyOS (x86_64_v3) base.
 The candy is the only thing this image exists to run — no dbus, no charly CLI —
@@ -21,3 +21,4 @@ user's home so a bound deployment uses it.
 This box composes:
 
 - `@github.com/opencharly/layer-whisper:v2026.325.1751`
+- `@github.com/opencharly/layer-supervisord:v2026.330.2000`
