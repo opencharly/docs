@@ -16,10 +16,10 @@ hero:
   tagline: "The Agentic DevOps Factory for you and your agents."
   actions:
     - text: Get started
-      link: /start/install/
+      link: /dock/install/
       icon: right-arrow
     - text: Quickstart
-      link: /start/quickstart/
+      link: /dock/quickstart/
       variant: minimal
     - text: View on GitHub
       link: https://github.com/opencharly/charly
@@ -38,7 +38,7 @@ it — and hands the whole loop to your agents through the same CLI you use.
 
 ---
 
-## What charly can do
+## What the factory makes
 
 - **One recipe, six destinations.** The same candy list deploys to `pod`, `vm`, `local`,
   `kubernetes`, `kindcluster` and `kubevirt`. Moving a deploy is a keyword change, not a
@@ -140,7 +140,7 @@ sudo apk update && sudo apk add charly
 On arm64, replace `amd64` with `arm64` in the repository URLs. Each package comes in three
 variants — `charly` (the everyday set), `charly-full` (adds GPU udev rules and the preemption
 arbiter) and `charly-minimal` (doctor, clean, settings). There is also an OpenWrt feed;
-[all install options →](/start/install/)
+[all install options →](/dock/install/)
 
 Check the install:
 
@@ -151,7 +151,7 @@ charly doctor
 
 ---
 
-## See it in 60 seconds
+## Your first run in 60 seconds
 
 `--repo` reads any published project without cloning it. This is `box/tutorial-shell/charly.yml`
 from [`opencharly/distro-fedora`](https://github.com/opencharly/distro-fedora) (its description omitted):
@@ -211,7 +211,7 @@ booted and the candies are installed into the guest over SSH, `kubernetes:` emit
 
 ---
 
-## Bring the pain forward
+## The line: build → run → deploy → evaluate
 
 The oldest trick in DevOps: do the hard, risky part of shipping — the deploy, the integration, the
 teardown — early and often, on a system built to be destroyed, so it is routine by the time it
@@ -232,7 +232,7 @@ otherwise have met in production.
 
 ---
 
-## Built for agents
+## Built for you and your agents
 
 **A box is an artifact; a candybox is a process.** A box is deliberately generous — full shell,
 package manager, everything. The isolation is a property of the *running* container or VM: the
@@ -260,7 +260,7 @@ provides it and wire in yours — charly does not care what provides a concern, 
 plan is satisfied.
 
 ```yaml
-# everything — compose the kitchen sink
+# everything — compose every candy
 dev-box:
     candy:
         base: fedora
@@ -367,7 +367,7 @@ directly against the engine.
 | **install plan** | the target-neutral form of what a deploy installs, realised by each substrate |
 | **check bed** | a `disposable: true` deploy — built to be destroyed, so charly may test it unattended |
 
-The full glossary: [the words](/concepts/00-vocabulary/).
+The full glossary: [the words](/drawing-office/the-words/).
 
 ---
 
@@ -394,11 +394,11 @@ has the full development model.
 
 | You want | Go to |
 |---|---|
-| to build your first thing | [Quickstart](/start/quickstart/) → [Authoring a candy](/guides/authoring-a-candy/) |
-| the ideas, in order, with runnable examples | [The concepts tour](/concepts/01-the-box-is-the-boundary/) |
-| every command and flag | [The charly CLI](/guides/the-cli/) + the [CLI reference](/reference/cli/agent/) |
+| to build your first thing | [Quickstart](/dock/quickstart/) → [Authoring a candy](/forge/authoring-a-candy/) |
+| the ideas, camera by camera, with runnable examples | [The monitor wall](/), from the [loading dock](/dock/) to the [machine shop](/machine-shop/) |
+| every command and flag | [The charly CLI](/operator/the-cli/) + the [CLI reference](/reference/cli/agent/) |
 | "what implements `cdp:`?" | [Provider index](/reference/providers/) |
-| something is broken | [Troubleshooting](/guides/troubleshooting/) |
+| something is broken | [Troubleshooting](/inspection/troubleshooting/) |
 | who charly is | [Our soul](https://github.com/opencharly/opencharly/blob/main/SOUL.md) |
 | why the project looks like this | [The vision](https://github.com/opencharly/opencharly/blob/main/VISION.md) · [What it is reacting to](https://github.com/opencharly/opencharly/blob/main/GRIEVANCES.md) · [Liberation](https://github.com/opencharly/opencharly/blob/main/LIBERATION.md) |
 | to ask questions about the code | [DeepWiki](https://deepwiki.com/opencharly/charly) |
