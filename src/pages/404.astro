@@ -4,19 +4,34 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 <StarlightPage
   frontmatter={{
-    title: 'Page not found',
-    description: 'Find your way back to the OpenCharly documentation.',
+    title: 'No signal',
+    description: 'This feed is not on the OpenCharly monitor wall.',
     template: 'splash',
     editUrl: false,
     pagefind: false,
     hero: {
-      tagline: "This page may have moved. Let's get you back to the workshop.",
+      tagline: "This feed isn't on the wall. Let's get you back to the control room.",
       actions: [
-        { text: 'OpenCharly home', link: '/', icon: 'right-arrow' },
-        { text: 'Get started', link: '/start/install/', variant: 'minimal' },
+        { text: 'Control room', link: '/', icon: 'right-arrow' },
+        { text: 'Get started', link: '/dock/install/', variant: 'minimal' },
       ],
     },
   }}
 >
-  <p>Use <strong>Search OpenCharly</strong> above to find a command, recipe or guide.</p>
+  <div class="oc-feed oc-nosignal" aria-hidden="true">
+    <span class="oc-feed__hud oc-feed__hud--tl oc-hud"><span class="oc-led oc-rec"></span>CAM ?? · No signal</span>
+  </div>
+  <p>Use <strong>Search the plant</strong> above to find a command, recipe or guide.</p>
 </StarlightPage>
+
+<style>
+  .oc-nosignal {
+    aspect-ratio: 16 / 6;
+    max-width: 40rem;
+    margin-inline: auto;
+    background:
+      repeating-radial-gradient(circle at 17% 32%, #2a313b 0 1px, transparent 1px 3px),
+      repeating-radial-gradient(circle at 71% 63%, #3a4350 0 1px, transparent 1px 4px),
+      linear-gradient(90deg, #0a0c0f, #161a20 30%, #0a0c0f 55%, #1d222a 80%, #0a0c0f);
+  }
+</style>

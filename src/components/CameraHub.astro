@@ -1,0 +1,99 @@
+---
+// A camera's feed page: the monitor, what the camera watches, the spotlights it turns on, and the
+// recipe-card families on its part of the floor. Every list and count is read from src/cameras.mjs
+// and the content collection, so nothing here is typed twice or by hand.
+import { getCollection, getEntry } from 'astro:content';
+import { cameras, camNumber, isRecipeCard } from '../cameras.mjs';
+import Monitor from './Monitor.astro';
+
+interface Props { id: string }
+const camera = cameras.find((c) => c.id === Astro.props.id);
+if (!camera) throw new Error(`CameraHub: no camera '${Astro.props.id}' in src/cameras.mjs`);
+
+const spotlights = await Promise.all(
+  camera.spotlights.map(async (page) => {
+    const entry = await getEntry('docs', `${camera.id}/${page}`);
+    if (!entry) throw new Error(`CameraHub: camera '${camera.id}' names spotlight '${page}', which has no page`);
+    return { href: `/${camera.id}/${page}/`, title: entry.data.title, description: entry.data.description };
+  }),
+);
+
+const recipes = await getCollection('docs', (e) => isRecipeCard(e.id));
+const families = camera.recipes.map((dir) => {
+  const cards = recipes.filter((e) => e.id.startsWith(`recipes/${dir}/`)).sort((a, b) => a.id.localeCompare(b.id));
+  return { dir, count: cards.length, href: `/${cards[0].id}/` };
+});
+const cardTotal = families.reduce((n, f) => n + f.count, 0);
+---
+
+<section class="oc-hub" style={`--led: var(--oc-family-${camera.family})`}>
+  <div class="oc-hub__top">
+    <Monitor camera={camera} />
+    <dl class="oc-hub__telemetry oc-hud">
+      <div><dt>Camera</dt><dd>CAM {camNumber(camera)}</dd></div>
+      <div><dt>Spotlights</dt><dd>{spotlights.length}</dd></div>
+      <div><dt>Recipe cards</dt><dd>{cardTotal}</dd></div>
+      <div><dt>Status</dt><dd><span class="oc-led oc-led--pulse" aria-hidden="true"></span> Live</dd></div>
+    </dl>
+  </div>
+  <p class="oc-hub__watches">{camera.watches}</p>
+
+  {spotlights.length > 0 && (
+    <>
+      <h2 class="oc-hub__h">Spotlights</h2>
+      <ul class="oc-hub__spots">
+        {spotlights.map((s, i) => (
+          <li>
+            <a href={s.href}>
+              <span class="oc-hud oc-hub__idx">{camNumber(camera)}.{String(i + 1).padStart(2, '0')}</span>
+              <strong>{s.title}</strong>
+              {s.description && <span class="oc-hub__desc">{s.description}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2 class="oc-hub__h">Recipe cards on this floor</h2>
+  <ul class="oc-hub__families">
+    {families.map((f) => (
+      <li><a href={f.href}><span class="oc-hud">{f.dir}</span><span class="oc-hub__count">{f.count}</span></a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .oc-hub { margin-top: 1.5rem; }
+  .oc-hub__top { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 50rem) { .oc-hub__top { grid-template-columns: minmax(0, 1fr) 11rem; } }
+  .oc-hub__telemetry { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0; }
+  @media (min-width: 50rem) { .oc-hub__telemetry { grid-template-columns: 1fr; } }
+  .oc-hub__telemetry div { padding: 0.55rem 0.7rem; border: 1px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); }
+  .oc-hub__telemetry dt { color: var(--sl-color-gray-3); font-size: 0.62rem; }
+  .oc-hub__telemetry dd { margin: 0.15rem 0 0; color: var(--sl-color-white); font-size: 1rem; letter-spacing: 0.04em; }
+  .oc-hub__watches { margin-top: 1.25rem; font-size: 1.15rem; line-height: 1.55; color: var(--sl-color-gray-1); }
+  .oc-hub__h { margin-top: 2.25rem !important; font-size: 1.35rem; }
+  .oc-hub__spots, .oc-hub__families { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+  .oc-hub__spots { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .oc-hub__families { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+  .oc-hub__spots li, .oc-hub__families li { margin: 0; }
+  .oc-hub__spots a, .oc-hub__families a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--oc-radius);
+    background: var(--oc-panel);
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .oc-hub__families a { flex-direction: row; justify-content: space-between; align-items: center; }
+  .oc-hub__spots a:hover, .oc-hub__families a:hover { border-color: var(--led); }
+  .oc-hub__idx { color: var(--led); font-size: 0.65rem; }
+  .oc-hub__desc { color: var(--sl-color-gray-3); font-size: 0.88rem; line-height: 1.5; }
+  .oc-hub__count { font-family: var(--oc-font-hud); color: var(--sl-color-gray-3); font-variant-numeric: tabular-nums; }
+</style>

@@ -1,0 +1,34 @@
+---
+// One camera monitor: a black screen in a steel bezel, with the camera's original family artwork
+// centred at its NATIVE size (STYLE.md: the crops are small reference-board pixels and are never
+// enlarged). Used by the control-room wall and by every camera's feed page.
+import { camNumber } from '../cameras.mjs';
+
+interface Props {
+  camera: { id: string; name: string; family: string };
+  href?: string;
+  compact?: boolean;
+}
+const { camera, href, compact = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const width = camera.family === 'packaging' ? 184 : 190;
+---
+
+<Tag class:list={['oc-feed', 'oc-monitor', { 'oc-monitor--compact': compact }]} href={href} style={`--led: var(--oc-family-${camera.family})`}>
+  <img src={`/brand/${camera.family}.webp`} width={width} height="152" alt="" loading="lazy" decoding="async" />
+  <span class="oc-feed__hud oc-feed__hud--tl oc-hud"><span class="oc-led" aria-hidden="true"></span>CAM {camNumber(camera)}</span>
+  <span class="oc-feed__hud oc-feed__hud--tr oc-hud" aria-hidden="true"><span class="oc-led oc-led--pulse oc-rec"></span>REC</span>
+  <span class="oc-feed__hud oc-feed__hud--bl oc-hud">{camera.name}</span>
+</Tag>
+
+<style>
+  .oc-monitor {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(ellipse at center, #11151b 0%, #000 70%);
+  }
+  .oc-monitor > img { width: auto; max-width: min(190px, 70%); height: auto; }
+  .oc-monitor--compact .oc-feed__hud { font-size: 0.6rem; padding: 0.15rem 0.35rem; }
+  .oc-monitor--compact .oc-feed__hud--tr { display: none; }
+</style>

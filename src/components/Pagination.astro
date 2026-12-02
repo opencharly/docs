@@ -1,0 +1,41 @@
+---
+// Starlight's prev/next, plus the camera switcher: from any page a camera watches, step to the
+// neighbouring cameras on the wall (src/cameras.mjs order). The control room closes the loop.
+import Default from '@astrojs/starlight/components/Pagination.astro';
+import { cameras, cameraFor, camNumber } from '../cameras.mjs';
+
+const camera = cameraFor(Astro.locals.starlightRoute.id);
+const at = camera ? cameras.indexOf(camera) : -1;
+const feed = (c) => (c ? { href: `/${c.id}/`, label: `CAM ${camNumber(c)} · ${c.name}`, led: `var(--oc-family-${c.family})` } : { href: '/', label: 'Control room', led: 'var(--oc-status)' });
+const prev = at >= 0 ? feed(cameras[at - 1]) : null;
+const next = at >= 0 ? feed(cameras[at + 1]) : null;
+---
+
+<Default />
+{
+  camera && (
+    <nav class="oc-switcher oc-hud" aria-label="Switch camera">
+      <a href={prev.href} rel="prev" style={`--led: ${prev.led}`}><span aria-hidden="true">◀</span> <span class="oc-led" aria-hidden="true" /> {prev.label}</a>
+      <span class="oc-switcher__now" aria-current="location">CAM {camNumber(camera)}</span>
+      <a href={next.href} rel="next" style={`--led: ${next.led}`}>{next.label} <span class="oc-led" aria-hidden="true" /> <span aria-hidden="true">▶</span></a>
+    </nav>
+  )
+}
+
+<style>
+  .oc-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--oc-radius);
+    background: var(--oc-panel);
+  }
+  .oc-switcher a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--sl-color-gray-2); text-decoration: none; }
+  .oc-switcher a:hover { color: var(--oc-accent); }
+  .oc-switcher__now { color: var(--oc-accent); }
+</style>

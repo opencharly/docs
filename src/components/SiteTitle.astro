@@ -7,7 +7,11 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
   <span class="sr-only" translate="no">{siteTitle}</span>
 </a>
 <style>
-  .oc-brand { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .5rem; max-width: 100%; width: fit-content; background: #000; border: 1px solid #71532e; border-radius: .5rem; text-decoration: none; }
+  /* A steel plaque: the crown and wordmark crops carry a black ground, so the plaque is black
+     inside in both shifts — framed, never re-coloured. */
+  .oc-brand { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .55rem; max-width: 100%; width: fit-content; background: #000; border: 1px solid var(--oc-steel-500); border-radius: var(--oc-radius); text-decoration: none; }
+  .oc-brand::after { content: ''; position: absolute; top: -1px; right: -1px; width: .55rem; height: .55rem; border-top: 2px solid var(--oc-accent); border-right: 2px solid var(--oc-accent); border-top-right-radius: var(--oc-radius); }
+  .oc-brand:hover { border-color: var(--oc-accent); }
   .oc-crown { width: 2.4rem; height: 2rem; object-fit: contain; }
   .oc-wordmark { width: 10rem; height: auto; min-width: 0; }
   @media (max-width: 24rem) { .oc-wordmark { width: 7.5rem; } .oc-crown { width: 1.9rem; height: 1.75rem; } }

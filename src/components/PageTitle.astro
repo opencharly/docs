@@ -1,0 +1,41 @@
+---
+// The feed header: every page is a spotlight one camera turns on one thing (STYLE.md, "The camera
+// model"). The camera comes from src/cameras.mjs by route, so generated recipe cards and reference
+// pages carry it too. The title itself is Starlight's, unchanged.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { cameraFor, camNumber } from '../cameras.mjs';
+
+const { id } = Astro.locals.starlightRoute;
+const camera = cameraFor(id);
+const isHub = camera && id === camera.id;
+const source = camera
+  ? { label: `CAM ${camNumber(camera)} · ${camera.name}`, href: `/${camera.id}/`, led: `var(--oc-family-${camera.family})` }
+  : id.startsWith('reference/') || id === 'recipes'
+    ? { label: 'Parts archive', href: null, led: 'var(--oc-steel-400)' }
+    : { label: 'Off-feed', href: null, led: 'var(--oc-steel-400)' };
+---
+
+<div class="oc-spotlight">
+  <p class="oc-feedbar oc-hud" style={`--led: ${source.led}`}>
+    <span class="oc-led" aria-hidden="true"></span>
+    {source.href ? <a href={source.href}>{source.label}</a> : <span>{source.label}</span>}
+    <span class="oc-feedbar__sep" aria-hidden="true">›</span>
+    <span class="oc-feedbar__mode">{isHub ? 'Camera feed' : 'Spotlight'}</span>
+  </p>
+  <Default />
+</div>
+
+<style>
+  .oc-feedbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--sl-color-gray-3);
+  }
+  .oc-feedbar a { color: var(--sl-color-gray-2); text-decoration: none; }
+  .oc-feedbar a:hover { color: var(--oc-accent); }
+  .oc-feedbar__sep { color: var(--sl-color-gray-4); }
+  .oc-feedbar__mode { color: var(--oc-accent); }
+</style>
