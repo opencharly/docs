@@ -230,7 +230,7 @@ jobs:
       # actually compiles here, rather than keying its cache on /tmp/charly.
       - name: Fetch the pinned docs generator
         timeout-minutes: 10
-        run: git clone --depth 1 --branch v2026.335.1800 https://github.com/opencharly/plugin-docs.git .docs-generator
+        run: git clone --depth 1 --branch v2026.336.1223 https://github.com/opencharly/plugin-docs.git .docs-generator
 
       - uses: actions/setup-go@v7
         timeout-minutes: 10
