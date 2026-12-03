@@ -65,15 +65,6 @@ SigLevel = Required
 sudo pacman -Sy charly
 ```
 
-### Alpine
-
-```bash
-sudo wget -O /etc/apk/keys/charly.rsa.pub https://opencharly.github.io/charly-alpine/charly.rsa.pub
-echo "https://opencharly.github.io/charly-alpine/amd64" | sudo tee -a /etc/apk/repositories
-sudo apk update
-sudo apk add charly
-```
-
 ### Variants
 
 Each repository carries three packages:
@@ -83,9 +74,6 @@ Each repository carries three packages:
 | `charly` | the everyday set: secrets, feature, vm, doctor, clean, settings, candy, mcp, review, pipeline |
 | `charly-full` | the everyday set plus GPU udev rules and the preemption arbiter |
 | `charly-minimal` | doctor, clean, settings |
-
-There is also an [OpenWrt feed](https://github.com/opencharly/charly-openwrt) — the binary installs
-and runs there, but OpenWrt carries no podman or libvirt.
 
 ### Check the install
 

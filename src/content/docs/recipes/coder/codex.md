@@ -32,7 +32,6 @@ my-box:
 ## Related Candies
 - [`/charly-coder:nodejs`](/recipes/coder/nodejs/) — Required Node.js runtime parent dependency
 - [`/charly-coder:claude-code`](/recipes/coder/claude-code/) — Sibling AI coding agent CLI bundled in same metalayers
-- [`/charly-coder:gemini`](/recipes/coder/gemini/) — Sibling Google Gemini CLI bundled alongside
 
 ## Related Commands
 - [`/charly-build:build`](/recipes/build/build/) — Builds the candy (npm global install via package.json)

@@ -239,7 +239,7 @@ openwebui:
 
 - [`/charly-languages:python`](/recipes/languages/python/) -- Python runtime dependency
 - [`/charly-infrastructure:supervisord`](/recipes/infrastructure/supervisord/) -- process manager dependency
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) -- alternative AI agent with similar MCP/LLM auto-config pattern
+- [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) -- alternative AI agent with similar MCP/LLM auto-config pattern
 
 ## Related Commands
 
@@ -252,7 +252,7 @@ openwebui:
 
 - [`/charly-openwebui:openwebui`](/recipes/openwebui/openwebui/) -- the deployed box
 - [`/charly-ollama:ollama`](/recipes/ollama/ollama/) -- deploy alongside for local LLM inference
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) -- alternative AI frontend (CLI-based agent vs web UI)
+- [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) -- alternative AI frontend (CLI-based agent vs web UI)
 
 ## When to Use This Skill
 

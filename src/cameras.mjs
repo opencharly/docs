@@ -73,7 +73,7 @@ export const cameras = [
     id: 'media-room', name: 'Media room', family: 'media',
     watches: 'Desktops, streams, speech and images — the boxes people look at and listen to.',
     spotlights: [],
-    recipes: ['comfyui', 'immich', 'punktfunk', 'qwen3-tts', 'selkies'],
+    recipes: ['comfyui', 'immich', 'qwen3-tts', 'selkies'],
   },
 ];
 

@@ -49,10 +49,9 @@ with no `--privileged` and no added capabilities; the walls are the container's,
 layer's.
 
 Scale that up and nothing about the model changes, only the contents. The
-[`arch-coder`](/recipes/coder/arch-coder/) box carries roughly thirty candies — five AI coding
-CLIs, language runtimes, DevOps tooling — and still runs at uid 1000 with the same absence of a
-command allowlist. It also runs *nested* rootless containers and rootless libvirt VMs inside
-itself, without additive capabilities.
+[`charly-arch`](/recipes/coder/charly-arch/) box carries the full charly toolchain, the GitHub CLI,
+Go and the GPU stack, and still runs at uid 1000 with the same absence of a command allowlist. It
+also runs *nested* rootless containers inside itself, without additive capabilities.
 
 ## See also
 

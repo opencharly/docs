@@ -139,8 +139,7 @@ my-polyglot:
 
 ## Used In Boxes
 
-- [`/charly-coder:arch-coder`](/recipes/coder/arch-coder/) — pacman-based sibling.
-- the now-retired deb-based siblings — they consumed the dotnet-install.sh plan step.
+- [`/charly-coder:cachyos-coder-tools`](/recipes/coder/cachyos-coder-tools/) — the CachyOS coder-tools box (distro-cachyos) composes this candy.
 
 ## Related Candies
 

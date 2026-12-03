@@ -34,8 +34,6 @@ my-box:
 ## Related Skills
 
 - [`/charly-automation:tmux`](/recipes/automation/tmux/) — Typed persistent terminals, safe input, snapshots, transcripts, and agent runtimes
-- [`/charly-hermes:hermes-full-layer`](/recipes/hermes/hermes-full-layer/) — the metalayer that includes this
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) — a primary consumer
 - [`/charly-core:shell`](/recipes/core/shell/) — interactive container shell (often wrapped in tmux)
 - [`/charly-image:layer`](/recipes/image/layer/) — candy authoring
 - [`/charly-check:check`](/recipes/check/check/) — declarative testing framework (this candy tests `/usr/bin/tmux -V`)

@@ -82,7 +82,6 @@ my-box:
 ## Used In Boxes
 
 - [`/charly-coder:charly-arch`](/recipes/coder/charly-arch/), [`/charly-distros:charly-fedora`](/recipes/distros/charly-fedora/) — power-user boxes that compose gh explicitly
-- Any box composing `hermes-full`
 
 ## Related Candies
 

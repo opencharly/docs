@@ -31,7 +31,7 @@ my-box:
 
 ## Related Candies
 - [`/charly-coder:nodejs`](/recipes/coder/nodejs/) — runtime dependency
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) — companion social/messaging agent
+- [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) — companion social/messaging agent
 
 ## Related Commands
 - [`/charly-core:shell`](/recipes/core/shell/) — run xurl inside the container
