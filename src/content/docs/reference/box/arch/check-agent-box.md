@@ -17,7 +17,7 @@ Disposable support image for the complete agent-control R10 bed. It contains the
 This box composes:
 
 - `@github.com/opencharly/layer-gh:v2026.328.0725`
-- `@github.com/opencharly/layer-charly:v2026.328.0806`
+- `@github.com/opencharly/layer-charly:v2026.336.1912`
 - `@github.com/opencharly/plugin-agent/candy/plugin-agent:v2026.314.1057`
 - `@github.com/opencharly/plugin-agent-pi/candy/plugin-agent-pi:v2026.314.0735`
 - `@github.com/opencharly/plugin-tmux/candy/plugin-tmux:v2026.322.2147`

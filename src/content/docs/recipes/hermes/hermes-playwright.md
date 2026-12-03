@@ -36,7 +36,7 @@ charly config hermes-playwright -e OLLAMA_API_KEY=your-key   # or OPENROUTER_API
 charly start hermes-playwright
 ```
 
-The hermes entrypoint performs single-phase, first-start-only auto-configuration of LLM providers and MCP servers from env vars. See [`/charly-hermes:hermes`](/recipes/hermes/hermes/) for full provider configuration and MCP auto-discovery details.
+The hermes entrypoint performs single-phase, first-start-only auto-configuration of LLM providers and MCP servers from env vars. See [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) for full provider configuration and MCP auto-discovery details.
 
 ## Playwright Usage
 
@@ -61,7 +61,7 @@ charly shell hermes-playwright -c "npx playwright --version"
 
 ## Key Candies
 
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) -- core agent (inherited)
+- [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) -- core agent (inherited)
 - [`/charly-hermes:hermes-playwright`](/recipes/hermes/hermes-playwright/) -- Playwright + Chromium + system deps
 
 ## Fedora Compatibility Note
@@ -71,10 +71,6 @@ Playwright's `--with-deps` flag does not support Fedora (falls back to Ubuntu's 
 2. Installing only the browser binary via `npx playwright install chromium` in `task:`
 
 The `PLAYWRIGHT_BROWSERS_PATH=/tmp/.cache/ms-playwright` env var is set automatically.
-
-## Related Boxes
-
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) -- full-featured standalone hermes (no browser, uses cross-container CDP)
 
 ## Verification
 

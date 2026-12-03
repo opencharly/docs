@@ -38,7 +38,6 @@ my-box:
 
 ## Related Candies
 - [`/charly-coder:golang`](/recipes/coder/golang/) — required Go toolchain dependency
-- [`/charly-tools:gogcli`](/recipes/tools/gogcli/) — sibling Google API CLI
 
 ## Related Commands
 - [`/charly-build:secrets`](/recipes/build/secrets/) — provision Google Places API key for the CLI

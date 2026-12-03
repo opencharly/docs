@@ -61,7 +61,7 @@ permissions:
 # a gitlink by nature and needs no record here.
 env:
   CHARLY_REPO: https://github.com/opencharly/charly.git
-  CHARLY_PIN: 3b74db36f4bc6dc002e7c4a8630ff4e40b39acda
+  CHARLY_PIN: bd39c265bcba66987ccdbf999fad974703a60c09
   UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
   UMBRELLA_PIN: ab6b2fde5784db8c3c9289fdd342bf64af979568
 

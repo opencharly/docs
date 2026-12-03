@@ -102,11 +102,10 @@ Same file format, same validation, same acceptance plan as any other candy. See
 [authoring a plugin](/machine-shop/authoring-a-plugin/) for the full model.
 
 :::tip[Yes, it comes fully equipped]
-The catalog does not stop at the three-layer box above. At the other end of the spectrum sit the
-**fully equipped dev box** — [`arch-coder`](/recipes/coder/arch-coder/) — around thirty candies:
-five AI coding CLIs, every language runtime, the DevOps tooling, nested containers, rootless
-VMs. Same recipe format as the small box above. (The Fedora, Debian and Ubuntu coder siblings
-were retired.)
+The catalog does not stop at the three-layer box above. At the other end of the spectrum sits the
+**fully equipped workstation** — [`charly-cachyos`](/recipes/local/charly-cachyos/) — around thirty
+candies: the AI coding CLIs, the Go/Rust/Node/Python runtimes, the DevOps and container tooling,
+VS Code and Chrome, applied to a CachyOS host. Same recipe format as the small box above.
 :::
 
 ## See also

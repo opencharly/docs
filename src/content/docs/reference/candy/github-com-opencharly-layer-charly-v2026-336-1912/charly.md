@@ -7,7 +7,7 @@ description: "The full charly toolchain on a deployment — the on-PATH charly C
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/layer-charly:v2026.281.2113` |
+| **Repo** | `box/github.com/opencharly/layer-charly:v2026.336.1912` |
 
 The full charly toolchain on a deployment — the on-PATH charly CLI plus its composed VM / encrypted-storage / console-relay stack.
 Full charly toolchain — the CLI binary + the VM stack (virtualization),

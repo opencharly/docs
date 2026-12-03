@@ -7,7 +7,7 @@ description: "A dedicated page for every candy, box, verb and subsystem — the 
 
 Every candy, box, verb and subsystem in OpenCharly ships a **recipe card**: the vocabulary the compiler runs on, and what an agent loads as a skill. Each card is a dedicated page describing what the thing does, how it is made, and how it should behave — the same cards an agent loads while working on the project, published here unchanged.
 
-283 cards across 44 plugins, in four groups.
+267 cards across 43 plugins, in four groups.
 
 ## Commands — runtime CLI verbs
 
@@ -91,11 +91,9 @@ Live-container evaluation and probe verbs — `charly check` orchestrator + per-
 - [clawsweeper-review](/recipes/check/clawsweeper-review/)
 - [console-automation](/recipes/check/console-automation/)
 - [crabbox](/recipes/check/crabbox/)
-- [cua](/recipes/check/cua/)
 - [dbus](/recipes/check/dbus/)
 - [libvirt](/recipes/check/libvirt/)
 - [openclaw-cmd](/recipes/check/openclaw-cmd/)
-- [punktfunk](/recipes/check/punktfunk/)
 - [quickshell](/recipes/check/quickshell/)
 - [record](/recipes/check/record/)
 - [spice](/recipes/check/spice/)
@@ -227,9 +225,8 @@ Self-contained skills for the Ostris AI Toolkit diffusion-training pod: the GUI/
 
 ### charly-coder
 
-Self-contained skills + MCP wiring for charly coder/dev images (arch-coder, debian-coder, fedora-coder, ubuntu-coder, charly-arch).
+Self-contained skills + MCP wiring for charly coder/dev images (charly-arch).
 
-- [arch-coder](/recipes/coder/arch-coder/)
 - [asciinema](/recipes/coder/asciinema/)
 - [build-toolchain](/recipes/coder/build-toolchain/)
 - [cachyos-coder-tools](/recipes/coder/cachyos-coder-tools/)
@@ -241,8 +238,6 @@ Self-contained skills + MCP wiring for charly coder/dev images (arch-coder, debi
 - [devops-tools](/recipes/coder/devops-tools/)
 - [direnv](/recipes/coder/direnv/)
 - [docker-ce](/recipes/coder/docker-ce/)
-- [forgecode](/recipes/coder/forgecode/)
-- [gemini](/recipes/coder/gemini/)
 - [gh](/recipes/coder/gh/)
 - [github-actions](/recipes/coder/github-actions/)
 - [golang](/recipes/coder/golang/)
@@ -253,7 +248,6 @@ Self-contained skills + MCP wiring for charly coder/dev images (arch-coder, debi
 - [kubernetes-layer](/recipes/coder/kubernetes-layer/)
 - [language-runtimes](/recipes/coder/language-runtimes/)
 - [nodejs](/recipes/coder/nodejs/)
-- [oracle](/recipes/coder/oracle/)
 - [pre-commit](/recipes/coder/pre-commit/)
 - [rust](/recipes/coder/rust/)
 - [sshd](/recipes/coder/sshd/)
@@ -320,10 +314,8 @@ Base OS images and hardware runtime — arch, fedora, debian, ubuntu, aurora, ba
 
 ### charly-hermes
 
-Self-contained skills for the hermes agent image (hermes + hermes-playwright variants).
+Self-contained skills for the hermes agent candy and its hermes-playwright image.
 
-- [hermes](/recipes/hermes/hermes/)
-- [hermes-full-layer](/recipes/hermes/hermes-full-layer/)
 - [hermes-layer](/recipes/hermes/hermes-layer/)
 - [hermes-playwright](/recipes/hermes/hermes-playwright/)
 - [hermes-playwright-layer](/recipes/hermes/hermes-playwright-layer/)
@@ -397,12 +389,6 @@ Self-contained skills for the openwebui chat-frontend image.
 - [openwebui-cli](/recipes/openwebui/openwebui-cli/)
 - [openwebui-layer](/recipes/openwebui/openwebui-layer/)
 
-### charly-punktfunk
-
-Self-contained skills for the punktfunk streaming-host image family (CachyOS base): the punktfunk/1 QUIC host daemon, its browser console and its plugin runner, installed from unom's signed pacman repo with a headless Sway compositor for the host to drive.
-
-- [punktfunk-host](/recipes/punktfunk/punktfunk-host/)
-
 ### charly-qdrant
 
 Self-contained skills for the Qdrant vector-search service family: the pinned static-musl service candy (REST 6333 / gRPC 6334, persistent storage, admin API-key auth from the credential store) and the `charly qdrant` management CLI plus the declarative `qdrant:` check verb.
@@ -433,7 +419,6 @@ Self-contained skills + MCP wiring for the selkies-desktop family (Wayland deskt
 - [libnotify](/recipes/selkies/libnotify/)
 - [pipewire](/recipes/selkies/pipewire/)
 - [sway](/recipes/selkies/sway/)
-- [wacli](/recipes/selkies/wacli/)
 - [wayvnc](/recipes/selkies/wayvnc/)
 - [xterm](/recipes/selkies/xterm/)
 
@@ -447,9 +432,8 @@ The Strata family — the inference-engine layer, its cachyos-based image, the `
 
 ### charly-tools
 
-CLI utilities and the charly binary deploy artifacts — ripgrep, himalaya, whisper, nano-pdf, summarize, ordercli, gogcli, sherpa-onnx, plus the `charly` binary deployment skill.
+CLI utilities and the charly binary deploy artifacts — ripgrep, whisper, nano-pdf, summarize, sherpa-onnx, plus the `charly` binary deployment skill.
 
-- [blogwatcher](/recipes/tools/blogwatcher/)
 - [charly](/recipes/tools/charly/)
 - [crabbox-cli](/recipes/tools/crabbox-cli/)
 - [cue](/recipes/tools/cue/)
@@ -459,16 +443,11 @@ CLI utilities and the charly binary deploy artifacts — ripgrep, himalaya, whis
 - [dsh-tui](/recipes/tools/dsh-tui/)
 - [generate-podcast](/recipes/tools/generate-podcast/)
 - [gifgrep](/recipes/tools/gifgrep/)
-- [gogcli](/recipes/tools/gogcli/)
 - [goplaces](/recipes/tools/goplaces/)
-- [himalaya](/recipes/tools/himalaya/)
 - [mcporter](/recipes/tools/mcporter/)
 - [nano-pdf](/recipes/tools/nano-pdf/)
-- [ordercli](/recipes/tools/ordercli/)
 - [ripgrep](/recipes/tools/ripgrep/)
-- [sag](/recipes/tools/sag/)
 - [sherpa-onnx](/recipes/tools/sherpa-onnx/)
-- [songsee](/recipes/tools/songsee/)
 - [summarize](/recipes/tools/summarize/)
 - [vscode](/recipes/tools/vscode/)
 - [whisper](/recipes/tools/whisper/)

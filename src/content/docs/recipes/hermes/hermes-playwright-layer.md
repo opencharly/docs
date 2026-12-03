@@ -72,7 +72,7 @@ hermes-playwright:
 
 ## Related Candies
 
-- [`/charly-hermes:hermes`](/recipes/hermes/hermes/) -- base hermes agent (required dependency)
+- [`/charly-hermes:hermes-layer`](/recipes/hermes/hermes-layer/) -- base hermes agent (required dependency)
 - [`/charly-selkies:chrome`](/recipes/selkies/chrome/) -- similar pattern for Chrome system deps
 - [`/charly-hermes:playwright-layer`](/recipes/hermes/playwright-layer/) -- OpenClaw's Playwright layer (npm only, no Chromium binary)
 
