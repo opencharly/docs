@@ -27,7 +27,7 @@ Canonical files:
   generated half.
 - `/charly-tools:docs-site` — the `docs-site` candy (the Astro toolchain) and the
   `check-docs` bed that builds and serves this site.
-- `/charly-internals:skills` — when the change touches the skill corpus this site
+- `/charly-internals:marketplace` — when the change touches the skill corpus this site
   publishes.
 
 ## Build / validate / test
