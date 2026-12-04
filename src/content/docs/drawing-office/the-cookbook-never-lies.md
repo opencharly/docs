@@ -25,7 +25,7 @@ wrong. Not "possibly out of date" — wrong, and corrected the same day. The rea
 the bed just ran.
 
 **Present tense only.** Documentation describes how things work *now*. What happened — past
-changes, retired names, completed migrations — lives in a dated changelog, never on a reference
+changes, retired names, completed migrations — lives in `git log`, never on a reference
 page. A page that narrates its own history is a page that will eventually describe something that
 no longer exists.
 
