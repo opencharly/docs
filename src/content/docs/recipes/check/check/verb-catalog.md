@@ -220,6 +220,21 @@ The routing table lives in `charly/checkrun.go` (`runOne` switch) and
 reachable` under `charly check box`), the runner reports it as **skipped**
 with a reason rather than failing the run.
 
+### in-venue `command:` runs as its `run_as`
+
+A `command:` step that declares `run_as` runs in the venue as that identity. The
+executor's capture leg runs as the venue's connecting user and never escalates, so
+the verb does it: `run_as: root` (or `0`) runs the script through `sudo -n sh -c`
+unless the session is already uid 0, and a named user runs it through
+`sudo -n -u <user> sh -c` unless the session already is that user. An unset
+`run_as` or `${USER}` runs as the connecting user (the image user). On a VM or SSH
+venue a `run_as: root` step therefore really runs as root. On a venue with no way
+to escalate (a rootless pod without `sudo`), the step fails rather than running
+unprivileged. That matters because a privileged command run unprivileged can
+"pass" having done nothing: `sysctl -p` prints `permission denied … ignoring` and
+exits 0. Host-side (`in_container: false`) and `background:` commands run as the
+charly process.
+
 ### in-container `command:` stdin is guarded
 
 An in-container `command:` script (`in_container: true`, the default) is
@@ -251,13 +266,14 @@ before any check executes. `${NAME:arg}` is parameterized form.
 | `${HOST:member}` | A separate member's container DNS name on the shared `charly` net (`charly-<member>`); no `:<port>` segment → container DNS; cross-member addressing (see [`references/cross-deployment-probing.md`](/recipes/check/check/cross-deployment-probing/)) | deploy |
 | `${HOST:member:port}` | A host-reachable `127.0.0.1:NNNN` for a separate member's `port` (published port / VM ssh-forward); the `:<port>` segment selects host-vantage cross-member addressing | deploy |
 
-For VM venues the `${HOST_PORT:<guest>}` grammar is threaded too: the
-VM's declared `network.port_forwards` host ports — the persisted
-auto-forward allocations, read via the reverse channel — resolve as
-`HOST_PORT:<guest>` runtime vars (a fixed forward needs no var: the
-guest port IS the host port). A deploy-scope `addr:`
-`127.0.0.1:${HOST_PORT:<guest>}` therefore reaches the guest service
-through the forwarded port on VM beds just as on pod beds.
+For VM venues the `${HOST_PORT:<guest>}` grammar is threaded too: every
+endpoint the VM provides (its `provide: {endpoint: …}`, plus the guest's
+`ssh`) and publishes resolves as `HOST_PORT:<guest port>`, valued with the
+realized host port from the deployment's `publication` record in state
+(D-PUB-3; sdk `deploykit.PublishedGuestPorts`, plugin-check
+`mergeVmForwardedHostPortVars`). A deploy-scope `addr:`
+`127.0.0.1:${HOST_PORT:<guest>}` therefore reaches the guest service on
+VM beds just as on pod beds.
 
 Build-context steps may not reference deploy-context variables — the
 validator flags this at `charly box validate` time.

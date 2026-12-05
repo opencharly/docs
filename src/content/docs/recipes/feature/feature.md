@@ -36,4 +36,4 @@ are children of `box`/`check` in the core binary, not this plugin. See
 ## Cross-References
 
 - [`/charly-check:check`](/recipes/check/check/) — the ADE run + grading flow.
-- [`/charly-internals:strict-policy`](/recipes/internals/strict-policy/) — the RDD/ADE/SDD discipline.
+- [`/charly-internals:spike`](/recipes/internals/spike/) — RDD; [`/charly-internals:design`](/recipes/internals/design/) — SDD.

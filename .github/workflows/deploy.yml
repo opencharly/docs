@@ -63,7 +63,7 @@ env:
   CHARLY_REPO: https://github.com/opencharly/charly.git
   CHARLY_PIN: bd39c265bcba66987ccdbf999fad974703a60c09
   UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
-  UMBRELLA_PIN: ab6b2fde5784db8c3c9289fdd342bf64af979568
+  UMBRELLA_PIN: 052982e2e9ec3e415876d1171faefc2613bc6968
 
 jobs:
   deploy:
