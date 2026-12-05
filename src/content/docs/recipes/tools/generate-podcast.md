@@ -145,10 +145,11 @@ Rules:
   any git/`gh` action).
 - [`/charly-internals:repo-setup`](/recipes/internals/repo-setup/) — the new-repo checklist that created `opencharly/news-podcast`, the
   required `tag-on-merge.yml` caller in particular.
-- [`/charly-internals:skills`](/recipes/internals/skills/) — where guidance belongs, and why the recipe is a skill while the
+- [`/charly-internals:guidance`](/recipes/internals/guidance/) — where guidance belongs, and why the recipe is a skill while the
   output is a repo.
 - [`/charly-internals:marketplace`](/recipes/internals/marketplace/) — how this skill is projected from its entity into the corpus.
-- [`/charly-internals:agents`](/recipes/internals/agents/) — the delegation and ledger discipline the desk runs under.
+- [`/charly-internals:delegation`](/recipes/internals/delegation/) and [`/charly-internals:session`](/recipes/internals/session/) — the delegation and ledger
+  discipline the desk runs under.
 
 ## When to Use This Skill
 

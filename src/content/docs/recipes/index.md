@@ -7,7 +7,7 @@ description: "A dedicated page for every candy, box, verb and subsystem — the 
 
 Every candy, box, verb and subsystem in OpenCharly ships a **recipe card**: the vocabulary the compiler runs on, and what an agent loads as a skill. Each card is a dedicated page describing what the thing does, how it is made, and how it should behave — the same cards an agent loads while working on the project, published here unchanged.
 
-267 cards across 43 plugins, in four groups.
+275 cards across 43 plugins, in four groups.
 
 ## Commands — runtime CLI verbs
 
@@ -461,18 +461,25 @@ CLI utilities and the charly binary deploy artifacts — ripgrep, whisper, nano-
 
 Development internals for charly contributors — Go source map, install-plan IR, capabilities/OCI labels, vm-spec, libvirt/cloud-init renderers, cutover-policy, strict-policy, disposable, ovmf, generate-source, skill maintenance, and the agents/workflows/teams guide.
 
-- [agents](/recipes/internals/agents/)
+- [bed-runs](/recipes/internals/bed-runs/)
 - [capabilities](/recipes/internals/capabilities/)
 - [cloud-init-renderer](/recipes/internals/cloud-init-renderer/)
+- [coordination](/recipes/internals/coordination/)
 - [cutover-policy](/recipes/internals/cutover-policy/)
+- [delegation](/recipes/internals/delegation/)
 - [design](/recipes/internals/design/)
 - [disposable](/recipes/internals/disposable/)
 - [egress](/recipes/internals/egress/)
+- [engineering-rules](/recipes/internals/engineering-rules/)
+- [evidence](/recipes/internals/evidence/)
 - [generate-source](/recipes/internals/generate-source/)
 - [git-workflow](/recipes/internals/git-workflow/)
 - [go](/recipes/internals/go/)
 - [go-quality](/recipes/internals/go-quality/)
+- [guidance](/recipes/internals/guidance/)
+- [harness](/recipes/internals/harness/)
 - [install-plan](/recipes/internals/install-plan/)
+- [issues](/recipes/internals/issues/)
 - [libvirt-renderer](/recipes/internals/libvirt-renderer/)
 - [local-infra](/recipes/internals/local-infra/)
 - [marketplace](/recipes/internals/marketplace/)
@@ -481,8 +488,9 @@ Development internals for charly contributors — Go source map, install-plan IR
 - [plugin-containerd](/recipes/internals/plugin-containerd/)
 - [repo-setup](/recipes/internals/repo-setup/)
 - [root-cause-analyzer](/recipes/internals/root-cause-analyzer/)
-- [skills](/recipes/internals/skills/)
-- [strict-policy](/recipes/internals/strict-policy/)
+- [session](/recipes/internals/session/)
+- [spike](/recipes/internals/spike/)
+- [umbrella](/recipes/internals/umbrella/)
 - [vm-deploy-target](/recipes/internals/vm-deploy-target/)
 - [vm-spec](/recipes/internals/vm-spec/)
 - [xdg](/recipes/internals/xdg/)
