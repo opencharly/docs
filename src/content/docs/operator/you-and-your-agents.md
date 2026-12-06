@@ -52,7 +52,7 @@ charly box new project my-project
 charly -C my-project box new candy my-tool
 charly -C my-project candy add-rpm my-tool ripgrep
 charly -C my-project candy set my-tool env.MY_VAR value
-charly -C my-project box new box my-shell --base fedora --candy my-tool
+charly -C my-project box new box my-shell --base fedora --build rpm --candy my-tool
 charly -C my-project box validate
 ```
 

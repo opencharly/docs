@@ -88,7 +88,7 @@ the candy directory and the builder stage is detected automatically. Do not reac
 ## Compose it into a box
 
 ```bash
-charly -C my-project box new box my-shell --base fedora --candy my-tool
+charly -C my-project box new box my-shell --base fedora --build rpm --candy my-tool
 ```
 
 Or write it directly — a box is the same `candy:` keyword plus a `base:`. A fresh project has no
@@ -100,6 +100,7 @@ my-shell:
     candy:
         description: A minimal dev shell with my tool.
         base: fedora
+        build: [rpm]
         distro: ["fedora:43", fedora]
         candy:
             - my-tool

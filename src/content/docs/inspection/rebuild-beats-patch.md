@@ -40,7 +40,7 @@ Add the missing concern as a candy, compose it, rebuild — in a project of your
 ```bash
 charly box new project my-project                              # a project to own
 charly -C my-project box new candy my-tool                     # scaffold the candy
-charly -C my-project box new box my-shell --base fedora --candy my-tool
+charly -C my-project box new box my-shell --base fedora --build rpm --candy my-tool
 charly -C my-project box validate                              # the gate
 charly -C my-project box build my-shell                        # a fresh box, not a patched one
 ```
