@@ -48,9 +48,10 @@ schema is rejected by name rather than quietly ignored, which is what makes a ty
 problem instead of a debugging session.
 
 The mandatory-field rules from [the spec is the test](/inspection/the-spec-is-the-test/) are
-enforced right here: a candy without a `version:`, without a non-empty `description:`, or without
-at least one deterministic `check:` step fails validation. The catalog on this site can promise
-that every candy is documented and verifiable precisely because the gate refuses the alternative.
+enforced right here: a candy without a non-empty `description:` fails validation. A `check:` step is
+optional (D-VAL-1): a candy's checks, when it has them, are its acceptance, and a candy without them
+is proven by the checks of the stacks that compose it. The catalog on this site can promise that
+every candy is documented precisely because the gate refuses the alternative.
 
 Older projects come forward in one idempotent pass:
 

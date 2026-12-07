@@ -51,14 +51,15 @@ charly -C my-project candy add-rpm my-tool ripgrep
 The editor verbs go through the YAML *node* API, so comments and key order survive every edit —
 which is what makes them safe for an agent to drive. You can equally hand-edit the file.
 
-Three fields are mandatory on every candy, and the gate enforces all three: a CalVer `version:`, a
-non-empty `description:`, and a `plan:` carrying at least one deterministic `check:` step. That is
-not ceremony — it is what makes the [catalog](/recipes/) and
+Two fields are mandatory, and the gate enforces both: a non-empty `description:` and
+a `plan:`. A `check:` step inside the plan is optional (D-VAL-1): a candy's checks, when it has
+them, are its acceptance, and a candy without them is proven by the checks of the stacks that
+compose it. That is not ceremony — it is what makes the [catalog](/recipes/) and
 [the spec is the test](/inspection/the-spec-is-the-test/) true rather than aspirational.
 
 A real one — [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep-v2026-235-1653/ripgrep/) —
-carries exactly that shape: a CalVer `version:`, a `description:` written for a stranger, a
-`package:` list, and a `plan:` of deterministic checks (the binary lands at `/usr/bin/rg`,
+carries exactly that shape: a `description:` written for a stranger, a `package:` list, and a
+`plan:` of deterministic checks (the binary lands at `/usr/bin/rg`,
 `rg --version` parses, a present pattern matches, an absent one exits non-zero).
 
 Write the `description:` for a stranger — it is published verbatim as that candy's card wherever
