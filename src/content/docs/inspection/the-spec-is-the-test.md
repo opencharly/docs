@@ -23,14 +23,15 @@ steps, each carrying exactly one intent:
 | Intent | Meaning |
 |---|---|
 | `run:` | changes state (the install timeline) |
-| `check:` | an idempotent probe — deterministic, and the mandatory minimum |
+| `check:` | an idempotent probe — deterministic, and optional (D-VAL-1) |
 | `agent-run:` | an agent-performed action that may mutate |
 | `agent-check:` | an agent grades the live deployment; an unparseable or timed-out grader **fails** the step |
 | `include:` | compose another entity's plan |
 
-Two properties make this more than a test suite. First, it is **mandatory**: every candy must ship
-a non-empty `description:` and at least one deterministic `check:` step, or `charly box validate`
-refuses the project. There is no such thing here as a candy nobody can verify.
+Two properties make this more than a test suite. First, a candy must ship a non-empty
+`description:` — `charly box validate` refuses it otherwise — and its `check:` steps, when it has
+them, are its acceptance (D-VAL-1); a candy without them is proven by the checks of the stacks that
+compose it.
 
 Second, the plan is **baked into the image** as an OCI label, so it travels with the artifact. A
 pulled image can be checked without its source repository — the thing that claims a behaviour also
