@@ -92,3 +92,5 @@ Running a program of several cutovers: [`references/programs.md`](/recipes/inter
 - [`references/brief.md`](/recipes/internals/delegation/brief/) — step 2: what a brief contains, and the hand-off package.
 - [`references/programs.md`](/recipes/internals/delegation/programs/) — a multi-cutover program: topology, the instruments that keep it
   aligned, who owns what.
+- `HIVE.md` at the umbrella root — the hive: independent sessions on one backlog or one work
+  item, with named slices and independent judges.

@@ -36,13 +36,23 @@ merges without a tag or without the required check.
 7. **In the umbrella, the gitlink and its branch land in one commit.**
 8. **A repo ships a README to the standard, and an `AGENTS.md` only for rules of its own**
    ([`/charly-internals:guidance`](/recipes/internals/guidance/)).
+9. **A repo's own CI selects the org runner variable, never a hardcoded label.** Every
+   `runs-on` in a repo's own workflow is `${{ vars.CI_RUNNER_LABEL || 'ubuntu-latest' }}`, so the
+   job runs on the org's fleet when that variable is set and falls back to a hosted runner when
+   it is not; a hardcoded fleet label loses the fallback. A native-ARM job keeps its own GitHub
+   ARM runner, because the fleet is x86.
+10. **Extracting per-repo CI into a shared callee starts by enumerating every caller's
+    dispatch inputs.** A capability one caller exposes through `workflow_dispatch` — a repair
+    flag, a release override — is not boilerplate: the callee declares it as a `workflow_call`
+    input, or the extraction names and files its removal. Done when each pre-extraction caller
+    input has a callee input or a filed issue.
 
 ## The procedure
 
 1. **Choose the class, then the name.** What is the entity — a candy, an image, a VM, a plugin,
    a service, a packaging repo, a distro family, a product family? Which family is it in (the
    family word is also its skill namespace)? Which repo owns it? `ORG-MAP.md` shows each class
-   and what it holds; `charly task org-map` checks it.
+   and what it holds.
 2. **Create the repo empty and non-fork**: `gh repo create opencharly/<name> --public`, with no
    README, licence or initial commit.
 3. **Push one throwaway seed branch** that carries nothing you will ship:
@@ -70,7 +80,8 @@ merges without a tag or without the required check.
    git config -f .gitmodules submodule.<path>.branch main
    ```
 
-   plus its `import:` key if it defines entities, and its row in `ORG-MAP.md`.
+   plus its `import:` key if it defines entities, and its row in `ORG-MAP.md` — in the section
+   of its class, sorted, with that section's `N repos` line moved with it.
 8. **Verify**: `gh label list -R opencharly/<name> --limit 100` shows every `category:`, `type:`
    and `basis:` label; the first merged pull request is tagged; `./charly/bin/charly task
    verify` passes in the umbrella.
@@ -88,6 +99,7 @@ A fork follows [`references/org-gate.md`](/recipes/internals/repo-setup/org-gate
 | `verify`: the new path is `unpinned` | `git submodule add` writes no branch | Step 7's second command, in the same commit |
 | A bare-named repo holds a box, a candy and skills | The name does not fit the class | Rename it to its class (`layer-<family>`) as a hard cutover |
 | A repo ships its own issue template | It overrides the org form | Delete it, or give it exactly the org form's fields |
+| Every pull request in the org shows no `validate / validate`, and the validator run is `startup_failure` | The caller grants less than a job of the reusable declares; GitHub compares declarations, not API usage | Restore the caller's grant, then reduce both surfaces together |
 | A `sdk`, `spec` or `plugin-gh` merge has no tag minutes later | Those repos are tagged when the next validator run there completes | Not a defect; read [`references/org-gate.md`](/recipes/internals/repo-setup/org-gate/) before filing |
 
 ## References

@@ -67,19 +67,25 @@ the gates read. `CHARLY_INIT_PATHS=<a,b>` adds named paths; `CHARLY_INIT_MODE=al
 | Does each checkout match its recorded gitlink, and do the edges hold? | `charly task pin-check` | the tree is internally coherent |
 | Is each pin at the tip its branch declares? | `charly task pins --param MODE=currency` | every pin is current, or the order in which it can become so |
 | All of it, plus the remote branch audit | `charly task verify` | the tree may be pushed; this is the umbrella's gate |
-| Does `ORG-MAP.md` match `.gitmodules`? | `charly task org-map` | those two agree — not that the org is covered |
+| Is every org repo pinned? | `gh repo list opencharly --limit 2000 --json name,isFork,isArchived`, read against `.gitmodules` | the org is covered |
 
 **Move the pins** (after a producer merged, or to catch up)
 
-1. `git fetch origin` and confirm the worktree is at `origin/main` plus your branch:
+1. **Look for a wave in flight first.** A wave moves every pin, so a second one only
+   duplicates it: `gh api -X GET search/issues -f q='org:opencharly is:pr is:open pins in:title'`
+   lists the open ones (REST, so it works when the GraphQL budget is spent). When one is live,
+   post the producer that landed on its thread
+   (`comment STATUS <its PR> --to <its slug> --body '<what landed and what it carries>'`)
+   and let that wave carry it; never open a second.
+2. `git fetch origin` and confirm the worktree is at `origin/main` plus your branch:
    `git log --oneline HEAD..origin/main` prints nothing.
-2. `./charly/bin/charly task ff` — it fast-forwards EVERY pin this repo declares: it fetches,
+3. `./charly/bin/charly task ff` — it fast-forwards EVERY pin this repo declares: it fetches,
    rolls every checkout that exists, stages every gitlink, and advances a path with no
    checkout in the index. It commits nothing and
    refuses, by name, any move that is not a fast-forward.
-3. `./charly/bin/charly task init` — brings the checkouts to the pins the index carries.
-4. `./charly/bin/charly task verify` — paste its output; it is the gate.
-5. Land the staged gitlinks as a normal PR ([`/charly-internals:git-workflow`](/recipes/internals/git-workflow/)).
+4. `./charly/bin/charly task init` — brings the checkouts to the pins the index carries.
+5. `./charly/bin/charly task verify` — paste its output; it is the gate.
+6. Land the staged gitlinks as a normal PR ([`/charly-internals:git-workflow`](/recipes/internals/git-workflow/)).
 
 Pin states and what each obliges: [`references/pins.md`](/recipes/internals/umbrella/pins/).
 
@@ -99,7 +105,6 @@ removes only what is proven merged and skips a worktree with modified tracked fi
 | The pre-push gate: a module store "does not hold that commit" | The gate judges every declared path; the worktree holds the working set | `git submodule update --init -- ':(literal)<path>'` for each path it names |
 | `ff` reports a path it could not stage | Another git command took the index lock mid-wave | Ask currency (`charly task pins --param MODE=currency`); re-run the wave alone |
 | A bed builds old source after a merge | A merged gitlink does not move the checkout | `git -C <worktree> submodule update --checkout -- ':(literal)<path>'` |
-| `org-map` is green and a repo is still missing | It never reads the org | Compare `gh repo list opencharly --limit 2000 --json name,isFork,isArchived` with `.gitmodules` |
 | Local `main` cannot fast-forward | It diverged | Stop and RCA; never reset it |
 
 ## References

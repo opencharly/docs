@@ -7,7 +7,7 @@ description: "A dedicated page for every candy, box, verb and subsystem — the 
 
 Every candy, box, verb and subsystem in OpenCharly ships a **recipe card**: the vocabulary the compiler runs on, and what an agent loads as a skill. Each card is a dedicated page describing what the thing does, how it is made, and how it should behave — the same cards an agent loads while working on the project, published here unchanged.
 
-275 cards across 43 plugins, in four groups.
+274 cards across 40 plugins, in four groups.
 
 ## Commands — runtime CLI verbs
 
@@ -244,7 +244,6 @@ Self-contained skills + MCP wiring for charly coder/dev images (charly-arch).
 - [google-cloud](/recipes/coder/google-cloud/)
 - [google-cloud-npm](/recipes/coder/google-cloud-npm/)
 - [grafana-tools](/recipes/coder/grafana-tools/)
-- [kimi](/recipes/coder/kimi/)
 - [kubernetes-layer](/recipes/coder/kubernetes-layer/)
 - [language-runtimes](/recipes/coder/language-runtimes/)
 - [nodejs](/recipes/coder/nodejs/)

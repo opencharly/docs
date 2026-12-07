@@ -21,6 +21,16 @@ a data file's comments, so the author checks them. The PR body is the only place
   re-run it on PR 142" is history.
 - **What to do**: the action and how to tell it worked.
 
+## An example is checked against its artefact
+
+A fenced configuration or code example states the shape an artefact accepts. Read the example
+beside that artefact — the schema, the loader, or a committed sibling configuration — and show the
+shape it accepts. The sentence beside the example states the same shape: prose that calls the
+example one thing while the artefact accepts another misleads in the same way. An example that no
+artefact accepts is a false claim, however well it reads: a reader copies it and the loader
+rejects it. The reviewer's excerpt check confirms the same fact (`review.md`, "Excerpts are
+real").
+
 ## What the text never says
 
 | Never | Because | Write instead |
@@ -33,11 +43,10 @@ a data file's comments, so the author checks them. The PR body is the only place
 | a count, version, pin or size nobody re-derives | it goes stale silently | the command that prints it |
 | "TODO", "temporary", "for now", "until" | it describes a plan, not the tree | finish it, or file the issue and describe what is |
 
-**One allowance: a measured figure.** A figure that a committed gate re-derives is data, and
-its reading date is part of the datum. It lives in a section registered for it
-(`MEASURED_SECTIONS` in `scripts/check-guidance.mjs`), where a date and "measured on" are
-allowed; everything else in this table still applies there. A figure no gate re-derives is
-not written down at all.
+**One allowance: a measured figure.** A figure that a committed script re-measures is data,
+and its reading date is part of the datum: beside it, a date and "measured on" are allowed, and
+the text names the script; everything else in this table still applies there. A figure no
+committed script re-measures is not written down at all.
 
 A name the tree does not carry is never explained. It is deleted; the migration help text that
 names a legacy form for a user's benefit is the one exception.
@@ -62,9 +71,16 @@ measured. The squash commit on `main` carries it, at its merge tag (D-CODE-4). A
 the RCA that led to it. Nothing in `git log` is guidance, and nobody is asked to read it to do
 their work.
 
-## The gate
+## How it is checked
 
-`node scripts/check-guidance.mjs present-state [--root <repo>]` scans a repo's tracked guidance
-— its `AGENTS.md`, its README, its skills and agent definitions — for the history classes
-above. A fenced block, a code span and a quoted word are mentions, not uses. A flagged sentence that is true today is rephrased as a present fact; the
-gate's key set is never loosened to let a story through.
+A reader checks it: the author, running the review (`review.md`, check 13), and the validator
+on the pull request. A word from the table above is a reason to read the sentence, not a
+verdict: a fenced block, a code span and a quoted word are mentions, not uses, and a sentence
+that is true today is rephrased as a present fact rather than kept as a story.
+
+A finding — from the review or the validator — is disposed, never compared away. On a file this
+change edits, resolve it in this change: fix the text, or establish that the text is right and
+the finding is wrong. On a file this change does not edit, file it under `## Filed issues` of the
+PR body (`Outdated text`, step 3: `category:experience` + `type:fix` + `basis:outdated`, quoting
+the sentence and the output). A finding is never dismissed because the same one appears on
+`origin/main`: that comparison names no owner and files nothing.
