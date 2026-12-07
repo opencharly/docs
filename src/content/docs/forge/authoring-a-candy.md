@@ -51,7 +51,7 @@ charly -C my-project candy add-rpm my-tool ripgrep
 The editor verbs go through the YAML *node* API, so comments and key order survive every edit —
 which is what makes them safe for an agent to drive. You can equally hand-edit the file.
 
-Two fields are mandatory on every candy, and the gate enforces both: a non-empty `description:` and
+Two fields are mandatory, and the gate enforces both: a non-empty `description:` and
 a `plan:`. A `check:` step inside the plan is optional (D-VAL-1): a candy's checks, when it has
 them, are its acceptance, and a candy without them is proven by the checks of the stacks that
 compose it. That is not ceremony — it is what makes the [catalog](/recipes/) and
