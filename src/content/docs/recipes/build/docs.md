@@ -104,7 +104,7 @@ not the page.**
 
 | Tree | Source |
 |---|---|
-| `index.md` | `README.md`, H1 and tagline dropped (the frontmatter title and hero render them), `https://opencharly.ai/…` links rewritten site-relative, and the repo-relative targets `AGENTS.md`, the marketplace repo's README and `CHANGELOG/README.md` repointed at GitHub or their site equivalent |
+| `index.md` | `README.md`, H1 and tagline dropped (the frontmatter title and hero render them), `https://opencharly.ai/…` links rewritten site-relative, and the repo-relative targets `AGENTS.md` and the marketplace repo's README repointed at GitHub or their site equivalent |
 | `grievances.md` | `GRIEVANCES.md`, H1 dropped, repo-relative links rewritten for a web reader |
 | `vision.md` | `VISION.md`, H1 dropped, repo-relative links rewritten for a web reader |
 | `liberation.md` | `LIBERATION.md`, H1 dropped, repo-relative links rewritten — the deliberate easter-egg page, entered last in the sidebar as "Liberation" |
@@ -314,12 +314,10 @@ pattern never matches:
 /charly-<plugin>:<skill>     ✅ safe in prose
 ```
 
-This is not hypothetical, and it bit twice in one sitting. The first draft of
-[`/charly-tools:docs-site`](/recipes/tools/docs-site/) used a made-up two-word reference as its example of an unresolvable
-one, and the generator dutifully aborted — the skill documenting the gate tripped the gate. The
-fix's own "don't do this" example then tripped it a second time. Failing closed is still the
-right behaviour (a typo'd real reference is far likelier than a deliberate fake one), so
-describe the bad shape rather than spelling it.
+Spelling it with real words instead of the placeholders does not make it an example: the gate
+cannot tell it from a typo, and fails both. Failing closed is the right behaviour — a typo'd
+real reference is far likelier than a deliberate fake one — so describe the bad shape rather
+than spelling it.
 
 ## Why declarative sources, not the CLI's help output
 

@@ -9,6 +9,10 @@ description: "Detail page of the coordination recipe card."
 
 # The comment form, the verbs and the footer
 
+The closed set of verbs is stated in `AGENTS.md` ("Identity and the verb grammar") and
+implemented by `scripts/gh/lib/coord.ts`; this page explains each one. A change to the set
+changes all three in one cutover.
+
 ## The comment form
 
 ```markdown
@@ -72,7 +76,7 @@ underscore (`TAKING_OVER`, `HANDING_OVER`), and an item is `<owner>/<repo>#<n>` 
 | `CLAIM` | I take this scope, before branching | the slice |
 | `OWNING` | I am the standing owner of this live scope | — |
 | `HANDING OVER` | I pass the scope to a named slug | `--to`, the state and the next step |
-| `TAKING OVER` | I assume an unowned or window-expired scope | `--to` the previous owner; `authority: hand-off \| operator \| window-expired` |
+| `TAKING OVER` | I assume an unowned or window-expired scope | `--to` the previous owner; `authority: hand-off \| keeper \| window-expired` |
 | `WAITING` | this scope waits on another | `--on` the other thread; `--to` the session I wait for; what I need, what unblocks it |
 | `HOLDING` | this scope holds another up | `--on` the other thread; `--to` the session I hold up; what I hold, when it clears |
 | `CLEARED` | the wait is over — posted by the side that learns it first | `--to` the other side; what landed |
