@@ -7,7 +7,7 @@ description: "A dedicated page for every candy, box, verb and subsystem — the 
 
 Every candy, box, verb and subsystem in OpenCharly ships a **recipe card**: the vocabulary the compiler runs on, and what an agent loads as a skill. Each card is a dedicated page describing what the thing does, how it is made, and how it should behave — the same cards an agent loads while working on the project, published here unchanged.
 
-274 cards across 40 plugins, in four groups.
+271 cards across 40 plugins, in four groups.
 
 ## Commands — runtime CLI verbs
 
@@ -277,7 +277,6 @@ Base OS images and hardware runtime — arch, fedora, debian, ubuntu, aurora, ba
 - [arch-pac-test](/recipes/distros/arch-pac-test/)
 - [arch-test](/recipes/distros/arch-test/)
 - [cachyos](/recipes/distros/cachyos/)
-- [cachyos-extras](/recipes/distros/cachyos-extras/)
 - [cachyos-pacstrap](/recipes/distros/cachyos-pacstrap/)
 - [cachyos-pacstrap-builder](/recipes/distros/cachyos-pacstrap-builder/)
 - [cdi](/recipes/distros/cdi/)
@@ -408,9 +407,7 @@ Self-contained skills + MCP wiring for the selkies-desktop family (Wayland deskt
 - [camsnap](/recipes/selkies/camsnap/)
 - [chrome](/recipes/selkies/chrome/)
 - [desktop-fonts](/recipes/selkies/desktop-fonts/)
-- [desktop-media](/recipes/selkies/desktop-media/)
 - [ffmpeg](/recipes/selkies/ffmpeg/)
-- [fonts-extended](/recipes/selkies/fonts-extended/)
 - [kde-nested](/recipes/selkies/kde-nested/)
 - [kde-shell](/recipes/selkies/kde-shell/)
 - [kde-vnc](/recipes/selkies/kde-vnc/)
