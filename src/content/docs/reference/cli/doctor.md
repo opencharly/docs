@@ -7,7 +7,7 @@ description: "The doctor command word, served by the plugin-doctor plugin candy.
 
 | | |
 |---|---|
-| **Served by** | [plugin-doctor](/reference/plugin/github-com-opencharly-plugin-doctor-v2026-272-0033/plugin-doctor/) |
+| **Served by** | [plugin-doctor](/reference/plugin/github-com-opencharly-plugin-doctor/plugin-doctor/) |
 | **Placement** | compiled-in (in-process) |
 
 `doctor` is a command word served by the `plugin-doctor` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

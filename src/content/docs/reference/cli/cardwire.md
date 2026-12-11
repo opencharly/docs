@@ -7,9 +7,8 @@ description: "The cardwire command word, served by the plugin-cardwire plugin ca
 
 | | |
 |---|---|
-| **Served by** | [plugin-cardwire](/reference/plugin/github-com-opencharly-plugin-cardwire-v2026-260-0911/plugin-cardwire/) |
+| **Served by** | [plugin-cardwire](/reference/plugin/github-com-opencharly-plugin-cardwire/plugin-cardwire/) |
 | **Placement** | runtime (out-of-process over gRPC) |
-| **Version** | `2026.243.0001` |
 
 `cardwire` is a command word served by the `plugin-cardwire` plugin candy. This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
 

@@ -57,7 +57,7 @@ them, are its acceptance, and a candy without them is proven by the checks of th
 compose it. That is not ceremony — it is what makes the [catalog](/recipes/) and
 [the spec is the test](/inspection/the-spec-is-the-test/) true rather than aspirational.
 
-A real one — [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep-v2026-235-1653/ripgrep/) —
+A real one — [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep/ripgrep/) —
 carries exactly that shape: a `description:` written for a stranger, a `package:` list, and a
 `plan:` of deterministic checks (the binary lands at `/usr/bin/rg`,
 `rg --version` parses, a present pattern matches, an absent one exits non-zero).

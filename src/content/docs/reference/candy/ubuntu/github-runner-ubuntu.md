@@ -29,6 +29,8 @@ This candy's `plan:` — the runnable spec `charly check` executes against a liv
 | `run` | install /etc/systemd/system/charly-docker-sock-heal.service as 0644 |
 | `run` | install /etc/systemd/system/charly-docker-sock-heal.timer as 0644 |
 | `run` | install /usr/local/sbin/charly-register-runners as 0755 |
+| `run` | install /usr/local/sbin/charly-runner-reclaim.sh as 0755 |
+| `run` | install /etc/sudoers.d/charly-runner-reclaim as 0440 |
 | `run` | install /etc/modules-load.d/charly-ci-netfilter.conf as 0644 |
 | `run` | install /etc/sysctl.d/99-charly-ci-netfilter.conf as 0644 |
 | `run` | install /usr/local/sbin/charly-docker-store-gc as 0755 |
@@ -64,15 +66,16 @@ This candy's `plan:` — the runnable spec `charly check` executes against a liv
 | `run` | step 20 — curl -fsSL -o /tmp/runner.tgz https://github.com/actions/runner/releas |
 | `run` | step 21 — install -d -o ubuntu -g ubuntu -m 0755 /home/ubuntu/actions-runner-bas |
 | `run` | step 22 — tar xzf /tmp/runner.tgz -C /home/ubuntu/actions-runner-base && chown - |
-| `run` | create the shared Go cache directories |
-| `run` | write the runner .env with the shared Go cache paths |
+| `run` | create the shared Go and tool cache directories |
+| `run` | write the runner .env with the shared Go and tool cache paths |
 | `run` | step 23 — if ! swapon --show=NAME \| grep -q '^/swapfile$'; then fallocate -l 8G |
 | `run` | step 24 — grep -q '^/swapfile' /etc/fstab \|\| echo '/swapfile none swap sw 0 0' > |
 | `check` | the co-tenant CI docker daemon is listening on its own socket |
 | `check` | the CI userns sysctl is applied on the guest |
 | `check` | the Actions runner agent binary is installed and executable |
-| `check` | the runner .env points Go at the VM's shared build/module cache |
+| `check` | the runner .env points Go and the tool cache at the VM's shared caches |
 | `check` | the runner tree carries NO DOCKER_HOST override, so jobs see the default socket |
+| `check` | the runner's job-completed hook reclaims a finished job's page cache |
 | `check` | the one registration script is installed, executable and self-describing |
 | `check` | node is installed and reports its version |
 | `check` | the gh CLI is installed and reports its version |

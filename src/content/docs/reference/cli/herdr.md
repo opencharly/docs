@@ -7,9 +7,8 @@ description: "The herdr command word, served by the plugin-herdr plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-herdr](/reference/plugin/github-com-opencharly-plugin-herdr-v2026-245-1008/plugin-herdr/) |
+| **Served by** | [plugin-herdr](/reference/plugin/github-com-opencharly-plugin-herdr/plugin-herdr/) |
 | **Placement** | runtime (out-of-process over gRPC) |
-| **Version** | `2026.245.1000` |
 
 `herdr` is a command word served by the `plugin-herdr` plugin candy. This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
 

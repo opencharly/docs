@@ -7,7 +7,7 @@ description: "The ssh command word, served by the plugin-ssh plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-ssh](/reference/plugin/github-com-opencharly-plugin-ssh-v2026-272-0430/plugin-ssh/) |
+| **Served by** | [plugin-ssh](/reference/plugin/github-com-opencharly-plugin-ssh/plugin-ssh/) |
 | **Placement** | compiled-in (in-process) |
 
 `ssh` is a command word served by the `plugin-ssh` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

@@ -7,7 +7,7 @@ description: "The cache command word, served by the plugin-cache plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-cache](/reference/plugin/github-com-opencharly-plugin-cache-v2026-271-2314/plugin-cache/) |
+| **Served by** | [plugin-cache](/reference/plugin/github-com-opencharly-plugin-cache/plugin-cache/) |
 | **Placement** | compiled-in (in-process) |
 
 `cache` is a command word served by the `plugin-cache` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -33,5 +33,15 @@ registry, reaching candy/plugin-oci's verb:oci cache-push/cache-pull over
 the F10 peer-dispatch leg — the go-containerregistry transport stays
 single-homed in plugin-oci, never linked here. Needs the compiled-in
 placement (the reverse channel).
+
+`charly cache ingest <ref>` is the registry's WRITE half (charly#892): it
+fetches ONE remote ref through the same route and lands it in a named
+sdk/storekit store keyed by that ref — every blob content-addressed by
+digest, then the keyed entry (repo/tag and the D-STORE-5 resolution record
+in its annotations) LAST — so candy/plugin-registry's read-only server
+serves exactly what charly ingested. The store is the reserved `registry`
+name under the CACHE root (~/.cache/charly/registry, storekit's resolver),
+not spec/cache's config root. This is the ONE ingest route: `charly
+registry cache add` in opencharly/charly-registry is deleted with it (R2).
 
 `charly --help` prints the command tree, including where `cache` is invoked and under which parent.

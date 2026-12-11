@@ -61,9 +61,9 @@ permissions:
 # a gitlink by nature and needs no record here.
 env:
   CHARLY_REPO: https://github.com/opencharly/charly.git
-  CHARLY_PIN: bd39c265bcba66987ccdbf999fad974703a60c09
+  CHARLY_PIN: 2cc489e1b0a3b4dfc86379aecad08a417a9c2cf3
   UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
-  UMBRELLA_PIN: 052982e2e9ec3e415876d1171faefc2613bc6968
+  UMBRELLA_PIN: c0a1ebccf402d01b34daa9a9d21c939433851b58
 
 jobs:
   deploy:
@@ -237,7 +237,7 @@ jobs:
       # actually compiles here, rather than the pinned charly checkout outside the workspace.
       - name: Fetch the pinned docs generator
         timeout-minutes: 10
-        run: git clone --depth 1 --branch v2026.336.1441 https://github.com/opencharly/plugin-docs.git .docs-generator
+        run: git clone --depth 1 --branch v2026.345.0532 https://github.com/opencharly/plugin-docs.git .docs-generator
 
       - uses: actions/setup-go@v7
         timeout-minutes: 10
@@ -254,13 +254,6 @@ jobs:
       - name: Test the generated-content drift gate
         timeout-minutes: 10
         run: python3 .github/docs-corpus/test_check_drift.py
-
-      - name: Write the corpus wiring candy from the pins file
-        timeout-minutes: 5
-        run: |
-          mkdir -p "$RUNNER_TEMP/charly/candy/docs-corpus"
-          cp .github/docs-corpus/build_wiring.py "$RUNNER_TEMP/build_wiring.py"
-          python3 "$RUNNER_TEMP/build_wiring.py" .github/docs-corpus/pins.tsv "$RUNNER_TEMP/charly/candy/docs-corpus/charly.yml"
 
       - name: Regenerate the generated content from the pinned charly
         # 30 min, from the measured runs: this step is the whole cost of the

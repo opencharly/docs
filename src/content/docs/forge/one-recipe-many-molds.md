@@ -31,7 +31,7 @@ making a best-effort guess at cleanup.
 ## In practice
 
 The whole model in one worked example. First a **layer** — one concern, and the probes that prove
-it: [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep-v2026-235-1653/ripgrep/) is a
+it: [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep/ripgrep/) is a
 single `package:` plus a `plan:` of deterministic checks, one of which asserts the `rg` binary
 lands at `/usr/bin/rg`.
 
@@ -93,7 +93,7 @@ No second vocabulary. That is the whole tenet.
 ### The third role: a candy can extend charly itself
 
 A candy carrying a `plugin:` block does not install software into a box — it teaches `charly` a
-new verb, kind, or command. [`plugin-example`](/reference/candy/github-com-opencharly-plugin-example-v2026-272-0057/plugin-example/) is the canonical
+new verb, kind, or command. [`plugin-example`](/reference/candy/github-com-opencharly-plugin-example/plugin-example/) is the canonical
 one: a `plugin:` block whose `source:` points at its own repo
 (`github.com/opencharly/plugin-example/candy/plugin-example`) and whose `providers:` list declares
 `verb:exampleprobe`.

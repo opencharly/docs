@@ -16,18 +16,29 @@ local branch, or in an open pull request, does not exist for the consumer's gate
 
 1. **Develop producer and consumer on the same `feat/<slug>`**, each in its own worktree.
 2. **Land the producer**: its own gate, its own pull request, merged and tagged.
-3. **Point the consumer at what merged**: a gitlink through the wave
-   ([`/charly-internals:umbrella`](/recipes/internals/umbrella/)), an `@github` reference through `charly box reconcile`
+3. **Point the consumer at what merged**: a gitlink through a scoped
+   `charly task pins --param MODE=ff --param SCOPE=<repo>` ([`/charly-internals:umbrella`](/recipes/internals/umbrella/)), an
+   `@github` reference through `charly box reconcile`
    ([`/charly-build:reconcile`](/recipes/build/reconcile/)), a Go module requirement through the tagged release.
 4. **Run the consumer's gate against the real tag**, then land the consumer.
 5. **The umbrella's gitlinks move last.**
 
 Chains recurse the same way: A → B → C lands A, then B, then C.
 
+A change repeated across MANY repos is a mass change: it takes a canary PR first and starts only
+after that canary passed the validator (AGENTS.md "Mass changes across repos",
+[`/charly-internals:delegation`](/recipes/internals/delegation/) "A mass change takes its canary first").
+
 ## What holds along the way
 
 - **Merged, not merely green.** A pin names a commit on the producer's `main`. A pin on a PR
   head is wrong for good once that PR squash-merges, because the merge is a different commit.
+- **An adoption already in the base is no diff at all.** The consumer's `origin/main` may
+  already carry the producer's tag from an earlier landing, so after taking the base in the
+  branch has no pin change and the pull request carries none. Compare the pin with `origin/main`
+  (`git diff origin/main -- <the pin's file>`) before writing the body, and state the outcome —
+  the pin diff, or "no dependency change: the base already pins `<tag>`". A body that claims a
+  bump the diff does not carry is the description-to-code mismatch the validator blocks.
 - **A base is an assembled pair.** A consumer branches from a state `main` records: after a
   producer advance, its adoption in the consumer has merged too.
 - **A producer leg is never abandoned without a successor**: a consumer may already depend on

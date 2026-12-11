@@ -7,7 +7,7 @@ description: "The agentteams command word, served by the plugin-agentteams plugi
 
 | | |
 |---|---|
-| **Served by** | [plugin-agentteams](/reference/plugin/github-com-opencharly-plugin-agentteams-v2026-271-2238/plugin-agentteams/) |
+| **Served by** | [plugin-agentteams](/reference/plugin/github-com-opencharly-plugin-agentteams/plugin-agentteams/) |
 | **Placement** | compiled-in (in-process) |
 
 `agentteams` is a command word served by the `plugin-agentteams` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -28,7 +28,7 @@ as a `check:` step (`agentteams: status`, `manager-running`,
 `worker-running`, `worker-list`), it resolves the controller's
 in-venue :8090 to a host-routable address over the reverse channel,
 pulls the admin SA token from the venue, and probes with the SAME
-REST client the command uses (R3 — one surface covers the CLI and
+REST client the command uses (R2 — one surface covers the CLI and
 every bed). A plain net/http REST client — no upstream agt binary, no
 SDK. Endpoint from AGENTTEAMS_CONTROLLER_URL (default
 http://127.0.0.1:8090); token from AGENTTEAMS_AUTH_TOKEN env or

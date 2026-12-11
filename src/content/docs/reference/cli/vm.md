@@ -7,7 +7,7 @@ description: "The vm command word, served by the plugin-vm plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-vm](/reference/plugin/github-com-opencharly-plugin-vm-v2026-319-0925/plugin-vm/) |
+| **Served by** | [plugin-vm](/reference/plugin/github-com-opencharly-plugin-vm/plugin-vm/) |
 | **Placement** | compiled-in (in-process) |
 
 `vm` is a command word served by the `plugin-vm` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

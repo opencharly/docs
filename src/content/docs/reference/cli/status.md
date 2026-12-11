@@ -7,7 +7,7 @@ description: "The status command word, served by the plugin-status plugin candy.
 
 | | |
 |---|---|
-| **Served by** | [plugin-status](/reference/plugin/github-com-opencharly-plugin-status-v2026-331-0916/plugin-status/) |
+| **Served by** | [plugin-status](/reference/plugin/github-com-opencharly-plugin-status/plugin-status/) |
 | **Placement** | compiled-in (in-process) |
 
 `status` is a command word served by the `plugin-status` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

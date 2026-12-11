@@ -7,7 +7,7 @@ description: "The settings command word, served by the plugin-settings plugin ca
 
 | | |
 |---|---|
-| **Served by** | [plugin-settings](/reference/plugin/github-com-opencharly-plugin-settings-v2026-287-2353/plugin-settings/) |
+| **Served by** | [plugin-settings](/reference/plugin/github-com-opencharly-plugin-settings/plugin-settings/) |
 | **Placement** | compiled-in (in-process) |
 
 `settings` is a command word served by the `plugin-settings` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

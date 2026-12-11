@@ -7,7 +7,7 @@ description: "The ollama command word, served by the plugin-ollama plugin candy.
 
 | | |
 |---|---|
-| **Served by** | [plugin-ollama](/reference/plugin/github-com-opencharly-plugin-ollama-v2026-289-0014/plugin-ollama/) |
+| **Served by** | [plugin-ollama](/reference/plugin/github-com-opencharly-plugin-ollama/plugin-ollama/) |
 | **Placement** | compiled-in (in-process) |
 
 `ollama` is a command word served by the `plugin-ollama` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

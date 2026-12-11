@@ -23,7 +23,11 @@ nothing has proven — a composition at its latest versions, a new mechanism, "t
    workaround (a sleep, a retry, a serialization) is not plausible: C5 excludes it. A round
    of one is legal only when the body says why no other candidate exists.
 3. **On the real instrument**: a live `disposable: true` bed, or the real generator, emitted
-   artifact or engine where the behaviour lives. A doc or a code reading is not a spike.
+   artifact or engine where the behaviour lives. A doc or a code reading is not a spike; when
+   the failure is environmental — egress, a proxy, a toolchain, a cache — a local mock is a
+   different failure class (a proxy that refuses the connection is not one whose redirect
+   answers 403), so reproduce the failure in the environment that carries it with the same
+   artifact, and spike the fix there.
 4. **A candidate that works proves the RCA.** If none works, the RCA is wrong: go back to C1.
    Never implement, work around or shrink scope after a round in which nothing worked.
 5. **Spike code never ships.** Keep the winning mechanism and the evidence; write the
@@ -49,7 +53,12 @@ nothing has proven — a composition at its latest versions, a new mechanism, "t
    ([`/charly-internals:delegation`](/recipes/internals/delegation/)): the brief names the cause, the one candidate and the
    instrument; the worker returns commands, outputs and exit codes verbatim.
 4. **Record each result** — works or fails — with its commands, outputs and exit codes. Before
-   trusting a "fails", prove the instrument could observe ([`/charly-internals:evidence`](/recipes/internals/evidence/)).
+   trusting a "fails", prove the instrument could observe ([`/charly-internals:evidence`](/recipes/internals/evidence/)), and
+   prove the CANDIDATE'S code is the code that RAN: a candidate's instrumentation prints a marker
+   from the replaced path — the function and its inputs — and the marker must appear in the
+   output before that run's result means anything. A run that shows no change without the marker
+   is confounded (a stale binary, or a fix in the function the failing path never enters), never
+   a refutation.
 5. **Pick the winner.** If several work: fewer moving parts, the canonical mechanism, the
    producer side — and say why. If none works: stop, redo the RCA.
 6. **Discard the spike code and beds.**
@@ -74,6 +83,13 @@ nothing has proven — a composition at its latest versions, a new mechanism, "t
 | add or change a shape (SDD) | schema shapes | the CUE toolchain: the def compiles, the generated type round-trips, the gate accepts and rejects as intended |
 | move or fold existing code | the target layouts | the toolchain's own output — the compiler's or linter's call graph and sizes, file by file — never a reading, and never the shape a brief asserts |
 | edit on a high-risk assumption | — (one claim; the block's "RCA claim" is the assumption) | a disposable bed, before the edits that depend on it |
+| release a layer candy — a product with no `base:` of its own, in a repo that declares no box | the releases or versions in play | a fresh run of a bed that COMPOSES it in a consumer, pasted with what it resolved; the producer repo has no build of its own |
+
+A layer producer's live boundary is the consuming bed: its own gate is the static `box validate`.
+When the consumer already references the release being advanced (for another reason), that bed's run
+resolves it and is the spike. When the consumer can reference the change only through the tag this
+PR creates, the advance's consumer-visible effect — a version resolved, a Notice gone — is measured
+by the re-pin after that tag, and is never demanded as a pre-tag self-build.
 
 Running a bed — which one, launching it, reading its verdict: [`/charly-internals:bed-runs`](/recipes/internals/bed-runs/).
 
@@ -95,11 +111,13 @@ The body names the exemption it relies on and why it fits.
 | "The fix is obvious, no need to spike" | One candidate | It costs one spike-equivalent: write the failing test |
 | Only the candidate you prefer was spiked | The round is incomplete | Spike every plausible one |
 | No candidate works | The cause is wrong | Redo the RCA from its failure signatures |
+| Two repos' gates are each red only through the other's tag | A mutual import cycle, presented as an exemption | Spike each side against the other's BRANCH ref in a throwaway checkout: the carriers that fall name the ordered pair and prove the fix; then break the cycle (see [`/charly-internals:cutover-policy`](/recipes/internals/cutover-policy/)) — a red gate is never landed by attribution |
 | The spike passed, so its code is being committed | Spike code is shipping | Discard it; implement fresh; C11 still runs |
 | A guard, a fallback or a pinned-back version is added "to be safe" | An unproven caution | Prove the danger on a bed, or remove the guard |
 | The layers "probably compose" and the plan proceeds | The riskiest unknown is deferred to the most expensive moment | Build, deploy and check the composition now |
 | A bed is spent confirming what a skill already says, with nothing depending on it | Low risk | Use the skill lookup |
 | A candidate fails and dropping part of the plan looks easier | A scope change dressed as a result | Spike the next candidate; when none works the RCA is redone. Scope is never cut on a spike result |
+| A candidate "fails" and its changed code was never proven to run | The instrument could not see the change: a stale binary, or the fix in a function the failing path never enters | Print a marker from the replaced path, rebuild, re-run; every result read before the marker appeared is void |
 
 ## References
 

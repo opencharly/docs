@@ -7,7 +7,7 @@ description: "The preempt command word, served by the plugin-preempt plugin cand
 
 | | |
 |---|---|
-| **Served by** | [plugin-preempt](/reference/plugin/github-com-opencharly-plugin-preempt-v2026-274-0646/plugin-preempt/) |
+| **Served by** | [plugin-preempt](/reference/plugin/github-com-opencharly-plugin-preempt/plugin-preempt/) |
 | **Placement** | compiled-in (in-process) |
 
 `preempt` is a command word served by the `plugin-preempt` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

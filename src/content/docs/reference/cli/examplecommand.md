@@ -7,7 +7,7 @@ description: "The examplecommand command word, served by the plugin-example-comm
 
 | | |
 |---|---|
-| **Served by** | [plugin-example-command](/reference/plugin/github-com-opencharly-plugin-example-command-v2026-272-0057/plugin-example-command/) |
+| **Served by** | [plugin-example-command](/reference/plugin/github-com-opencharly-plugin-example-command/plugin-example-command/) |
 | **Placement** | compiled-in (in-process) |
 
 `examplecommand` is a command word served by the `plugin-example-command` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

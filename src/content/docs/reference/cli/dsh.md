@@ -7,7 +7,7 @@ description: "The dsh command word, served by the plugin-dsh plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-dsh](/reference/plugin/github-com-opencharly-plugin-dsh-v2026-272-0111/plugin-dsh/) |
+| **Served by** | [plugin-dsh](/reference/plugin/github-com-opencharly-plugin-dsh/plugin-dsh/) |
 | **Placement** | compiled-in (in-process) |
 
 `dsh` is a command word served by the `plugin-dsh` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -27,7 +27,8 @@ counterpart, authored as a `check:` step (`dsh: version`,
 `web-running`, `profile-list`, `plugin-list`): it runs dsh commands
 INSIDE the venue via cc.Exec().RunCapture — the one place plugin-dsh
 diverges from plugin-agentteams' host-based cc.ResolveEndpoint (the
-loopback-bound, token-authenticated web UI is probed in-box on
-127.0.0.1:3080 with the launch token from $DSH_HOME/web-token).
+loopback-bound web UI is probed in-box on 127.0.0.1:3080: the launch
+token from $DSH_HOME/web-token is exchanged on / and an /api/* call is
+then asserted).
 
 `charly --help` prints the command tree, including where `dsh` is invoked and under which parent.

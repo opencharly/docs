@@ -19,4 +19,4 @@ Advisory only — it never gates a merge.
 
 This box composes:
 
-- `@github.com/opencharly/layer-clawsweeper/candy/clawsweeper-review:v2026.320.1554`
+- `@github.com/opencharly/layer-clawsweeper/candy/clawsweeper-review:v2026.339.1745`

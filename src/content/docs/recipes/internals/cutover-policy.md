@@ -17,8 +17,10 @@ split work, keep an old path alive, or decide how much belongs in one pull reque
 ## Rules that never bend
 
 1. **A cutover is one pull request and one commit on `main` — in each repo it touches**,
-   landed producer first when it spans several. It is never phased — at plan
-   time or in execution — and an approved plan is implemented as written.
+   landed producer first when it spans several. A cutover larger than one pull request is split
+   into issues, one per coherent slice, each a complete cutover of what it names and each landed
+   as one pull request per repo. A surface is never carved into halves, and an approved plan is
+   implemented as written.
 2. **The whole scope lands**: every occurrence in scope and every sibling with the same
    mechanism, with code, tests, schemas, generated artifacts and docs moving together.
 3. **Delete; never deprecate.** No reader that accepts both old and new forms, no shim or alias
@@ -34,16 +36,19 @@ split work, keep an old path alive, or decide how much belongs in one pull reque
    messages, help text, fixtures, skills, docs ([`/charly-internals:evidence`](/recipes/internals/evidence/), sweeps).
 8. **Content that moves between repos exists somewhere at every commit**: the new home is
    merged before the removal merges; within one repo both land in one pull request.
-9. **A cutover is the largest coherent scope ONE gate can honestly prove** — never smaller
-   (batch instead), never incoherently larger (decompose instead), never one change carved in
-   two.
-10. **Size, time and context never justify stopping, splitting or shrinking.** Compact and
-    continue, or delegate to a worker with fresh context.
+9. **A cutover is whole for what its issue names** — one coherent slice, never a surface carved
+   into halves. A cutover too large for one pull request is split into ISSUES (the hive works
+   them in parallel, one per coherent slice), never into halves of one change.
+10. **Size, time and context never justify a half or a broken state.** Splitting is the
+    mechanism for size — into issues, each complete for what it names, each gated on its own —
+    never into a half-phase; compact and continue, or delegate a slice to a worker with fresh
+    context.
 
 ## The procedure
 
-1. **Plan it as one phase.** The tasks inside it are a breakdown, not phases with their own
-   sign-off.
+1. **Plan it as issues, not phases.** A cutover larger than one pull request is a set of issues
+   the hive works in parallel — one per coherent slice, each a complete cutover of what it names
+   and each gated on its own; the slices together are the phase, and none of them ships a half.
 2. **Spike first** — every candidate for each cause, every high-risk assumption
    ([`/charly-internals:spike`](/recipes/internals/spike/)) — then run the plan conformance pass ([`/charly-internals:design`](/recipes/internals/design/)).
 3. **Implement every task in one working tree.**
@@ -86,13 +91,47 @@ split work, keep an old path alive, or decide how much belongs in one pull reque
   bounds a batch, not its size; a backport batches with others to the same release target.
 - **Decomposition** splits ONE contract too large for a single commit into ordered units, landed
   one after another as forward motion — never as a way to stop.
-- **Splitting** one change's own scope to avoid doing all of it now is always forbidden.
+- **Splitting a surface into halves** — one change's own scope trimmed to avoid doing all of it
+  now — is always forbidden. Splitting the WORK into issues, one per coherent slice and each
+  complete for what it names, is the mechanism for size and never a way to stop.
 - **The gate is sized the same way**: the beds that can fail on the change. A whole roster is
   for a change to genuinely shared state.
 
 **Where the policy does not apply**: a purely additive change, an internal refactor of nothing
 consumers see, a bug fix with no schema or API change, a documentation-only change. C1 and C4
 to C7 still do.
+
+## A cutover across a MUTUAL repo import
+
+**When:** two repos' configs import each other's tags (a consumer pins the distro that pins the
+consumer), so each side's gate is red only through the other's tag — neither can validate green
+first. Measure it before concluding it: the `box validate` errors name only candies reached
+through the other side's tag, and the other side's errors name only candies reached through
+yours.
+
+**Do:** treat the cycle as a SEQUENCING defect and break it, never as a proof exemption.
+1. **Find the real fix content first.** A "reconciled" tree may still be red because the sweep
+   tool's edits were not all committed — `git status` must be clean before any conclusion; the
+   fix that makes the pair resolvable usually already exists, uncommitted, in one side's box
+   files while the tool's output labelled only `charly.yml`.
+2. **Spike each side against the other's branch** (a branch ref in a throwaway checkout, never
+   committed) and see which carriers fall. That names the ordered pair and proves the fix.
+3. **Walk the chain to its producer.** Each remaining old transitive tag is nameable
+   (`grep -rl '<repo>:<old-tag>'` over the cached repos); each namer is a repo that must advance
+   ITS pin — a producer leg of its own, filed or run in order.
+4. **A red gate is never landed by attribution.** A keeper sign-off satisfies a rule that
+   requires one; it cannot waive C11's zero-warnings requirement, and a class the rulebook does
+   not define is not a class. Fix the tree, or restructure the import so one side is green
+   first.
+5. **Find why the cycle exists at all.** It usually exists for a TEST: repo A imports repo B
+   only so one bed can render B's box — and B imports A because that is what its base is. Then
+   the cycle is a property of the test, and DESIGN decides it: a reference cycle is invalid
+   (D-VAL-3), and the proof of namespaced references belongs to core's tests (D-VAL-2's proof
+   split names that namespaced half D-VAL-9), not to a consumer repo's bed. Delete the reverse
+   edge and its bed; the cycle is gone and the product keeps the proof it owns.
+
+**Done when:** one side's `box validate` is green with no branch refs in the shipped tree, and
+the ordered legs that follow cite its tag.
 
 ## When it goes wrong
 
