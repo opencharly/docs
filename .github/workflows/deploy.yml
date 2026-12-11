@@ -120,7 +120,7 @@ jobs:
       - name: This job keeps fork pull requests off the fleet
         timeout-minutes: 5
         run: |
-          grep -qF "head.repo.fork == true) && 'ubuntu-latest'" .github/workflows/deploy.yml
+          grep -qE "^    runs-on: .*head\.repo\.fork == true\) && 'ubuntu-latest'" .github/workflows/deploy.yml
 
       - name: Check that every workflow step carries a deadline
         run: python3 .github/scripts/check_step_timeouts.py
@@ -199,8 +199,6 @@ jobs:
         timeout-minutes: 10
         with:
           node-version-file: .node-version
-          # The fleet runners keep their own npm cache.
-          package-manager-cache: false
 
       # The audit becomes a GATE (opencharly/docs#163). The production tree
       # was clean only by the accident of a lockfile: GHSA-rj75-hqrm-r3gf sat
