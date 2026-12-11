@@ -5,7 +5,7 @@
 
 ## Design identity
 
-OpenCharly is **the Agentic DevOps Factory for you and your agents.** The website is that
+OpenCharly is **the Agentic DevOps Factory for you and your hive.** The website is that
 factory's **monitor wall**. The factory itself is dark and out of sight. The site is the bank of
 camera feeds you watch it through. The design inspiration is a
 [lights-out factory](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)): a plant that runs
