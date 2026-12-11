@@ -9,6 +9,9 @@ description: "Authoring/modifying a charly PLUGIN — a candy with a `plugin:` b
 
 This card has additional detail pages:
 
+- [authoring-builtin-linkage](/recipes/internals/plugin/authoring-builtin-linkage/)
+- [authoring-placement](/recipes/internals/plugin/authoring-placement/)
+- [authoring-placement-matrix](/recipes/internals/plugin/authoring-placement-matrix/)
 - [authoring-recipes](/recipes/internals/plugin/authoring-recipes/)
 - [boundary-law](/recipes/internals/plugin/boundary-law/)
 - [cue-schema-contract](/recipes/internals/plugin/cue-schema-contract/)
@@ -76,12 +79,24 @@ candy from three things this file already requires: the `plugin.providers` list,
 The same three declarations are how an OUT-OF-TREE plugin documents itself — the generator cannot
 reach a repo it does not have, so its author publishes from the identical surface.
 
+## A payload field reaches the host through ONE mapping
+
+A command plugin sends the host a typed `#...Payload` over a HostBuild seam, and the host copies it
+onto its own command struct. A field the copy omits fails silently: the plugin parses the flag,
+sends it, and the host acts as if it were never set — the shape and the plugin both look complete.
+Write the copy as ONE function (`updateCmdFromPayload` in
+`charly/host_build_pod_lifecycle_dispatch.go` is the shape) with a test that sets every payload
+field and asserts each one arrives, so a new field has one place to land.
+
 ## Reference Index
 
 | Topic | File |
 |---|---|
 | The kernel/plugin boundary law (E/M/B/D/R, the decision procedure, the incomplete-seam self-test incl. the per-kind-map tell + the generated-index precedent, the host-boundary-object trap, the resolve-to-envelope canonical shape) — sole owner of this doctrine — plus the v2 target architecture end-state | [`references/boundary-law.md`](/recipes/internals/plugin/boundary-law/) |
-| The unified Provider model (transport-invisible dispatch, the `build` class, lifecycle phases, flat vs structural kind decode), placement (builtin/external × in-proc/out-of-process at build and deploy time), and the four authoring recipes (external, compiled-in, host-coupled kit, external command) | [`references/authoring-recipes.md`](/recipes/internals/plugin/authoring-recipes/) |
+| The placement default (external) and the one transport-invisible Provider, the `build` class, the in-proc reverse channel | [`references/authoring-placement.md`](/recipes/internals/plugin/authoring-placement/) |
+| The placement matrix — builtin/external × in-proc/out-of-process at deploy and build time, the lifecycle phases (F9) and the flat vs structural kind decode (F5) | [`references/authoring-placement-matrix.md`](/recipes/internals/plugin/authoring-placement-matrix/) |
+| The builtin linkage form (`source: builtin` vs the external github-ref `source:`) | [`references/authoring-builtin-linkage.md`](/recipes/internals/plugin/authoring-builtin-linkage/) |
+| The four authoring recipes (external, compiled-in, host-coupled kit, external command) | [`references/authoring-recipes.md`](/recipes/internals/plugin/authoring-recipes/) |
 | The per-plugin CUE schema contract (dev-time Go params, runtime schema-over-Describe RPC), the load gate + validator, and why plugin schemas are self-contained | [`references/cue-schema-contract.md`](/recipes/internals/plugin/cue-schema-contract/) |
 
 ## Verification
@@ -91,8 +106,7 @@ reach a repo it does not have, so its author publishes from the identical surfac
   `TestBuiltinPluginSchemasSplice` is the CI gate that every builtin schema splices).
 - `charly task cue-gen` — regenerates the spec module's own types in the spec repo; each plugin's `params` package is regenerated in its OWN repo by the same pipeline. Both are reproducible (a second run is a no-op).
 - `charly box validate` — the candy + `plugin:` block (`candy/plugin-box/validate_rules.go`'s
-  `IsPlugin` check — an explicit, documented 1:1 port of the former core `validatePluginCandy`, deleted
-  as dead code in the dead-code-radical-removal batch once its call site moved here —
+  `IsPlugin` check — an explicit, documented 1:1 port of the candy-validation rule —
   verifies each capability is well-formed and, for the LEGACY `source: builtin` linkage form, that
   the provider is actually compiled in; an external `source: github.com/...` candy needs no
   compiled-in wiring at all).
