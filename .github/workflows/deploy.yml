@@ -5,7 +5,7 @@
 # commit (no committed submodule — the charly submodule leaked the whole charly repo into
 # consumer fetch trees and was removed), and this workflow
 #
-#   1. clones the pinned charly (recursive, with its box/* submodules) into /tmp/charly
+#   1. clones the pinned charly (recursive, with its box/* submodules) into $RUNNER_TEMP/charly
 #      at CI time and checks out the recorded source commit, plus the pinned
 #      marketplace submodule (the corpus the skill pages project from),
 #   2. builds the standalone plugin-docs CLI binary at the pinned plugin tag (generation
@@ -67,7 +67,10 @@ env:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # The org's self-hosted fleet. A FORK PR runs untrusted code and never lands on it: the
+    # runners are long-lived and keep state between jobs. Several runners share one machine,
+    # so every scratch path is under the per-job $RUNNER_TEMP.
+    runs-on: ${{ (github.event.pull_request.head.repo.fork == true) && 'ubuntu-latest' || (vars.CI_RUNNER_LABEL || 'opencharly-ubuntu') }}
     # This job's TOTAL deadline. It is a backstop, not the discriminating
     # bound: the step bounds below are what say WHICH step died, and this
     # only fires when the whole job is stuck. Sized from the measured runs:
@@ -114,6 +117,11 @@ jobs:
       # opencharly/.github's canonical template, and a deadline added to the
       # copy here would be erased by the org's own reconcile pass — the
       # deadline belongs to the template (opencharly/.github#256).
+      - name: This job keeps fork pull requests off the fleet
+        timeout-minutes: 5
+        run: |
+          grep -qF "head.repo.fork == true) && 'ubuntu-latest'" .github/workflows/deploy.yml
+
       - name: Check that every workflow step carries a deadline
         run: python3 .github/scripts/check_step_timeouts.py
         timeout-minutes: 5
@@ -166,11 +174,11 @@ jobs:
         # deploy's own checkouts or on the order the steps run in.
         run: |
           set -o pipefail
-          bash .github/scripts/check_pin_currency.sh . | tee /tmp/pin-currency.txt
+          bash .github/scripts/check_pin_currency.sh . | tee "$RUNNER_TEMP/pin-currency.txt"
           {
             echo "### pinned inputs"
             echo ""
-            cat /tmp/pin-currency.txt
+            cat "$RUNNER_TEMP/pin-currency.txt"
           } >>"$GITHUB_STEP_SUMMARY"
 
       - name: Fetch the pinned charly source (CI-time temp checkout, recursive for box/*)
@@ -180,18 +188,19 @@ jobs:
           # submodules: --recursive at clone time pulls each box at its default-branch HEAD,
           # but the committed docs content was generated against the box commits the pinned
           # charly checkout records — checkout-then-init pins them exactly.
-          git clone "$CHARLY_REPO" /tmp/charly && git -C /tmp/charly checkout "$CHARLY_PIN" && git -C /tmp/charly submodule update --init --recursive
+          git clone "$CHARLY_REPO" "$RUNNER_TEMP/charly" && git -C "$RUNNER_TEMP/charly" checkout "$CHARLY_PIN" && git -C "$RUNNER_TEMP/charly" submodule update --init --recursive
           # The four root narratives (SOUL.md/VISION.md/GRIEVANCES.md/LIBERATION.md) moved
           # from the charly root to the UMBRELLA root (opencharly/opencharly#357); the
           # generator reads them from the umbrella checkout passed as --narrative below.
           # No submodule init — only the root files are read.
-          git clone "$UMBRELLA_REPO" /tmp/umbrella && git -C /tmp/umbrella checkout "$UMBRELLA_PIN"
+          git clone "$UMBRELLA_REPO" "$RUNNER_TEMP/umbrella" && git -C "$RUNNER_TEMP/umbrella" checkout "$UMBRELLA_PIN"
 
       - uses: actions/setup-node@v7
         timeout-minutes: 10
         with:
           node-version-file: .node-version
-          cache: npm
+          # The fleet runners keep their own npm cache.
+          package-manager-cache: false
 
       # The audit becomes a GATE (opencharly/docs#163). The production tree
       # was clean only by the accident of a lockfile: GHSA-rj75-hqrm-r3gf sat
@@ -227,7 +236,7 @@ jobs:
         run: python3 .github/scripts/test_check_dependency_advisories.py
 
       # setup-go hashes only files inside GITHUB_WORKSPACE. Keep the module it
-      # actually compiles here, rather than keying its cache on /tmp/charly.
+      # actually compiles here, rather than the pinned charly checkout outside the workspace.
       - name: Fetch the pinned docs generator
         timeout-minutes: 10
         run: git clone --depth 1 --branch v2026.336.1441 https://github.com/opencharly/plugin-docs.git .docs-generator
@@ -236,12 +245,13 @@ jobs:
         timeout-minutes: 10
         with:
           go-version-file: .docs-generator/candy/plugin-docs/go.mod
-          cache-dependency-path: .docs-generator/candy/plugin-docs/go.sum
+          # The fleet runners keep their own module cache.
+          cache: false
 
       - name: Build the standalone plugin-docs CLI binary
         timeout-minutes: 15
         working-directory: .docs-generator/candy/plugin-docs
-        run: go build -o /tmp/plugin-docs-bin ./cmd/serve
+        run: go build -o "$RUNNER_TEMP/plugin-docs-bin" ./cmd/serve
 
       - name: Test the generated-content drift gate
         timeout-minutes: 10
@@ -250,9 +260,9 @@ jobs:
       - name: Write the corpus wiring candy from the pins file
         timeout-minutes: 5
         run: |
-          mkdir -p /tmp/charly/candy/docs-corpus
-          cp .github/docs-corpus/build_wiring.py /tmp/build_wiring.py
-          python3 /tmp/build_wiring.py .github/docs-corpus/pins.tsv /tmp/charly/candy/docs-corpus/charly.yml
+          mkdir -p "$RUNNER_TEMP/charly/candy/docs-corpus"
+          cp .github/docs-corpus/build_wiring.py "$RUNNER_TEMP/build_wiring.py"
+          python3 "$RUNNER_TEMP/build_wiring.py" .github/docs-corpus/pins.tsv "$RUNNER_TEMP/charly/candy/docs-corpus/charly.yml"
 
       - name: Regenerate the generated content from the pinned charly
         # 30 min, from the measured runs: this step is the whole cost of the
@@ -273,9 +283,9 @@ jobs:
         # from), --out at this repo's content tree. The generator's link/sidebar gates run
         # inside this step: a dead link fails the run.
         run: |
-          cd /tmp/charly && /tmp/plugin-docs-bin generate \
-            --root /tmp/charly \
-            --narrative /tmp/umbrella \
+          cd "$RUNNER_TEMP/charly" && "$RUNNER_TEMP/plugin-docs-bin" generate \
+            --root "$RUNNER_TEMP/charly" \
+            --narrative "$RUNNER_TEMP/umbrella" \
             --plugins ${{ github.workspace }}/marketplace \
             --out ${{ github.workspace }}/src/content/docs
 
