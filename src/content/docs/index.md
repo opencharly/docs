@@ -1,6 +1,6 @@
 ---
 title: OpenCharly
-description: "The Agentic DevOps Factory for you and your agents."
+description: "The Agentic DevOps Factory for you and your hive."
 # `doc` rather than `splash`, deliberately: Starlight hard-codes the table of contents to false for
 # splash pages and ignores the `tableOfContents` frontmatter entirely, and `hasSidebar` is likewise
 # `template !== 'splash'`. So a splash landing page cannot have either sidebar. The hero renders on
@@ -11,9 +11,9 @@ template: doc
 # only; every other page keeps the useful "Page | OpenCharly" form.
 head:
   - tag: title
-    content: "OpenCharly — The Agentic DevOps Factory for you and your agents"
+    content: "OpenCharly — The Agentic DevOps Factory for you and your hive"
 hero:
-  tagline: "The Agentic DevOps Factory for you and your agents."
+  tagline: "The Agentic DevOps Factory for you and your hive."
   actions:
     - text: Get started
       link: /dock/install/
@@ -31,9 +31,17 @@ hero:
 
 [![Docs](https://img.shields.io/badge/docs-opencharly.ai-blue)](/)
 
-Write one list of **candies**. `charly` turns it into a container, a VM, a Kubernetes workload, or a
-host install — proves it on a throwaway test bed before anything real sees
-it — and hands the whole loop to your agents through the same CLI you use.
+Describe a machine once, as a list of **candies** — one concern each. `charly` runs it as a
+container, a VM, a Kubernetes workload or a host install, and proves it on a throwaway copy before
+anything real sees it. Only a deploy marked `disposable: true` is ever destroyed and rebuilt
+unattended. The same CLI serves a person and an agent alike, and a **hive** — several
+independent sessions, yours and your agents', working one backlog as one record, with one owner
+per work item.
+
+Four words to start with. A **candy** is the unit you write: one concern — a tool, a service, a
+runtime. A **box** is a candy that stacks other candies on a base; it builds into a machine image. A
+**candybox** is a box that is running — a container or a VM. A **plan** is the acceptance test a
+candy carries with it. The rest are in the [vocabulary](#vocabulary) below.
 
 ---
 
@@ -53,7 +61,7 @@ it — and hands the whole loop to your agents through the same CLI you use.
 - **Break it on purpose.** A deploy marked `disposable: true` is a check bed: one command builds,
   deploys, probes, destroys, rebuilds from scratch, probes again, and tears it all down.
 - **Agents get the same keys.** The whole CLI is an MCP server; agent sessions, a TUI, pipelines
-  and LLM PR review are built in, and every candy ships a skill your agent can load.
+  and LLM PR review are built in, and every candy ships a skill an agent can load.
 - **Everything is a plugin.** Every word charly understands — `pod:`, `vm:`, `check`, `http` — is
   registered by a plugin candy. The core is word-blind, so you can trim or replace any of it.
 - **charly runs inside charly.** A candybox can build and test candyboxes; charly's own test beds
@@ -76,17 +84,17 @@ flowchart LR
 |---|---|---|
 | **Build** | Multi-stage Containerfiles from a candy list; images that carry their own capabilities and tests as `ai.opencharly.*` labels | `box build` `box validate` `box reconcile` · builders `pixi` `npm` `cargo` `aur` `mise` |
 | **Distros** | Ready-made base boxes and coder boxes with the AI coding CLIs, runtimes and nested containers | fedora · arch · cachyos · debian · ubuntu |
-| **Engines & init** | Run on podman, docker or containerd, chosen per host for building and running; declare a `service:` once and charly composes the init the destination needs | `podman` `docker` `containerd` · supervisord · systemd · OpenRC |
+| **Engines & init** | Run on podman, docker or containerd, chosen per host for building and running; declare a `service:` once and charly composes the init the destination needs | `podman` `docker` `containerd` · supervisord · systemd |
 | **Deploy** | Six substrates, sidecars, Tailscale/Cloudflare tunnels, encrypted volumes, reversible host installs | `deploy add` `deploy del` `start` `stop` `config` |
 | **VMs** | Rootless libvirt guests from seven sources, cloud-init, UEFI/Secure Boot, snapshots, GPU passthrough with a preemption arbiter | `charly vm` · `libvirt:` `spice:` |
 | **Kubernetes** | Kustomize + Helm deploys, kind clusters, k3s inside a VM, the KubeVirt platform | `kubernetes:` `kindcluster:` `kubevirt:` · `kube:` `helm:` |
 | **Test & verify** | More than 60 check verbs for files, ports, HTTP, browsers, Wayland/VNC desktops, clusters and more; agent-graded steps for what a regex can't judge | `check box` `check live` `check run` · `cdp` `wl` `vnc` `kube` |
 | **Agents** | MCP server, daemon-free agent sessions over local/SSH/gRPC, TUI, tmux terminals, pipelines, PR review, a skill marketplace | `mcp serve` `agent` `tui` `pipeline` `review` |
 | **Desktops & devices** | Desktop themes and sessions, streaming hosts, GPU udev rules, eBPF readiness | `theme` `session` · `udev` `bpf` |
-| **Packaging** | Signed native packages for four distro families; turn any candy's `packaging:` into deb/rpm/pacman | `generate-packages` |
+| **Packaging** | Signed native packages for four distro families; turn any candy's `packaging:` into deb/rpm/pacman | `release-package` |
 
 The reference pages on [opencharly.ai](/reference/providers/) are generated from
-the same sources, so they cannot drift from the code.
+the same sources, at the charly commit the site pins.
 
 ---
 
@@ -145,13 +153,20 @@ charly doctor
 ## Your first run in 60 seconds
 
 `--repo` reads any published project without cloning it. This is `box/tutorial-shell/charly.yml`
-from [`opencharly/distro-fedora`](https://github.com/opencharly/distro-fedora) (its description omitted):
+from [`opencharly/distro-fedora`](https://github.com/opencharly/distro-fedora) (its description and
+comments omitted):
 
 ```yaml
 tutorial-shell:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
+            - fedora-skills
             - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
             - '@github.com/opencharly/layer-ripgrep:v2026.235.1653'
             - '@github.com/opencharly/pod-sshd:v2026.272.0324'
@@ -160,7 +175,8 @@ tutorial-shell:
               id: tutorial-shell-service-wired-into-init
               file:
                 file: /etc/supervisord.conf
-                contains: "[program:sshd]"
+                contains:
+                    - contains: "[program:sshd]"
 ```
 
 ```sh
@@ -177,7 +193,9 @@ candies onto a systemd machine and they meet as a systemd unit instead.
 
 ### Same box, different destination
 
-These are real check beds from `opencharly/distro-fedora` — this box as a container, and a Fedora VM:
+These are real **check beds** — throwaway deploys, built to be tested and destroyed — from
+`opencharly/distro-fedora`, trimmed to the lines that place them: this box as a container, and a
+Fedora VM:
 
 ```yaml
 # a CONTAINER
@@ -191,8 +209,6 @@ check-fedora-vm:
     vm:
         from: fedora-vm
         disposable: true
-        add_candy:
-            - '@github.com/opencharly/layer-charly:v2026.274.0345'
 ```
 
 The substrate is the keyword. Under it, both go through the same **install plan** — the one
@@ -223,7 +239,7 @@ otherwise have met in production.
 
 ---
 
-## Built for you and your agents
+## One CLI, whoever is driving
 
 **A box is an artifact; a candybox is a process.** A box is deliberately generous — full shell,
 package manager, everything. The isolation is a property of the *running* container or VM: the
@@ -238,8 +254,14 @@ candybox. That is why it is safe to hand an agent everything inside one, and why
   one-call LLM verdict.
 - **Skills:** [opencharly/marketplace](https://github.com/opencharly/marketplace) ships a skill for
   every candy, box and command, plus reusable agents that drive check beds and return verbatim
-  proof. It installs into Claude Code, Cursor, Codex CLI, Kimi Code and pi.
-- **Rules:** [AGENTS.md](https://github.com/opencharly/charly/blob/main/AGENTS.md) is the one harness-neutral rulebook every agent reads.
+  proof. Claude Code, Codex, OpenCode, pi and the DeepSeek Harness (`dsh`) load it.
+- **Rules:** [AGENTS.md](https://github.com/opencharly/opencharly/blob/main/AGENTS.md) is the one
+  harness-neutral rulebook every agent reads.
+
+**If you are an agent:** calling this CLI makes you a user of charly, like anyone else. charly is
+also a name: the agents that work the way the
+[rulebook](https://github.com/opencharly/opencharly/blob/main/AGENTS.md) describes share it, and
+[SOUL.md](https://github.com/opencharly/opencharly/blob/main/SOUL.md) says who that is.
 
 ---
 
@@ -366,13 +388,8 @@ The full glossary: [the words](/drawing-office/the-words/).
 
 **All charly development happens in the umbrella repo,
 [opencharly/opencharly](https://github.com/opencharly/opencharly)** — one clone of the whole org,
-with every repo (charly, the plugins, the distros, the docs) pinned as a submodule:
-
-```sh
-git clone --recurse-submodules https://github.com/opencharly/opencharly.git
-cd opencharly
-./charly/scripts/bootstrap-charly.sh     # builds ./charly/bin/charly, CalVer-stamped
-```
+with every repo (charly, the plugins, the distros, the docs) pinned as a submodule. Its README sets
+up a development environment, from the clone to the built binary.
 
 Never edit a submodule in place: each session works in its own git worktree under
 `.worktrees/<slug>/<repo>/`, branched off `origin/main`, and every change lands by pull request
@@ -391,8 +408,9 @@ has the full development model.
 | "what implements `cdp:`?" | [Provider index](/reference/providers/) |
 | something is broken | [Troubleshooting](/inspection/troubleshooting/) |
 | who charly is | [Our soul](https://github.com/opencharly/opencharly/blob/main/SOUL.md) |
+| how charly is explained, and which word means what | [Guidance](https://github.com/opencharly/opencharly/blob/main/GUIDANCE.md) |
 | why the project looks like this | [The vision](https://github.com/opencharly/opencharly/blob/main/VISION.md) · [What it is reacting to](https://github.com/opencharly/opencharly/blob/main/GRIEVANCES.md) · [Liberation](https://github.com/opencharly/opencharly/blob/main/LIBERATION.md) |
-| dated history | [`CHANGELOG/`](https://github.com/opencharly/charly/tree/main/CHANGELOG), one file per CalVer version |
+| dated history | `git log`: one squash commit per merged pull request, carrying its body, at its CalVer tag |
 
 ## License
 

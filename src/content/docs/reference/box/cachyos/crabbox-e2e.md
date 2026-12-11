@@ -18,5 +18,5 @@ This box composes:
 - `@github.com/opencharly/layer-crabbox:v2026.293.1001`
 - `@github.com/opencharly/plugin-crabbox/candy/plugin-crabbox:v2026.293.1011`
 - `@github.com/opencharly/pod-crabbox-coordinator:v2026.293.1003`
-- `@github.com/opencharly/layer-container-nesting:v2026.293.1724`
+- `@github.com/opencharly/layer-container-nesting:v2026.338.0835`
 - `crabbox-nesting-dns`

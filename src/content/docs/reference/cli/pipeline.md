@@ -7,7 +7,7 @@ description: "The pipeline command word, served by the plugin-pipeline plugin ca
 
 | | |
 |---|---|
-| **Served by** | [plugin-pipeline](/reference/plugin/github-com-opencharly-plugin-pipeline-v2026-282-2329/plugin-pipeline/) |
+| **Served by** | [plugin-pipeline](/reference/plugin/github-com-opencharly-plugin-pipeline/plugin-pipeline/) |
 | **Placement** | runtime (out-of-process over gRPC) |
 
 `pipeline` is a command word served by the `plugin-pipeline` plugin candy. This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
@@ -15,8 +15,9 @@ description: "The pipeline command word, served by the plugin-pipeline plugin ca
 ## About the plugin that serves it
 
 The workflow front-end — domain-neutral: resolve + validate a declared
-kind:pipeline entity (spec.Pipeline, `steps:`), lower it with
-sdk/workflowkit to the (workflow.lobster, charly.yml) pair, and dispatch
+kind:pipeline entity (`#Pipeline`, `stage:` — declared HERE, on this
+plugin's kind capability), lower it with this repo's workflowkit to the
+(workflow.lobster, charly.yml) pair, and dispatch
 the pair to the `workflow` provider class as workflow-run. Also the bare
 agent runtime (the standalone 'charly pipeline agent'), deterministic
 probe verbs, template/frontmatter rendering, and skills by @github candy

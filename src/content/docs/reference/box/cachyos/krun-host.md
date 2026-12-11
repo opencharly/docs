@@ -35,4 +35,4 @@ spelling the containerd handler names.
 This box composes:
 
 - `@github.com/opencharly/layer-containerd/candy/layer-containerd:v2026.318.0946`
-- `@github.com/opencharly/layer-krun:v2026.314.0707`
+- `@github.com/opencharly/layer-krun:v2026.338.0949`

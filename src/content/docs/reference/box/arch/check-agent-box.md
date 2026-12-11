@@ -24,5 +24,5 @@ This box composes:
 - `@github.com/opencharly/layer-supervisord:v2026.314.0710`
 - `@github.com/opencharly/layer-tmux:v2026.314.0710`
 - `@github.com/opencharly/pod-sshd:v2026.328.0748`
-- `@github.com/opencharly/layer-pi-agent:v2026.314.0709`
+- `@github.com/opencharly/layer-pi-agent:v2026.342.2220`
 - `@github.com/opencharly/layer-claude-code:v2026.314.0705`

@@ -7,7 +7,7 @@ description: "The alias command word, served by the plugin-alias plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-alias](/reference/plugin/github-com-opencharly-plugin-alias-v2026-271-2241/plugin-alias/) |
+| **Served by** | [plugin-alias](/reference/plugin/github-com-opencharly-plugin-alias/plugin-alias/) |
 | **Placement** | compiled-in (in-process) |
 
 `alias` is a command word served by the `plugin-alias` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

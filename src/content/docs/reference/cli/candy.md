@@ -7,7 +7,7 @@ description: "The candy command word, served by the plugin-candy plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-candy](/reference/plugin/github-com-opencharly-plugin-candy-v2026-313-1445/plugin-candy/) |
+| **Served by** | [plugin-candy](/reference/plugin/github-com-opencharly-plugin-candy/plugin-candy/) |
 | **Placement** | compiled-in (in-process) |
 
 `candy` is a command word served by the `plugin-candy` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

@@ -7,7 +7,7 @@ description: "The clean command word, served by the plugin-clean plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-clean](/reference/plugin/github-com-opencharly-plugin-clean-v2026-322-1315/plugin-clean/) |
+| **Served by** | [plugin-clean](/reference/plugin/github-com-opencharly-plugin-clean/plugin-clean/) |
 | **Placement** | compiled-in (in-process) |
 
 `clean` is a command word served by the `plugin-clean` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -17,8 +17,11 @@ description: "The clean command word, served by the plugin-clean plugin candy."
 COMPILED-IN charly COMMAND-class plugin that OWNS the externalized `charly clean`
 CLI — the build-artifact retention/prune surface. The plugin owns the command end to
 end: the flag grammar (--dry-run / --images / --check / --deep / --cache / --scopes /
---build-cache / --store / --keep / --invalidate), the category orchestration, and the
-report output.
+--build-cache / --exports / --store / --keep / --invalidate), the category orchestration,
+and the report output. --exports removes the builder's INTERMEDIATE OCI export archives
+(one per build, deleted when its bridge completes; only a failed or crashed build leaves
+one — opencharly/plugin-build#64), guarded by the live-build floor AND an open-handle
+scan, because the lock alone was measured empty while a build was mid-resolve.
 No plugin-specific command LOGIC is left in core.
 
 The CATEGORY SET is declared once, in schema/clean.cue (`#CleanPlugin.categories`), and the
@@ -66,44 +69,41 @@ so its absence can no longer mean two different things.
 
 This plugin OWNS the SHARED retention ENGINE too (retention.go:
 pruneImagesByRetention / pruneCheckRuns / pruneBuildCandyDirs / invalidateImageTags /
-pruneDeepDanglingImages + the charly-labeled image-tag CalVer/label inventory) — K1-alpha
-core-minimization relocated it here from charly/retention.go, since it has ZERO
-core-only dependencies (kit.CalVer/kit.ParseCalVer/kit.ListLocalImages/kit.BuildActivityDir
-are all sdk-portable). Image-tag retention orders by CREATION TIME — the only recency
+pruneDeepDanglingImages + the charly-labeled image-tag CalVer/label inventory), built on
+sdk-portable primitives only (kit.CalVer/kit.ParseCalVer/kit.ListLocalImages/
+kit.BuildActivityDir). Image-tag retention orders by CREATION TIME — the only recency
 key total over the tags charly mints — with the build-tag CalVer as the tiebreak, and
 budgets two ordinals per box (the newest N distinct IMAGES, a distinct image being a
 distinct content identity = the image-config digest the engine reports as the image ID,
 and at most N tags of each). The `ai.opencharly.version` label is DELIBERATELY NOT an
-ordering key: the schema-versioning-removal cutover stopped emitting it, so ordering by
-it ranked a pre-cutover labelled image ABOVE a newer unlabelled one — an inversion that
-selected the newest image for removal (opencharly/plugin-clean#10). It survives only as
-the `charly box list tags` version column, whose wire field the spec repo still defines;
-the retention exemption (a tag whose `:YYYY.DDD.HHMM` cannot be read is never removed)
-therefore guards on the build tag ALONE. `charly clean`'s own CLI calls the engine LOCALLY (no wire hop,
-same package). The other three callers — `charly box build`'s post-build prune,
-`charly box list tags`, and candy/plugin-check's post-run prune — reach it via
-verb:retention (a spec.RetentionRequest → spec.RetentionReply Invoke), the SAME
-peer/core-adapter pattern verb:credential/verb:gpu/verb:tunnel already use: core's two
-callers (already running LoadConfig in-process) resolve defaults.keep_images/
-keep_check_runs themselves and pass the resolved ints in the request; plugin-check (a
-peer plugin, not core) reaches verb:retention via InvokeProvider.
+ordering key: charly writes no such label, and ordering by it would rank an older
+labelled image ABOVE a newer unlabelled one, an inversion that selects the newest image
+for removal. It appears only as the `charly box list tags` version column, whose wire
+field the spec repo defines; the retention exemption (a tag whose `:YYYY.DDD.HHMM`
+cannot be read is never removed) therefore guards on the build tag ALONE. `charly
+clean`'s own CLI calls the engine LOCALLY (no wire hop, same package). Four peer
+callers — `charly box build`'s post-build prune and `charly box list tags`
+(candy/plugin-box), candy/plugin-check's post-run prune, and `charly vm build`'s
+post-build prune (candy/plugin-vm) — reach it via verb:retention (a
+spec.RetentionRequest → spec.RetentionReply Invoke over InvokeProvider), the SAME peer
+pattern verb:credential/verb:gpu/verb:tunnel use: every caller passes the
+retention it read, and the engine never reads a document itself.
 
-The project's defaults.keep_images/keep_check_runs, for ITS OWN CLI (`charly clean`,
-no --keep flag), resolve PLUGIN-SIDE via the shared
-sdk/loaderkit.ResolveRetentionDefaultsViaExecutor (K-wave 2 cone R6 — the former
-"retention-defaults" HostBuild seam charly/host_build_retention_defaults.go is
-DELETED: the loader is plugin-reachable over the reverse channel, so every
-verb:retention caller resolves the tunables itself; "retention" is a class-generic
-action noun, not a provider word (F11).
+What every pruning command keeps is the MACHINE's: the local document's
+`section: {operations: {retention: {image, check_run}}}` (DESIGN D-STORE-16, "Every
+command that prunes reads that one section"), read through kit.LocalRetention — by this
+plugin's own CLI (`charly clean`, unless --keep overrides it), and by every
+verb:retention caller, which passes it as RetentionRequest.Retention. An absent count
+disables its category. "retention" is a class-generic action noun, not a provider word
+(F11).
 
-clean is COMPILED-IN (listed in charly/charly.yml compiled_plugins) because command:clean's
-Invoke(OpRun) needs the in-proc reverse channel — threaded by dispatchInProcCommand
-("Seam A") — to reach the host loader legs for the retention-defaults resolve. The
-out-of-process CliMain path has no reverse channel, so the categories needing a resolved
-keep-default (images/check/deep) error there; list/invalidate need no default and run
-standalone even out-of-process. There is NO hidden core-command forward — the plugin
-does the work directly, resolving the project config default itself; no core symbol
-crosses the boundary, no ad-hoc podman.
+clean is COMPILED-IN (listed in charly/charly.yml compiled_plugins) because the `--store`
+category reads the user configuration over the in-proc reverse channel threaded by
+dispatchInProcCommand ("Seam A"). The out-of-process CliMain path has no reverse
+channel, so `--store` refuses there; the retention categories read the local document
+as a file and run standalone in either placement. There is NO hidden core-command
+forward — the plugin does the work directly; no core symbol crosses the boundary, no
+ad-hoc podman.
 
 The `scopes` category reaps HUNG transient build scopes — the systemd USER scopes
 buildah/podman put a build container into (`<runtime>-buildah-<id>.scope`; measured live
@@ -116,8 +116,8 @@ days at 309% CPU and 12.27 load on 16 cores). A scope is stopped
 down) only when it has been ACTIVE for at least 1h AND no buildah/podman builder process
 is alive anywhere on the host; the sweep also declines wholesale while charly's own
 build-activity lock is held. It runs by default and with --deep, and any other explicit
-category suppresses it. It needs neither the engine binary nor the resolved
-keep-defaults, so it is a CLI-only host-hygiene surface: no peer reaches it over
+category suppresses it. It needs neither the engine binary nor the retention, so it
+is a CLI-only host-hygiene surface: no peer reaches it over
 verb:retention, and no new spec wire field carries it.
 
 The `build-cache` category reclaims the builder's PERSISTENT cache — the one large artefact
@@ -157,10 +157,31 @@ rebuild of a referenced tag reclaimable), keeps every entry a reference or a con
 address reaches, and evicts the rest before reclaiming the blobs no surviving entry
 reaches. It REFUSES — and evicts nothing — when a state surface cannot be read: an
 unreadable surface is not an empty one, and assuming nothing is referenced would delete
-the image a running deployment was built from. The size budget is AUTHORED in
-schema/clean.cue (`#CleanPlugin.store_budget`, SDD) and never a Go constant; an
-over-budget store is REPORTED, because the only entries left are the ones state
-references. It never fires on a bare `charly clean`, and a live build makes it DECLINE.
+the image a running deployment was built from. The CEILING is the MACHINE's: the user
+configuration (~/.config/charly/charly.yml, D-STORE-2) authors
+`clean: {store_budget: {bytes: ...}}` (int & >0, int64-projected), and
+schema/clean.cue's `#CleanPlugin.store_budget` (32 GiB, SDD) is the FALLBACK for a machine
+that authors nothing — the report names which applied (`ceiling: user config` /
+`ceiling: plugin default`). An UNREADABLE configuration, or an authored non-positive
+value, REFUSES rather than falling back: a parse failure must never evict a machine's
+builds under a ceiling it never wrote. Because the configuration is read over the reverse
+channel, the store category requires compiled-in placement. An over-budget store is
+REPORTED, because the only entries left are the ones state references. It never fires on a
+bare `charly clean`, and a live build makes it DECLINE.
+
+The `--cache` category also disposes of the store roots the migration record retires, and one
+of them is an INGEST rather than a removal (opencharly/plugin-clean#30): when sdk#556 moved
+the image store out of W3.6's data root ($XDG_DATA_HOME/charly/images) it moved the reader
+and the writer and left the CONTENT behind — hundreds of GiB at a path nothing resolved.
+That tree is re-published entry by entry into the cache root's `registry` store (blobs
+hardlinked where the trees share a filesystem, copied otherwise, reported either way), each
+descriptor re-keyed into the current entry shape, every entry and every reference VERIFIED
+before the source is removed, and `--store` then applies D-STORE-7 to the result. There is
+no keep set, so no state surface can make it unsafe; the refusals are about the bytes it
+moves and each names itself. The pre-relocation path is a recorded legacy fact, not a root:
+D-STORE-1 (DESIGN.md:2482) declares four roots and data is not one (spec#375 reverted
+RootData), so the path is spelled once in the retirement record and expanded by one
+function that resolves no store.
 
 The `--cache` category's routing was fixed in the same change (opencharly/plugin-clean#27):
 the sweep used to run in two halves and SKIP the storekit half whenever the two store

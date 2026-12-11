@@ -7,7 +7,7 @@ description: "The set:box command word, served by the plugin-authoring plugin ca
 
 | | |
 |---|---|
-| **Served by** | [plugin-authoring](/reference/plugin/github-com-opencharly-plugin-authoring-v2026-271-2244/plugin-authoring/) |
+| **Served by** | [plugin-authoring](/reference/plugin/github-com-opencharly-plugin-authoring/plugin-authoring/) |
 | **Placement** | compiled-in (in-process) |
 
 `set:box` is a command word served by the `plugin-authoring` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

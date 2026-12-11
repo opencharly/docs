@@ -7,7 +7,7 @@ description: "The cmd command word, served by the plugin-cmd plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-cmd](/reference/plugin/github-com-opencharly-plugin-cmd-v2026-272-2039/plugin-cmd/) |
+| **Served by** | [plugin-cmd](/reference/plugin/github-com-opencharly-plugin-cmd/plugin-cmd/) |
 | **Placement** | compiled-in (in-process) |
 
 `cmd` is a command word served by the `plugin-cmd` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

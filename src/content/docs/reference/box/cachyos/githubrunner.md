@@ -16,8 +16,8 @@ This box composes:
 
 - `cachyos-os-skills`
 - `@github.com/opencharly/layer-agent-forwarding:v2026.274.0608`
-- `@github.com/opencharly/pod-github-runner:v2026.279.0028`
-- `@github.com/opencharly/layer-charly:v2026.336.1912`
+- `@github.com/opencharly/pod-github-runner:v2026.342.1001`
+- `@github.com/opencharly/layer-charly:v2026.342.0134`
 - `@github.com/opencharly/layer-gh:v2026.272.0136`
-- `@github.com/opencharly/pod-dbus:v2026.274.0648`
-- `@github.com/opencharly/layer-container-nesting:v2026.293.1724`
+- `@github.com/opencharly/pod-dbus:v2026.338.0839`
+- `@github.com/opencharly/layer-container-nesting:v2026.338.0835`

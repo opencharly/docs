@@ -7,9 +7,8 @@ description: "The bpf command word, served by the plugin-bpf plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-bpf](/reference/plugin/github-com-opencharly-plugin-bpf-v2026-260-1008/plugin-bpf/) |
+| **Served by** | [plugin-bpf](/reference/plugin/github-com-opencharly-plugin-bpf/plugin-bpf/) |
 | **Placement** | runtime (out-of-process over gRPC) |
-| **Version** | `2026.243.0001` |
 
 `bpf` is a command word served by the `plugin-bpf` plugin candy. This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
 

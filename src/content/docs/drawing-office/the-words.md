@@ -93,13 +93,13 @@ same file without contradiction: the file is a candy, and its `base:` decides wh
 
 All three are real and shipped:
 
-**A layer** — [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep-v2026-235-1653/ripgrep/) installs one concern and proves it: a single `package:` plus a `plan:` of deterministic checks, the first asserting the `rg` binary lands at `/usr/bin/rg`.
+**A layer** — [`ripgrep`](/reference/candy/github-com-opencharly-layer-ripgrep/ripgrep/) installs one concern and proves it: a single `package:` plus a `plan:` of deterministic checks, the first asserting the `rg` binary lands at `/usr/bin/rg`.
 
 **A box** — [`tutorial-shell`](/reference/box/fedora/tutorial-shell/) is the same keyword plus a
 `base:` and a list of candies to compose: on the bare Fedora base it stacks a tool layer
 (`ripgrep`), a service layer (`sshd`), and the `supervisord` init.
 
-**A plugin** — [`plugin-example`](/reference/candy/github-com-opencharly-plugin-example-v2026-272-0057/plugin-example/) is the layer shape plus a
+**A plugin** — [`plugin-example`](/reference/candy/github-com-opencharly-plugin-example/plugin-example/) is the layer shape plus a
 `plugin:` block, and it teaches `charly` a new check verb: its `providers:` list declares
 `verb:exampleprobe`, and its `source:` points at its own repo,
 `github.com/opencharly/plugin-example/candy/plugin-example`.

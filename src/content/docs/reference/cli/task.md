@@ -7,7 +7,7 @@ description: "The task command word, served by the plugin-task plugin candy."
 
 | | |
 |---|---|
-| **Served by** | [plugin-task](/reference/plugin/github-com-opencharly-plugin-task-v2026-332-0323/plugin-task/) |
+| **Served by** | [plugin-task](/reference/plugin/github-com-opencharly-plugin-task/plugin-task/) |
 | **Placement** | compiled-in (in-process) |
 
 `task` is a command word served by the `plugin-task` plugin candy. This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

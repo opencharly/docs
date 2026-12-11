@@ -43,7 +43,7 @@ deployment and judges. That half stays opt-in; the deterministic half never is.
 
 ## In practice
 
-The [ripgrep candy's plan](/reference/candy/github-com-opencharly-layer-ripgrep-v2026-235-1653/ripgrep/)
+The [ripgrep candy's plan](/reference/candy/github-com-opencharly-layer-ripgrep/ripgrep/)
 is a real one. Note that it does not merely assert the binary exists — it asserts the tool
 *behaves*, including the negative case: the binary lands at a fixed path, `rg --version` reports a
 parseable version, a present pattern prints the matching line, and an absent pattern exits
