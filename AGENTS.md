@@ -39,6 +39,9 @@ Canonical files:
 ## Build / validate / test
 
 - `npm ci && npm run build` — the local Astro build.
+- `node scripts/check-mermaid.mjs` — after a build: fails on a mermaid fence shown as a code block
+  (the `astro-mermaid` integration draws every fence in the browser) and on a large chunk that is
+  not mermaid's engine.
 - `python3 .github/scripts/check_dependency_advisories.py` — the
   dependency-advisory gate. It audits the tree the committed lockfile resolves
   (the same tree `npm ci` installs) and FAILS on a known advisory in the

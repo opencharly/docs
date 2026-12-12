@@ -308,6 +308,10 @@ jobs:
         timeout-minutes: 15
         run: npm run build
 
+      - name: Every mermaid fence is a diagram
+        timeout-minutes: 5
+        run: node scripts/check-mermaid.mjs
+
       # The site's own link-integrity gate ran in the generator step above (now available here,
       # since the pinned charly checkout carries it). What this job can still prove is that the
       # committed content builds cleanly from a clean install on a clean machine.
