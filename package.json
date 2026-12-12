@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Documentation site for OpenCharly, published at opencharly.ai",
+  "engines": {
+    "npm": "10.9.9"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
