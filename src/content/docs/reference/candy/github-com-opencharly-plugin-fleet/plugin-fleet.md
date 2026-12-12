@@ -7,7 +7,7 @@ description: "The `charly deploy …` deployment CLI, externalized into a COMPIL
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-fleet:v2026.341.1246` |
+| **Repo** | `box/github.com/opencharly/plugin-fleet:v2026.346.0239` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-fleet/plugin-fleet/) |
 
 The `charly deploy …` deployment CLI, externalized into a COMPILED-IN

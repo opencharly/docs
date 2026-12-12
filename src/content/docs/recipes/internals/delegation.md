@@ -10,6 +10,7 @@ description: "Handing work to another agent — a sub-agent, a team teammate, a 
 This card has additional detail pages:
 
 - [brief](/recipes/internals/delegation/brief/)
+- [hive](/recipes/internals/delegation/hive/)
 - [programs](/recipes/internals/delegation/programs/)
 
 # delegation — briefing, verifying and stopping workers
@@ -55,10 +56,10 @@ a piece of work is larger than the context you have left.
    worktree. A job that outlives a turn — a long bed — stays with the persistent session
    ([`/charly-internals:bed-runs`](/recipes/internals/bed-runs/)). [`/charly-internals:harness`](/recipes/internals/harness/) names the mechanism per harness.
 2. **Write the brief** ([`references/brief.md`](/recipes/internals/delegation/brief/)), then verify its premise against upstream.
-3. **Start the worker at the umbrella root**, with its own worktree, and record it in the
-   ledger with the artifact you expect.
-4. **Watch artifacts, not activity.** Its PR and issue are in your watch set; its footer names
-   you as parent.
+3. **Start the worker at the umbrella root**, with its own worktree, and give it its share in
+   the issue's `PLAN` (HOP.md rule 5) with the artifact you expect.
+4. **Watch artifacts, not activity.** Its PR and issue are in your watch set; its `Parent:`
+   header names you.
 5. **When it reports**: verify the load-bearing claims, read its diff whole, and reconcile any
    ruling of yours that crossed its report in transit — say which stands and which is
    superseded, in one message.
@@ -131,5 +132,5 @@ The canary is also the answer to "may I start the wave yet?" — it is merged or
 - [`references/brief.md`](/recipes/internals/delegation/brief/) — step 2: what a brief contains, and the hand-off package.
 - [`references/programs.md`](/recipes/internals/delegation/programs/) — a multi-cutover program: topology, the instruments that keep it
   aligned, who owns what.
-- `HIVE.md` at the umbrella root — the hive: independent sessions on one backlog or one work
-  item, with named slices and independent judges.
+- [`references/hive.md`](/recipes/internals/delegation/hive/) — a hive: independent sessions on one backlog, starting and growing
+  it, and measuring a wave.

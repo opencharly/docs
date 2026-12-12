@@ -9,7 +9,7 @@ description: "COMPILED-IN charly plugin owning the config-schema MIGRATION ENGIN
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-migrate/candy/plugin-migrate` |
-| **Release** | `v2026.345.0443` |
+| **Release** | `v2026.346.0514` |
 | **Candy** | `plugin-migrate` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
