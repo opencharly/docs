@@ -7,9 +7,8 @@ import { combFor, depths } from '../hive.mjs';
 
 const { id } = Astro.locals.starlightRoute;
 const comb = combFor(id);
-const isHub = comb && id === comb.id;
 const label = comb
-  ? { text: comb.name, href: `/${comb.id}/`, mode: isHub ? depths[comb.depth] : depths[comb.depth] }
+  ? { text: comb.name, href: `/${comb.id}/`, mode: depths[comb.depth] }
   : id.startsWith('reference/') || id.startsWith('recipes')
     ? { text: 'Reference', href: null, mode: 'How' }
     : { text: 'Document', href: null, mode: null };
