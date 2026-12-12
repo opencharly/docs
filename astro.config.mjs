@@ -40,9 +40,10 @@ export default defineConfig({
   redirects,
   vite: {
     build: {
-      // mermaid's diagram engines (ELK layout 1.5 MB, cytoscape, the core) are separate chunks the
-      // browser fetches only on a page that holds a diagram. The limit sits just above the largest
-      // of them, so any other chunk growing past 500 kB, or one of these growing, still warns.
+      // The limit is global: every chunk up to 1600 kB stops warning, not only mermaid's. It is
+      // raised because mermaid's diagram engines (ELK layout 1.5 MB, cytoscape, the core) are
+      // separate chunks the browser fetches only on a page that holds a diagram, and they cannot
+      // be made smaller from here.
       chunkSizeWarningLimit: 1600,
     },
   },
