@@ -28,6 +28,7 @@
 #  17. the generator's tag is at, and behind, the generator's newest release
 #  18. the release lock names repositories at, and behind, their newest release
 #  19. no generator tag and no lock recorded -> "unreadable" lines, exit 0
+#  20. a lock that names no repository -> "unreadable", exit 0
 #
 # Fixture 8 is the one that earns the rest: a depth-1 history cannot answer the
 # ancestry question, so a report that judged from it would state a FALSE state —
@@ -500,6 +501,19 @@ out=$(run_report "$tmp/s/super")
 rc=$?
 assert_state "no generator tag is recorded" "generator release: (no tag) is unreadable" "$out" "$rc"
 assert_state "no release lock is recorded" "release lock: (no lock) is unreadable" "$out" "$rc"
+
+# ── 20. a lock that names no repository ──────────────────────────────────────────
+base="$tmp/t"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_super "$tmp/t/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/t/super/marketplace"
+mk_workflow "$tmp/t/super" "" "" "" ""
+mkdir -p "$tmp/t/super/.github/docs-corpus"
+printf '# only a comment\n' >"$tmp/t/super/.github/docs-corpus/releases.tsv"
+out=$(run_report "$tmp/t/super")
+rc=$?
+assert_state "a lock that names no repository" "release lock: (empty) is unreadable" "$out" "$rc"
 
 if [ "$fails" -ne 0 ]; then
   echo "test_check_pin_currency: FAIL ($fails)"

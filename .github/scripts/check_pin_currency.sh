@@ -308,9 +308,13 @@ else
   done <"$lock"
   wait
   total=$i
-  behind=$(cat "$tmp"/lock/* 2>/dev/null | grep -c '^behind')
-  unreadable=$(cat "$tmp"/lock/* 2>/dev/null | grep -c '^unreadable')
-  first=$(cat "$tmp"/lock/* 2>/dev/null | grep -m1 '^behind' | cut -d' ' -f2-)
+  if [ "$total" = 0 ]; then
+    echo "release lock: (empty) is unreadable — $lock names no repository"
+    exit 0
+  fi
+  behind=$(cat "$tmp"/lock/* | grep -c '^behind')
+  unreadable=$(cat "$tmp"/lock/* | grep -c '^unreadable')
+  first=$(cat "$tmp"/lock/* | grep -m1 '^behind' | cut -d' ' -f2-)
   if [ "$behind" = 0 ] && [ "$unreadable" = 0 ]; then
     echo "release lock: $total repositories, all at their newest release"
   else
