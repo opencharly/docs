@@ -9,7 +9,7 @@ description: "OUT-OF-TREE charly DEPLOY plugin serving the `pod` deploy SUBSTRAT
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-deploy-pod/candy/plugin-deploy-pod` |
-| **Release** | `v2026.344.0039` |
+| **Release** | `v2026.346.0249` |
 | **Candy** | `plugin-deploy-pod` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).

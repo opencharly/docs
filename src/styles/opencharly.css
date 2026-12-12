@@ -1,7 +1,7 @@
-/* OpenCharly — the monitor wall of the Charly factory. See /STYLE.md.
+/* OpenCharly — the hive. See /STYLE.md.
  *
- * Cold chrome, warm feeds: the UI is graphite steel, hairlines, mono HUD labels and amber safety
- * marks; the only warm light on the page is the original artwork, shown as camera feeds.
+ * Graphite chrome, hairlines, mono labels and honey-amber marks; the only warm light on the page
+ * is the original artwork, shown on a black plate. Every page is a cell, and cells sit in combs.
  * Never redraw the logo or the artwork here — frame it.
  */
 
@@ -21,7 +21,7 @@
   --oc-ok: #34d399;
   --oc-halt: #f87171;
   --oc-gold: #d4af37;
-  /* The nine family colours — camera LEDs and indices only, never page backgrounds. */
+  /* The nine family colours — marks and indices only, never page backgrounds. */
   --oc-family-forge: #f97316;
   --oc-family-proof: #10b981;
   --oc-family-agents: #ab50f6;
@@ -48,7 +48,7 @@
   --oc-panel: var(--oc-graphite-800);
   --oc-hairline: var(--oc-steel-600);
   --oc-grid: rgb(138 148 163 / 0.055);
-  --oc-cone: rgb(255 236 200 / 0.075);
+  --oc-glow: rgb(255 236 200 / 0.075);
   --sl-color-bg: var(--oc-graphite-950);
   --sl-color-bg-nav: var(--oc-graphite-900);
   --sl-color-bg-sidebar: var(--oc-graphite-900);
@@ -72,7 +72,7 @@
   --sl-color-gray-7: var(--oc-graphite-900);
 }
 
-/* Day shift — the blueprint office with the lights on. */
+/* Day shift. */
 :root[data-theme='light'] {
   --oc-accent: #8f5400;
   --oc-status: #0e7490;
@@ -83,7 +83,7 @@
   --oc-panel: #ffffff;
   --oc-hairline: #c9d1db;
   --oc-grid: rgb(14 116 144 / 0.07);
-  --oc-cone: rgb(255 176 32 / 0.09);
+  --oc-glow: rgb(255 176 32 / 0.09);
   --sl-color-bg: #f4f6f8;
   --sl-color-bg-nav: #ffffff;
   --sl-color-bg-sidebar: #eef1f4;
@@ -106,7 +106,7 @@
   --sl-color-gray-7: #f4f6f8;
 }
 
-/* ── Canvas: graphite with a faint engineering grid; blueprint grid by day ──────────────── */
+/* ── Canvas: graphite with a faint grid; a lighter grid by day ──────────────────────────── */
 body {
   font-family: var(--sl-font);
   background-color: var(--oc-canvas);
@@ -121,7 +121,7 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
 .sl-markdown-content h2 { margin-top: 2.5rem; }
 .sl-markdown-content a:not(.sl-link-button) { text-underline-offset: 0.2em; }
 
-/* ── Header: a thin hazard stripe under the nav ─────────────────────────────────────────── */
+/* ── Header: a thin amber dash under the nav ────────────────────────────────────────────── */
 .header::after {
   content: '';
   position: absolute;
@@ -132,7 +132,7 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
   pointer-events: none;
 }
 
-/* ── Sidebar: cameras as groups, the active page on an amber rail ───────────────────────── */
+/* ── Sidebar: combs as groups, the active page on an amber rail ─────────────────────────── */
 #starlight__sidebar .group-label .large,
 #starlight__sidebar summary .group-label {
   font-family: var(--oc-font-hud);
@@ -147,21 +147,14 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
   box-shadow: inset 3px 0 0 var(--oc-accent);
   font-weight: 600;
 }
-#starlight__sidebar a.oc-feed-link {
-  font-family: var(--oc-font-hud);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-#starlight__sidebar a.oc-feed-link::before { content: '◉ '; color: var(--oc-status); }
 
-/* ── Code: terminal panels ──────────────────────────────────────────────────────────────── */
+/* ── Code ───────────────────────────────────────────────────────────────────────────────── */
 .sl-markdown-content :not(pre) > code { border-radius: 4px; }
 .expressive-code .frame { border-radius: var(--oc-radius); }
 .expressive-code pre { border-color: var(--oc-hairline) !important; }
 .sl-markdown-content pre { border: 1px solid var(--oc-hairline); }
 
-/* ── Asides: status panels (INFO · OK · CAUTION · HALT) ─────────────────────────────────── */
+/* ── Asides: note · tip · caution · danger ──────────────────────────────────────────────── */
 .starlight-aside { border-radius: var(--oc-radius); border-inline-start-width: 3px; }
 .starlight-aside__title { font-family: var(--oc-font-hud); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .starlight-aside--note { --sl-color-asides-text-accent: var(--oc-status); --sl-color-asides-border: var(--oc-status); }
@@ -183,11 +176,11 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
 }
 .sl-markdown-content blockquote { border-inline-start: 3px solid var(--oc-accent); background: var(--oc-panel); padding: 0.75rem 1rem; border-radius: 0 var(--oc-radius) var(--oc-radius) 0; }
 
-/* ── Cards: steel plates with an amber corner tick on hover ─────────────────────────────── */
+/* ── Cards ──────────────────────────────────────────────────────────────────────────────── */
 .card, .sl-link-card { border-radius: var(--oc-radius) !important; }
 .sl-link-card:hover { box-shadow: inset 0 0 0 1px var(--oc-accent); }
 
-/* ── Buttons: amber primary, steel secondary ────────────────────────────────────────────── */
+/* ── Buttons: amber primary ─────────────────────────────────────────────────────────────── */
 .sl-link-button.primary { background: var(--oc-accent); border-color: var(--oc-accent); color: var(--oc-graphite-950); border-radius: var(--oc-radius); }
 :root[data-theme='light'] .sl-link-button.primary { color: #ffffff; }
 .sl-link-button.secondary, .sl-link-button.minimal { border-radius: var(--oc-radius); }
@@ -195,7 +188,7 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
 /* ── Focus ──────────────────────────────────────────────────────────────────────────────── */
 :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--oc-accent); outline-offset: 3px; }
 
-/* ── HUD vocabulary shared by every factory component ───────────────────────────────────── */
+/* ── Vocabulary shared by every component ───────────────────────────────────────────────── */
 .oc-hud {
   font-family: var(--oc-font-hud);
   font-size: 0.7rem;
@@ -203,90 +196,49 @@ h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.oc-led {
+/* A hexagon: the mark of a cell. */
+.oc-hex {
   display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--led, var(--oc-status));
-  box-shadow: 0 0 0.5rem var(--led, var(--oc-status));
+  width: 0.62rem;
+  height: 0.55rem;
+  background: var(--led, var(--oc-accent));
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   vertical-align: 0.05em;
 }
-.oc-led--pulse { animation: oc-pulse 4s ease-in-out infinite; }
-@keyframes oc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-/* Feed bezel: the frame every original artwork is shown in. The pixels inside stay untouched. */
-.oc-feed {
+/* The plate: the black frame every original artwork is shown in. The pixels inside stay untouched. */
+.oc-plate {
   position: relative;
   display: block;
   overflow: hidden;
+  margin: 0;
   background: #000;
   border: 1px solid var(--oc-steel-500);
   border-radius: var(--oc-radius);
   box-shadow: 0 0 0 4px var(--oc-graphite-800), 0 10px 30px rgb(0 0 0 / 0.45);
   color: #e6e9ee;
-  isolation: isolate;
 }
-:root[data-theme='light'] .oc-feed { box-shadow: 0 0 0 4px #dde3ea, 0 8px 24px rgb(15 18 22 / 0.18); }
-.oc-feed > img { display: block; width: 100%; height: auto; }
-/* corner brackets */
-.oc-feed::before {
-  content: '';
+:root[data-theme='light'] .oc-plate { box-shadow: 0 0 0 4px #dde3ea, 0 8px 24px rgb(15 18 22 / 0.18); }
+.oc-plate > img { display: block; width: 100%; height: auto; }
+.oc-plate__caption {
   position: absolute;
-  inset: 0.5rem;
-  z-index: 2;
-  pointer-events: none;
-  --b: rgb(230 233 238 / 0.55);
-  background:
-    linear-gradient(var(--b), var(--b)) top left / 14px 1px no-repeat,
-    linear-gradient(var(--b), var(--b)) top left / 1px 14px no-repeat,
-    linear-gradient(var(--b), var(--b)) top right / 14px 1px no-repeat,
-    linear-gradient(var(--b), var(--b)) top right / 1px 14px no-repeat,
-    linear-gradient(var(--b), var(--b)) bottom left / 14px 1px no-repeat,
-    linear-gradient(var(--b), var(--b)) bottom left / 1px 14px no-repeat,
-    linear-gradient(var(--b), var(--b)) bottom right / 14px 1px no-repeat,
-    linear-gradient(var(--b), var(--b)) bottom right / 1px 14px no-repeat;
-}
-/* scanlines — a decorative overlay, drifting slowly */
-.oc-feed::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px);
-  mix-blend-mode: multiply;
-  animation: oc-scan 9s linear infinite;
-}
-@keyframes oc-scan { from { background-position: 0 0; } to { background-position: 0 60px; } }
-.oc-feed__hud {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  left: 0.85rem;
+  bottom: 0.85rem;
   padding: 0.2rem 0.45rem;
   background: rgb(0 0 0 / 0.72);
   border: 1px solid rgb(230 233 238 / 0.18);
   border-radius: 3px;
-  color: #e6e9ee;
 }
-.oc-feed__hud--tl { top: 0.85rem; left: 0.85rem; }
-.oc-feed__hud--tr { top: 0.85rem; right: 0.85rem; }
-.oc-feed__hud--bl { bottom: 0.85rem; left: 0.85rem; }
-.oc-rec { --led: var(--oc-halt); }
-a.oc-feed { text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
-a.oc-feed:hover, a.oc-feed:focus-visible { border-color: var(--led, var(--oc-accent)); box-shadow: 0 0 0 4px var(--oc-graphite-800), 0 0 0 5px var(--led, var(--oc-accent)), 0 10px 30px rgb(0 0 0 / 0.45); }
 
-/* Light cone: the spotlight a camera turns on the page it is watching. */
-.oc-spotlight { position: relative; }
-.oc-spotlight::before {
+/* The soft light behind a page's title block; everything else stays dark. */
+.oc-cell-head { position: relative; }
+.oc-cell-head::before {
   content: '';
   position: absolute;
   inset: -3rem -20% -1rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 55% 75% at 30% 0%, var(--oc-cone), transparent 70%);
+  background: radial-gradient(ellipse 55% 75% at 30% 0%, var(--oc-glow), transparent 70%);
 }
 
 /* ── Motion and print ───────────────────────────────────────────────────────────────────── */
@@ -295,5 +247,5 @@ a.oc-feed:hover, a.oc-feed:focus-visible { border-color: var(--led, var(--oc-acc
 }
 @media print {
   body { background: #fff; }
-  .header::after, .oc-feed::before, .oc-feed::after, .oc-feed__hud, .oc-wall, .oc-switcher, .oc-feedbar { display: none !important; }
+  .header::after, .oc-plate__caption, .oc-combs, .oc-comblabel { display: none !important; }
 }

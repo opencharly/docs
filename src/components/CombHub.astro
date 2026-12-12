@@ -1,0 +1,63 @@
+---
+// A comb's overview page: what the comb is for, and its pages as cells in reading order. Every
+// title and description is read from the content collection and src/hive.mjs, so nothing here is
+// typed twice.
+import { getEntry } from 'astro:content';
+import { combs, depths } from '../hive.mjs';
+
+interface Props { id: string }
+const comb = combs.find((c) => c.id === Astro.props.id);
+if (!comb) throw new Error(`CombHub: no comb '${Astro.props.id}' in src/hive.mjs`);
+
+const cells = await Promise.all(
+  comb.pages.map(async (page) => {
+    const entry = await getEntry('docs', `${comb.id}/${page}`);
+    if (!entry) throw new Error(`CombHub: comb '${comb.id}' names page '${page}', which does not exist`);
+    return { href: `/${comb.id}/${page}/`, title: entry.data.title, description: entry.data.description };
+  }),
+);
+---
+
+<section class="oc-comb">
+  <figure class="oc-plate oc-comb__art">
+    <img src={`/brand/${comb.art}.webp`} width="190" height="152" alt="" loading="lazy" decoding="async" />
+  </figure>
+  <p class="oc-comb__lead">{comb.lead}</p>
+  <p class="oc-hud oc-comb__depth">{depths[comb.depth]} · {cells.length} {cells.length === 1 ? 'page' : 'pages'}</p>
+  <ol class="oc-cells">
+    {cells.map((cell, i) => (
+      <li>
+        <a href={cell.href}>
+          <span class="oc-hud oc-cells__idx">{String(i + 1).padStart(2, '0')}</span>
+          <strong>{cell.title}</strong>
+          {cell.description && <span class="oc-cells__desc">{cell.description}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .oc-comb { margin-top: 1.5rem; }
+  .oc-comb__art { width: min(100%, 14rem); margin: 0 0 1.25rem; }
+  .oc-comb__lead { margin: 0; font-size: 1.15rem; line-height: 1.55; color: var(--sl-color-gray-1); }
+  .oc-comb__depth { margin: 0.75rem 0 0; color: var(--oc-accent); }
+  .oc-cells { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); counter-reset: none; }
+  .oc-cells li { margin: 0; }
+  .oc-cells a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--oc-radius);
+    background: var(--oc-panel);
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .oc-cells a:hover, .oc-cells a:focus-visible { border-color: var(--oc-accent); }
+  .oc-cells__idx { color: var(--oc-accent); font-size: 0.65rem; }
+  .oc-cells__desc { color: var(--sl-color-gray-3); font-size: 0.88rem; line-height: 1.5; }
+</style>

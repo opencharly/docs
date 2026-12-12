@@ -1,6 +1,6 @@
 {
-  "search.label": "Search the plant",
-  "pagefind.search_label": "Search the OpenCharly factory",
+  "search.label": "Search",
+  "pagefind.search_label": "Search OpenCharly",
   "themeSelect.auto": "Default",
   "themeSelect.dark": "Night",
   "themeSelect.light": "Day"

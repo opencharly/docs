@@ -7,7 +7,7 @@ description: "The workflow front-end — domain-neutral: resolve + validate a de
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-pipeline:v2026.338.1132` |
+| **Repo** | `box/github.com/opencharly/plugin-pipeline:v2026.345.1531` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-pipeline/plugin-pipeline/) |
 
 The workflow front-end — domain-neutral: resolve + validate a declared

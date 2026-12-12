@@ -4,34 +4,32 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 <StarlightPage
   frontmatter={{
-    title: 'No signal',
-    description: 'This feed is not on the OpenCharly monitor wall.',
+    title: 'Nothing in this cell',
+    description: 'This page is not in the OpenCharly hive.',
     template: 'splash',
     editUrl: false,
     pagefind: false,
     hero: {
-      tagline: "This feed isn't on the wall. Let's get you back to the control room.",
+      tagline: "This page isn't in the hive. Let's get you back to a cell that is.",
       actions: [
-        { text: 'Control room', link: '/', icon: 'right-arrow' },
-        { text: 'Get started', link: '/dock/install/', variant: 'minimal' },
+        { text: 'The hive', link: '/', icon: 'right-arrow' },
+        { text: 'Start here', link: '/start/install/', variant: 'minimal' },
       ],
     },
   }}
 >
-  <div class="oc-feed oc-nosignal" aria-hidden="true">
-    <span class="oc-feed__hud oc-feed__hud--tl oc-hud"><span class="oc-led oc-rec"></span>CAM ?? · No signal</span>
-  </div>
-  <p>Use <strong>Search the plant</strong> above to find a command, recipe or guide.</p>
+  <div class="oc-plate oc-empty" aria-hidden="true"></div>
+  <p>Use <strong>Search</strong> above to find a command, a recipe card or a guide.</p>
 </StarlightPage>
 
 <style>
-  .oc-nosignal {
+  .oc-empty {
     aspect-ratio: 16 / 6;
     max-width: 40rem;
     margin-inline: auto;
     background:
-      repeating-radial-gradient(circle at 17% 32%, #2a313b 0 1px, transparent 1px 3px),
-      repeating-radial-gradient(circle at 71% 63%, #3a4350 0 1px, transparent 1px 4px),
+      radial-gradient(circle at 20% 30%, #2a313b 0 6px, transparent 7px),
+      radial-gradient(circle at 70% 65%, #3a4350 0 9px, transparent 10px),
       linear-gradient(90deg, #0a0c0f, #161a20 30%, #0a0c0f 55%, #1d222a 80%, #0a0c0f);
   }
 </style>

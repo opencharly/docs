@@ -7,7 +7,7 @@ description: "The OpenCharly PR-review engine (`command:review`): it assembles t
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-review:v2026.342.1659` |
+| **Repo** | `box/github.com/opencharly/plugin-review:v2026.345.2240` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-review/plugin-review/) |
 
 The OpenCharly PR-review engine (`command:review`): it assembles the
@@ -18,8 +18,9 @@ no tool loop, no plan executor, no runtime prompt file. The prompt is
 EMBEDDED (prompt.md); every model-behaviour knob is an AI_REVIEW_* env
 var declared below and consumed by config.go (FromEnv), so an operator
 sets everything from a GitHub Actions variable without a rebuild. A
-deterministic Verdict: PASS|BLOCK line, ONE PR comment, and
-$GITHUB_OUTPUT compatibility (response/success/verdict).
+deterministic Verdict: PASS|BLOCK line, ONE PR comment (a HOP
+PASS/BLOCK message naming the reviewed head), and
+$GITHUB_OUTPUT compatibility (response/success/verdict/author).
 
 ## Acceptance plan
 

@@ -15,10 +15,16 @@ Canonical files:
   and umbrella commits live there, in its own `env:` block.
 - `astro.config.mjs` — the Starlight config; its sidebar `link:` targets are
   resolved against the emitted routes by generation (a dead one fails the run).
+- `.github/docs-corpus/releases.tsv` — the release lock: the release of each documented
+  repository, one `<repository path><TAB><tag>` row each. A regeneration reads it and
+  resolves no tag from the network; it is rewritten only by the refresh act below.
 - `package.json` — the Astro/Starlight toolchain and the `astro build` script.
-- `src/content/docs/start/`, `concepts/`, `guides/` — hand-authored pages.
-- `src/content/docs/{index,grievances,vision,liberation}.md`, `reference/**`,
-  `recipes/**` — GENERATED pages (each carries a `DO-NOT-EDIT` header).
+- `src/hive.mjs` — the one manifest of the site's structure (the combs and their pages);
+  `STYLE.md` is its guide.
+- `src/content/docs/{start,ideas,work,build}/` — hand-authored pages, one directory per comb.
+- `src/content/docs/index.md`, one page per root document of the umbrella (`soul.md`,
+  `hive.md`, …), `reference/**`, `recipes/**` — GENERATED pages (each carries a `DO-NOT-EDIT`
+  header).
 - `README.md` — user overview only; never agent guidance.
 
 ## Load these skills first (R0)
@@ -58,10 +64,14 @@ Canonical files:
 
 ## Modify this repo
 
-- Hand-authored pages (`start/`, `concepts/`, `guides/`) are edited here directly.
+- Hand-authored pages (`start/`, `ideas/`, `work/`, `build/`) are edited here directly, and a
+  page's depth (door, why, how) decides its comb (`STYLE.md`).
+- A refresh of the release lock is a regeneration PR: run the generator with
+  `--releases .github/docs-corpus/releases.tsv --refresh-releases` (it resolves the newest
+  release of each documented repository, rewrites the lock with exactly the repositories the
+  run needed, and writes the pages those releases change), and commit both.
 - Generated pages are never edited here: `index.md` projects the charly
-  `README.md`; `grievances`/`vision`/`liberation`/`soul` project the umbrella's
-  root files; `reference/**` projects the pinned charly checkout; `recipes/**`
+  `README.md`; every other root-level page projects one `*.md` at the umbrella root; `reference/**` projects the pinned charly checkout; `recipes/**`
   projects the marketplace corpus. Edit the source, then land a regeneration PR
   here that bumps the pinned charly commit — the pinned umbrella commit, for a
   narrative change, and the pinned `marketplace` commit, for a corpus change —

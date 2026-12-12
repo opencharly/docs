@@ -9,7 +9,7 @@ description: "OUT-OF-TREE charly COMMAND-class plugin serving the externalized `
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-udev/candy/plugin-udev` |
-| **Release** | `v2026.338.1010` |
+| **Release** | `v2026.345.1125` |
 | **Candy** | `plugin-udev` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).

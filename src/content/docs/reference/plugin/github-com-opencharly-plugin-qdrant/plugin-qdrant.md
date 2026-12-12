@@ -9,7 +9,7 @@ description: "The `charly qdrant` CLI for a deployed Qdrant vector-search server
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-qdrant/candy/plugin-qdrant` |
-| **Release** | `v2026.340.0749` |
+| **Release** | `v2026.345.1319` |
 | **Candy** | `plugin-qdrant` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
