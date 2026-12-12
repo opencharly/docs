@@ -102,7 +102,7 @@ github.com/opencharly/plugin-crabbox	v2026.338.0752
 github.com/opencharly/plugin-cstream	v2026.342.1614
 github.com/opencharly/plugin-dbus	v2026.342.1624
 github.com/opencharly/plugin-deploy-local	v2026.338.0942
-github.com/opencharly/plugin-deploy-pod	v2026.346.0249
+github.com/opencharly/plugin-deploy-pod	v2026.346.0541
 github.com/opencharly/plugin-deploy-vm	v2026.341.1728
 github.com/opencharly/plugin-desktop-kind	v2026.338.0818
 github.com/opencharly/plugin-distro	v2026.342.1348
@@ -147,7 +147,7 @@ github.com/opencharly/plugin-marketplace	v2026.345.0528
 github.com/opencharly/plugin-matching	v2026.341.1631
 github.com/opencharly/plugin-mcp	v2026.343.0241
 github.com/opencharly/plugin-media	v2026.342.1715
-github.com/opencharly/plugin-migrate	v2026.345.2317
+github.com/opencharly/plugin-migrate	v2026.346.0514
 github.com/opencharly/plugin-mise	v2026.343.0314
 github.com/opencharly/plugin-mount	v2026.341.1251
 github.com/opencharly/plugin-oci	v2026.341.1817

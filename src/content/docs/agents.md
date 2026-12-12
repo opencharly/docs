@@ -89,8 +89,7 @@ pay for itself is a defect to fix in the open, not a constraint to work around. 
 
 *Enforces: C0, C1, C2, C11.* Every agent solves every task fully automatically, in one loop:
 
-**load the skills** (C0) → **find or file the issue** and **arm the watch** ([HOP](#hop),
-[Watch](#watch)) → **RCA** what you found (C1) → **spike** every candidate solution (C2) →
+**load the skills** (C0) → **find or file the issue** ([HOP](#hop)) → **RCA** what you found (C1) → **spike** every candidate solution (C2) →
 **conform** the winner to DESIGN (C3) → **plan** it and **claim** it (HOP.md section 4) →
 **schema first** if a shape changes (SDD) → **implement** → **prove** it (C8, C11) → **land** it
 producer-first, through HOP's path of a pull request ([Commit, push, land](#commit-push-land)) →
@@ -102,11 +101,12 @@ session's capability profile satisfies, then done.
 
 - **WORKING** — a thread the session owns or posted on holds a step it can take. This is the
   default: a report is never the end of a task, and a budget is never a reason to stop.
-- **WAITING** — allowed only when ALL hold: every open item depends on an external event; the
-  ONE watcher is armed over everything the session owns; and nothing else is actionable — no
-  `ASK`, `BLOCK` or `RELEASE` addressed to the session left unanswered, no ready issue of the
-  work order, no close-out step (`node scripts/gh/cli.ts due` lists none). The wake returns the
-  session to WORKING.
+- **WAITING** — allowed only when ALL hold: the session has work in flight (HOP.md rule 11) and
+  every item of it awaits an external event; the ONE watcher is armed over that work; and nothing
+  else is actionable — no `ASK`, `BLOCK` or `RELEASE` addressed to the session left unanswered,
+  no ready issue of the work order, no close-out step (`node scripts/gh/cli.ts due` lists none).
+  The wake returns the session to WORKING. A session with nothing in flight never waits for
+  something to happen: it takes the next item, or it is done.
 - **STOPPED** — allowed for exactly two reasons: **done** (the plan and every claimed issue are
   fully solved and fully upstreamed, and [Close out](#close-out) is complete), or **a question for the keeper**
   from the keeper questions K1–K8.
@@ -381,11 +381,15 @@ attribution and the templates — and this rule states only charly's values for 
 
 ## Watch
 
-*Enforces: C1, C5.* **When:** from the moment you post on anything on GitHub. **Do:** run exactly
+*Enforces: C1, C5.* **When:** you are about to wait on work in flight. **Do:** run exactly
 ONE watcher per session — `node scripts/gh/cli.ts watch --owned`, a managed background command
 whose exit is the wake — armed with no event selection, before any wait, and re-armed after every
-wake. It derives HOP's watch set (HOP.md rule 11) again at every arm, and wakes on HOP's timers
-as well as on the pull requests' states. A message on any of them is read in full, with its
+wake while work stays in flight. It derives HOP's watch set (HOP.md rule 11) again at every arm:
+the work in flight — the issues the session owns, its pull requests and the issues they
+implement, and every thread where it owes or awaits an answer — never a thread it only filed or
+posted on. It wakes on HOP's timers as well as on the pull requests' states. A watch never
+replaces work: it is armed only when no step can be taken, and never over nothing — with nothing
+in flight the watcher refuses, and the session takes the next item or is done. A message on any of them is read in full, with its
 thread, before any other work. A bed or a long command is its own managed background job; a
 file, log or stream is the harness's monitor. A wait without its watcher is not a wait, and a
 hand-rolled poll is a C5 workaround. **Done when:** `node scripts/gh/cli.ts due --check` names
@@ -511,7 +515,7 @@ reader (GUIDANCE.md, *Who judges a page*). Every section has a row here.
 | The ground-truth rules C1–C12 | C1–C12 | `charly task verify`; the commit and push hooks (C12); `scripts/check-code-rules.mjs` in the commit hook (C5: every Go `time.Sleep` in `charly`, `sdk` and `spec` is one of DESIGN's declared readiness waits, D-CODE-1) |
 | HOP | L3 | `node scripts/gh/cli.ts comment` (it refuses a message HOP would ignore); `scripts/check-hop.mjs` (HOP.cue, HOP.md's examples and the implementation agree) |
 | Watch | — | the stop control (`node scripts/gh/cli.ts due --check`) |
-| Commit, push, land | L1, L2, C11, C12 | the commit and push hooks; the org ruleset |
+| Commit, push, land | L1, L2, C11, C12 | the commit and push hooks; the org ruleset; `node scripts/gh/cli.ts pr-check` (the description's decidable facts, vetted against `HOP.cue`) |
 | Before every update push: read everything, fix everything | C1 | the push gate (`node scripts/gh/cli.ts due`: an unanswered `ASK`, `BLOCK` or `RELEASE` holds the push) |
 | When the gate cannot judge its own repair | — | the keeper sign-off on the gate PR; the repo-scoped `CHARLY_VERSION` bootstrap and its removal; `workflow-checks` (the ensure-charly control); the `config-load`/`engine-build`/`incomplete-bundle` INFRA classes |
 | AI attribution (Fedora policy compliant) | L1, L3 | the `commit-msg` hook (`node scripts/gh/cli.ts header --apply`); `node scripts/gh/cli.ts header` |

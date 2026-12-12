@@ -7,7 +7,7 @@ description: "The node/npm toolchain an image needs to BE an npm builder box."
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0249` |
+| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0541` |
 
 The node/npm toolchain an image needs to BE an npm builder box. `produce:` on an image
 names what it can build; the producing CANDY is what installs the toolchain into it

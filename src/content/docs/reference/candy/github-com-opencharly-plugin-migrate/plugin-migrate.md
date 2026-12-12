@@ -7,7 +7,7 @@ description: "COMPILED-IN charly plugin owning the config-schema MIGRATION ENGIN
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-migrate:v2026.345.0443` |
+| **Repo** | `box/github.com/opencharly/plugin-migrate:v2026.346.0514` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-migrate/plugin-migrate/) |
 
 COMPILED-IN charly plugin owning the config-schema MIGRATION ENGINE (M15 — migrate

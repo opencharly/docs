@@ -60,15 +60,19 @@
 # commit's tree rather than from the checkout's HEAD: the checkout is a
 # convenience, the tree entry is the pin.
 #
-# THE SCOPE IS THE SITE'S THREE SOURCE PINS, and the scope is stated here so a
-# reader never has to guess it. The site also consumes RELEASE-TAG pins — the
-# generator's own tag, and the per-plugin tags in the corpus wiring candy's
-# pins file. Those are a DIFFERENT class of pin: their currency question is
-# "is there a newer RELEASE?", not "is this commit behind the producer's
-# merged main?", and the org has not given that question a state
-# (opencharly/opencharly#793). So they are NAMED, MEASURED and FILED, not
-# silently omitted — a pin that is invisible is the defect this report exists
-# to end, and it does not end it by pretending a tag is a commit.
+# THE SCOPE IS THE SITE'S THREE SOURCE PINS AND ITS TWO RELEASE-TAG INPUTS, and the
+# scope is stated here so a reader never has to guess it. The three source pins are
+# judged by ancestry against their producer's merged main. The release-tag inputs
+# are a different class — their currency question is "is there a newer RELEASE?" —
+# and have their own lines, in their own words, never the commit states': the
+# generator's own tag (the `--branch` of the workflow's clone step) and the release
+# lock (`.github/docs-corpus/releases.tsv`, the tag the generator documents each
+# repository at). A tag is never judged by a commit's ancestry.
+#
+# A BEHIND commit pin is followed by a line saying WHAT its missed commits touch,
+# because the remedy differs: the umbrella contributes its root documents only, so
+# missed commits that touch none are a pointer advance whose pages do not change,
+# and missed commits that touch one are a regeneration with content.
 #
 # Usage: check_pin_currency.sh [<superproject-root> [<corpus-dir>]]
 # Prints one line per pin:
@@ -123,6 +127,34 @@ workflow_value() {
   ' "$workflow" 2>/dev/null
 }
 
+# touched <producer> <pin> <tip> <checkout-dir>
+#
+# Says what the commits a pin misses change, so a reader can tell a pointer
+# advance from a regeneration with content without a second query. The umbrella
+# is read through its root documents only (the generator publishes every root
+# `*.md` of it and reads nothing else there); the charly checkout is read whole,
+# and the corpus is read as the skills the recipe pages project.
+touched() {
+  local producer=$1 pin=$2 tip=$3 dir=$4 files n docs
+  if ! files=$(git -C "$dir" diff --name-only "$pin" "$tip" 2>/dev/null); then
+    echo "$producer missed commits: unreadable — the changed paths could not be listed"
+    return 0
+  fi
+  n=$(printf '%s\n' "$files" | grep -c .)
+  if [ "$producer" = umbrella ]; then
+    docs=$(printf '%s\n' "$files" | grep -E '^[^/]+\.md$' | paste -sd, - | sed 's/,/, /g')
+    if [ -n "$docs" ]; then
+      echo "$producer missed commits: $n changed path(s), root document(s) the site publishes among them: $docs — the advance is a regeneration with content"
+    else
+      echo "$producer missed commits: $n changed path(s), none a root document the site publishes — the advance is a pointer advance and the pages do not change"
+    fi
+  elif [ "$producer" = corpus ]; then
+    echo "$producer missed commits: $n changed path(s); the recipe pages project from the corpus — the advance is a regeneration, and its diff shows what they carry"
+  else
+    echo "$producer missed commits: $n changed path(s); the generator reads the whole checkout — the advance is a regeneration, and its diff shows what they carry"
+  fi
+}
+
 # judge <producer> <pin> <checkout-dir>
 #
 # The checkout must be a git repository with an `origin` remote. The judgement
@@ -131,7 +163,7 @@ workflow_value() {
 # only from a history that can answer it.
 judge() {
   local producer=$1 pin=$2 dir=$3
-  local label tip behind state shallow
+  local label tip behind state shallow missed=
 
   label=$(producer_label "$producer")
 
@@ -173,12 +205,14 @@ judge() {
       state="cur — at $label's merged main"
     else
       state="behind — $behind commit(s) behind $label's merged main; an advance available NOW (a pin-bump PR in this repo)"
+      missed=$(touched "$producer" "$pin" "$tip" "$dir")
     fi
   else
     state="not-on-the-served-line — the pin is not on $label's main line; its one remedy is the same as behind's (a pin-bump PR in this repo), and it is not a divergence"
   fi
 
   report "$producer" "$pin" "$state" "$tip"
+  [ -z "${missed:-}" ] || echo "$missed"
 }
 
 # ── the corpus gitlink ─────────────────────────────────────────────────────────
@@ -227,5 +261,61 @@ for producer in charly umbrella; do
   fi
   judge "$producer" "$pin" "$dir"
 done
+
+# ── the release-tag inputs ────────────────────────────────────────────────────
+# newest_tag <remote-url>: the highest CalVer tag the remote serves, or nothing.
+newest_tag() {
+  git ls-remote --tags --refs "$1" 2>/dev/null | sed 's#.*refs/tags/##' | grep -E '^v[0-9]' | sort -V | tail -1
+}
+
+# The generator's own tag: the `--branch <tag> <url>` of the workflow's clone step.
+gen_tag="" gen_url=""
+if [ -f "$workflow" ]; then
+  read -r gen_tag gen_url < <(sed -n 's/.*git clone .*--branch \([^ ]*\) \([^ ]*plugin-docs[^ ]*\) .*/\1 \2/p' "$workflow" | head -1)
+fi
+if [ -z "$gen_tag" ] || [ -z "$gen_url" ]; then
+  echo "generator release: (no tag) is unreadable — the generator's tag is not recorded in $workflow"
+else
+  newest=$(newest_tag "$gen_url")
+  if [ -z "$newest" ]; then
+    echo "generator release: $gen_tag is unreadable — the generator's releases could not be listed (newest release: (unknown))"
+  elif [ "$newest" = "$gen_tag" ]; then
+    echo "generator release: $gen_tag is cur — at the generator's newest release (newest release: $newest)"
+  else
+    echo "generator release: $gen_tag is behind — the generator has a newer release; an advance available NOW (a pin-bump PR in this repo) (newest release: $newest)"
+  fi
+fi
+
+# The release lock: every repository the generator documents, at the tag the lock
+# records. The lock moves only by `--refresh-releases`, so a repository that
+# has released since is `behind`; the count says how many.
+lock="$root/.github/docs-corpus/releases.tsv"
+if [ ! -f "$lock" ]; then
+  echo "release lock: (no lock) is unreadable — $lock is not a file"
+else
+  mkdir -p "$tmp/lock"
+  i=0
+  while IFS=$'\t' read -r path tag; do
+    case "$path" in "" | "#"*) continue ;; esac
+    i=$((i + 1))
+    while [ "$(jobs -rp | wc -l)" -ge 8 ]; do wait -n; done
+    (
+      newest=$(newest_tag "https://$path.git")
+      if [ -z "$newest" ]; then echo "unreadable" >"$tmp/lock/$i"
+      elif [ "$newest" = "$tag" ]; then echo "cur" >"$tmp/lock/$i"
+      else echo "behind $path $tag $newest" >"$tmp/lock/$i"; fi
+    ) &
+  done <"$lock"
+  wait
+  total=$i
+  behind=$(cat "$tmp"/lock/* 2>/dev/null | grep -c '^behind')
+  unreadable=$(cat "$tmp"/lock/* 2>/dev/null | grep -c '^unreadable')
+  first=$(cat "$tmp"/lock/* 2>/dev/null | grep -m1 '^behind' | cut -d' ' -f2-)
+  if [ "$behind" = 0 ] && [ "$unreadable" = 0 ]; then
+    echo "release lock: $total repositories, all at their newest release"
+  else
+    echo "release lock: $total repositories, $behind behind their newest release, $unreadable unreadable${first:+; the first behind: $first (path, locked tag, newest tag)} — the lock moves only by --refresh-releases"
+  fi
+fi
 
 exit 0

@@ -9,7 +9,7 @@ description: "The `charly deploy …` deployment CLI, externalized into a COMPIL
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-fleet/candy/plugin-fleet` |
-| **Release** | `v2026.341.1246` |
+| **Release** | `v2026.346.0239` |
 | **Candy** | `plugin-fleet` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

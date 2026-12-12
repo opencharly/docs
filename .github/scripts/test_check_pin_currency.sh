@@ -23,6 +23,11 @@
 #  12. the producer's repository cannot be cloned    -> "unreadable — ... could not be cloned ..."
 #  13. the CI-TIME pin is not in the history        -> "unreadable — ... not in ...'s history ..."
 #  14. all three pins recorded -> EXACTLY three lines, one per pinned input.
+#  15. an umbrella pin behind by commits that touch no root document -> a pointer advance
+#  16. an umbrella pin behind by a commit that touches a root document -> a regeneration with content
+#  17. the generator's tag is at, and behind, the generator's newest release
+#  18. the release lock names repositories at, and behind, their newest release
+#  19. no generator tag and no lock recorded -> "unreadable" lines, exit 0
 #
 # Fixture 8 is the one that earns the rest: a depth-1 history cannot answer the
 # ancestry question, so a report that judged from it would state a FALSE state —
@@ -392,6 +397,109 @@ fi
 assert_reported "the corpus pin is reported" "corpus pin: " "$out"
 assert_reported "the charly pin is reported" "charly pin: " "$out"
 assert_reported "the umbrella pin is reported" "umbrella pin: " "$out"
+
+# ── 15. an umbrella pin behind by commits that touch no root document ─────────────
+base="$tmp/o"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_corpus "$tmp/o/umbrella" 3
+umbrella_pin=$(git -C "$tmp/o/umbrella/work" rev-parse main~2)
+mk_super "$tmp/o/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/o/super/marketplace"
+mk_workflow "$tmp/o/super" "" "" "$tmp/o/umbrella/origin.git" "$umbrella_pin"
+out=$(run_report "$tmp/o/super")
+rc=$?
+assert_state "missed umbrella commits that touch no root document" \
+  "umbrella missed commits: 2 changed path(s), none a root document the site publishes — the advance is a pointer advance and the pages do not change" "$out" "$rc"
+
+# ── 16. an umbrella pin behind by a commit that touches a root document ──────────
+base="$tmp/p"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_corpus "$tmp/p/umbrella" 1
+umbrella_pin=$(git -C "$tmp/p/umbrella/work" rev-parse main)
+echo changed >"$tmp/p/umbrella/work/SOUL.md"
+git -C "$tmp/p/umbrella/work" add SOUL.md
+git -C "$tmp/p/umbrella/work" commit -qm "soul"
+git -C "$tmp/p/umbrella/work" push -q origin main
+mk_super "$tmp/p/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/p/super/marketplace"
+mk_workflow "$tmp/p/super" "" "" "$tmp/p/umbrella/origin.git" "$umbrella_pin"
+out=$(run_report "$tmp/p/super")
+rc=$?
+assert_state "a missed umbrella commit that touches a root document" \
+  "umbrella missed commits: 1 changed path(s), root document(s) the site publishes among them: SOUL.md — the advance is a regeneration with content" "$out" "$rc"
+
+# ── 17. the generator's tag at, and behind, its newest release ───────────────────
+# The tag class is judged by the newest RELEASE the remote serves, never by ancestry.
+base="$tmp/q"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_super "$tmp/q/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/q/super/marketplace"
+mk_workflow "$tmp/q/super" "" "" "" ""
+mk_corpus "$tmp/q/plugin-docs" 1
+git -C "$tmp/q/plugin-docs/work" tag v2026.100.0100
+git -C "$tmp/q/plugin-docs/work" tag v2026.200.0100
+git -C "$tmp/q/plugin-docs/work" push -q origin v2026.100.0100 v2026.200.0100
+printf '      - name: Fetch the pinned docs generator\n        run: git clone --depth 1 --branch v2026.200.0100 %s .docs-generator\n' \
+  "$tmp/q/plugin-docs/origin.git" >>"$tmp/q/super/.github/workflows/deploy.yml"
+out=$(run_report "$tmp/q/super")
+rc=$?
+assert_state "the generator's tag is at its newest release" \
+  "generator release: v2026.200.0100 is cur — at the generator's newest release (newest release: v2026.200.0100)" "$out" "$rc"
+sed -i 's/--branch v2026.200.0100/--branch v2026.100.0100/' "$tmp/q/super/.github/workflows/deploy.yml"
+out=$(run_report "$tmp/q/super")
+rc=$?
+assert_state "the generator's tag is behind its newest release" \
+  "generator release: v2026.100.0100 is behind — the generator has a newer release; an advance available NOW (a pin-bump PR in this repo) (newest release: v2026.200.0100)" "$out" "$rc"
+
+# ── 18. the release lock at, and behind, the newest release of each repository ────
+# git's own url rewrite sends https://github.com/ to the fixture remotes, so the
+# report runs unchanged.
+base="$tmp/r"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_super "$tmp/r/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/r/super/marketplace"
+mk_workflow "$tmp/r/super" "" "" "" ""
+mkdir -p "$tmp/r/remote/opencharly" "$tmp/r/super/.github/docs-corpus"
+mk_corpus "$tmp/r/foo" 1
+git -C "$tmp/r/foo/work" tag v2026.1.1
+git -C "$tmp/r/foo/work" tag v2026.2.2
+git -C "$tmp/r/foo/work" push -q origin v2026.1.1 v2026.2.2
+cp -r "$tmp/r/foo/origin.git" "$tmp/r/remote/opencharly/foo.git"
+printf '# a comment\ngithub.com/opencharly/foo\tv2026.2.2\n' >"$tmp/r/super/.github/docs-corpus/releases.tsv"
+run_with_remotes() { # $1 = superproject dir, $2 = remote base; prints the report, returns its exit code
+  local out rc
+  out=$(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.file://$2/github.com/.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/" bash "$script" "$1" 2>&1)
+  rc=$?
+  echo "$out"
+  return $rc
+}
+mkdir -p "$tmp/r/remote/github.com"
+mv "$tmp/r/remote/opencharly" "$tmp/r/remote/github.com/opencharly"
+out=$(run_with_remotes "$tmp/r/super" "$tmp/r/remote")
+rc=$?
+assert_state "the release lock is at the newest release of every repository" \
+  "release lock: 1 repositories, all at their newest release" "$out" "$rc"
+printf 'github.com/opencharly/foo\tv2026.1.1\n' >"$tmp/r/super/.github/docs-corpus/releases.tsv"
+out=$(run_with_remotes "$tmp/r/super" "$tmp/r/remote")
+rc=$?
+assert_state "the release lock is behind a repository's newest release" \
+  "release lock: 1 repositories, 1 behind their newest release, 0 unreadable; the first behind: github.com/opencharly/foo v2026.1.1 v2026.2.2" "$out" "$rc"
+
+# ── 19. neither a generator tag nor a lock is recorded ────────────────────────────
+base="$tmp/s"
+mk_corpus "$base" 1
+corpus_pin=$(git -C "$base/work" rev-parse main)
+mk_super "$tmp/s/super" "$corpus_pin"
+git clone --quiet -b main "$base/origin.git" "$tmp/s/super/marketplace"
+mk_workflow "$tmp/s/super" "" "" "" ""
+out=$(run_report "$tmp/s/super")
+rc=$?
+assert_state "no generator tag is recorded" "generator release: (no tag) is unreadable" "$out" "$rc"
+assert_state "no release lock is recorded" "release lock: (no lock) is unreadable" "$out" "$rc"
 
 if [ "$fails" -ne 0 ]; then
   echo "test_check_pin_currency: FAIL ($fails)"

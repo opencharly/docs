@@ -7,7 +7,7 @@ description: "OUT-OF-TREE charly DEPLOY plugin serving the `pod` deploy SUBSTRAT
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0249` |
+| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0541` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-deploy-pod/plugin-deploy-pod/) |
 
 OUT-OF-TREE charly DEPLOY plugin serving the `pod` deploy SUBSTRATE —
