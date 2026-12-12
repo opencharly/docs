@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import mermaid from 'astro-mermaid';
 import { readdirSync } from 'node:fs';
 import { cameras, camNumber, moved, assertRecipeCoverage } from './src/cameras.mjs';
 
@@ -37,7 +38,16 @@ const redirects = Object.fromEntries(Object.entries(moved).map(([from, to]) => [
 export default defineConfig({
   site: 'https://opencharly.ai',
   redirects,
+  vite: {
+    build: {
+      // mermaid's diagram engines (ELK layout 1.5 MB, cytoscape, the core) are separate chunks the
+      // browser fetches only on a page that holds a diagram. The limit sits just above the largest
+      // of them, so any other chunk growing past 500 kB, or one of these growing, still warns.
+      chunkSizeWarningLimit: 1600,
+    },
+  },
   integrations: [
+    mermaid({ autoTheme: true }),
     starlight({
       title: 'OpenCharly',
       description: 'The Agentic DevOps Factory for you and your hive.',
