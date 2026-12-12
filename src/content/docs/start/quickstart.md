@@ -107,8 +107,9 @@ Rebuilding from scratch on every run is affordable only because the deploy is de
 flag rather than a separate environment.
 
 **Where this stops.** The freedom to break and rebuild is a property of a target that carries that mark.
-Run the same verbs against anything else — your workstation, a staging host, a database someone relies on
-— and charly asks first, because its keeper decides, not the tool. [Who decides →](/work/who-decides/)
+On anything else — your workstation, a staging host, a database someone relies on — the mark is missing,
+and a command you type there still runs. Whether to run it is its keeper's decision, so ask them first.
+[Who decides →](/work/who-decides/)
 
 **The proof travels with the box.** The plan you just ran is baked into the image, so anyone who pulls
 it can run `check box` without this repository. And a change to charly itself is judged the same way:

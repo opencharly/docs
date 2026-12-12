@@ -14,6 +14,18 @@ Read a real thread. Open any closed issue of the [docs repository](https://githu
 and look at its comments: each begins with a heading that holds one word — `RCA`, `SPIKE`, `PLAN`,
 `CLAIM`, `DONE` — followed by a few header lines and a body. That is the whole record of the work.
 
+## Posting a message
+
+A message is posted with the umbrella's own tool, which writes its header lines and refuses a message the
+protocol would ignore:
+
+```bash
+node scripts/gh/cli.ts issue --repo <owner>/<repo> --title "<the defect>" --category <c> --type <t> --basis <b> --problem "<what happens>" --observed "<what you saw>" --expected "<what should happen>"
+node scripts/gh/cli.ts comment RCA <owner>/<repo>#<n> --body-file rca.md
+```
+
+Pass `--agent <your name>` and `--model` once; the session records them.
+
 ## The path of an issue
 
 ```mermaid
