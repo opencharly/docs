@@ -1,4 +1,5 @@
-// check-mermaid.mjs — every ```mermaid fence in the content is rendered as a diagram.
+// check-mermaid.mjs — every ```mermaid fence in the content is rendered as a diagram, and the size
+// limit raised for mermaid's engine hides no other large chunk.
 //
 // astro-mermaid turns a mermaid fence into a `<pre class="mermaid">` the browser draws. A fence
 // the integration did not take is highlighted as an ordinary code block (`data-language="mermaid"`),
@@ -23,6 +24,20 @@ const leftover = walk(dist, (f) => f.endsWith('.html')).filter((f) => readFileSy
 const fences = walk(content, (f) => /\.mdx?$/.test(f)).filter((f) => /^```mermaid\b/m.test(readFileSync(f, 'utf8')));
 const rendered = walk(dist, (f) => f.endsWith('.html')).filter((f) => readFileSync(f, 'utf8').includes('<pre class="mermaid"'));
 
+// The build's own chunk-size warning is raised to MERMAID_ENGINE_CHUNK_KB (astro.config.mjs) for
+// mermaid's lazily loaded engine. A raised limit would also hide a large chunk of the site itself,
+// so this gate keeps the rule for everything else: a chunk over the default warning size must be
+// part of mermaid's engine (its text names mermaid or elk), and none may pass the raised limit.
+const DEFAULT_WARNING_KB = 500;
+const MERMAID_ENGINE_CHUNK_KB = 1600;
+const oversized = walk(dist, (f) => f.endsWith('.js'))
+  .map((f) => ({ f, kb: statSync(f).size / 1000 }))
+  .filter(({ f, kb }) => kb > DEFAULT_WARNING_KB && (kb > MERMAID_ENGINE_CHUNK_KB || !/mermaid|elk/.test(readFileSync(f, 'utf8'))));
+
+if (oversized.length > 0) {
+  console.error(`check-mermaid: chunk(s) over ${DEFAULT_WARNING_KB} kB that are not mermaid's engine, or over ${MERMAID_ENGINE_CHUNK_KB} kB:\n  ${oversized.map(({ f, kb }) => `${f} (${Math.round(kb)} kB)`).join('\n  ')}`);
+  process.exit(1);
+}
 if (leftover.length > 0) {
   console.error(`check-mermaid: ${leftover.length} page(s) show a mermaid fence as a code block:\n  ${leftover.join('\n  ')}`);
   process.exit(1);

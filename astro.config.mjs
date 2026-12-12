@@ -22,15 +22,20 @@ const combGroup = (id, extra = []) => {
   };
 };
 
+// The largest chunk of mermaid's engine (ELK layout) is 1503 kB; the same figure is the ceiling in
+// scripts/check-mermaid.mjs.
+const MERMAID_ENGINE_CHUNK_KB = 1600;
+
 export default defineConfig({
   site: 'https://opencharly.ai',
   vite: {
     build: {
-      // The limit is global: every chunk up to 1600 kB stops warning, not only mermaid's. It is
-      // raised because mermaid's diagram engines (ELK layout 1.5 MB, cytoscape, the core) are
-      // separate chunks the browser fetches only on a page that holds a diagram, and they cannot
-      // be made smaller from here.
-      chunkSizeWarningLimit: 1600,
+      // The limit is global: every chunk up to MERMAID_ENGINE_CHUNK_KB stops warning, not only
+      // mermaid's. It is raised because mermaid's diagram engines (ELK layout 1.5 MB, the core 0.6 MB)
+      // are separate chunks the browser fetches only on a page that holds a diagram, and they cannot
+      // be made smaller from here. scripts/check-mermaid.mjs keeps the rule for the rest of the
+      // site: it fails the build on any other chunk over the default 500 kB, and on any over this limit.
+      chunkSizeWarningLimit: MERMAID_ENGINE_CHUNK_KB,
     },
   },
   integrations: [
