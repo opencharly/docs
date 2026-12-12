@@ -7,7 +7,7 @@ description: "RUNTIME (out-of-process) charly plugin serving `charly docs …` �
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-docs:v2026.346.0254` |
+| **Repo** | `box/github.com/opencharly/plugin-docs:v2026.346.0654` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-docs/plugin-docs/) |
 
 RUNTIME (out-of-process) charly plugin serving `charly docs …` — the generator that

@@ -7,7 +7,7 @@ description: "The OpenCharly PR-review engine (`command:review`): it assembles t
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-review:v2026.345.2240` |
+| **Repo** | `box/github.com/opencharly/plugin-review:v2026.346.0724` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-review/plugin-review/) |
 
 The OpenCharly PR-review engine (`command:review`): it assembles the

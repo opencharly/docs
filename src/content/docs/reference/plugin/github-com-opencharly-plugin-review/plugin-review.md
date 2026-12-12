@@ -9,7 +9,7 @@ description: "The OpenCharly PR-review engine (`command:review`): it assembles t
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-review/candy/plugin-review` |
-| **Release** | `v2026.345.2240` |
+| **Release** | `v2026.346.0724` |
 | **Candy** | `plugin-review` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
