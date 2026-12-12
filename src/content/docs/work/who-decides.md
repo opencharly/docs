@@ -10,16 +10,17 @@ agent.
 
 ## Try it
 
-Ask what you may do to a target before you do it. A deployment can be destroyed and rebuilt without
-asking when it says so itself:
+See the mark at work. A deployment can be destroyed and rebuilt without asking when it says so itself:
 
 ```bash
 charly --repo opencharly/distro-fedora check run check-tutorial-shell
 ```
 
 This bed is declared `disposable: true`, so the run builds it, checks it, destroys it and rebuilds it
-unattended. Point the same verbs at a target that carries no such mark and charly does not destroy it
-without a question: the mark is the authorization, and it is never inferred from a name or a habit.
+unattended. The mark is the authorization to destroy and rebuild a target *unattended*, and it is never
+inferred from a name or a habit. It is not a lock: a command you type at a target without the mark still
+runs (`charly update` prints a note naming the target and rebuilds it). So on an unmarked target that is
+not yours, asking its keeper first is your job, not the tool's.
 
 ## The keeper
 
@@ -49,7 +50,9 @@ remaining budget are never among them:
 | you would override another session's live claim | `K7` |
 | a gate refuses an action the plan needs | `K8` |
 
-Everything that does not depend on the answer continues while the question is open.
+Ask with an `ASK` addressed to the keeper on the issue's thread ([the protocol](/work/hop-in-practice/)).
+An answer in a chat or any other account is not a sign-off; ask the keeper to post it from the designated
+account. Everything that does not depend on the answer continues while the question is open.
 
 ## Where this stops
 

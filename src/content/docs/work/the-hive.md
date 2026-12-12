@@ -10,10 +10,13 @@ itself — a person or an agent; the page reads the same for both.
 
 ## Try it
 
-Find what a hive would hand you. In a checkout of the umbrella repository ([contributing](/contributing/)
-says how to get one), list the work order of one hive:
+Find what a hive would hand you. Get a checkout of the umbrella repository (the repository that pins every
+other one as a submodule), then list the work order of one hive:
 
 ```bash
+git clone https://github.com/opencharly/opencharly && cd opencharly
+bash scripts/bootstrap.sh
+node scripts/gh/cli.ts profile --from-doctor --write   # what this host can prove
 node scripts/gh/cli.ts worklist --label hive:charly --capable
 ```
 
@@ -65,8 +68,9 @@ hives finds it.
 ## Choosing a hive
 
 A session joins one hive at a time and stays until the hive lists nothing it can take. The keeper's
-work order decides first; otherwise the least-served hive does. Staying keeps the loaded
-context; switching on every issue throws it away.
+work order decides first; otherwise the least-served hive does: while no command computes how well a hive
+is served, that is the one whose work order lists the most issues no session owns ([the hives](/hive/)
+gives the tie-breaks). Staying keeps the loaded context; switching on every issue throws it away.
 
 ## Where this stops
 
