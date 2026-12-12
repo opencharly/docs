@@ -39,6 +39,9 @@ Canonical files:
 ## Build / validate / test
 
 - `npm ci && npm run build` — the local Astro build.
+  The npm is declared once, in `package.json` `engines`, and `.npmrc`'s `engine-strict` makes npm refuse to
+  install or regenerate the lockfile under any other; the node is declared once, in `.node-version`, and
+  carries the npm CI runs (`mise exec node@$(cat .node-version) -- npm ci`).
 - `node scripts/check-mermaid.mjs` — after a build: fails on a mermaid fence shown as a code block
   (the `astro-mermaid` integration draws every fence in the browser) and on a large chunk that is
   not mermaid's engine.
