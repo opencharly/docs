@@ -9,7 +9,7 @@ description: "The OpenCharly PR-review engine (`command:review`): it assembles t
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-review/candy/plugin-review` |
-| **Release** | `v2026.342.1659` |
+| **Release** | `v2026.345.2240` |
 | **Candy** | `plugin-review` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
@@ -30,8 +30,9 @@ no tool loop, no plan executor, no runtime prompt file. The prompt is
 EMBEDDED (prompt.md); every model-behaviour knob is an AI_REVIEW_* env
 var declared below and consumed by config.go (FromEnv), so an operator
 sets everything from a GitHub Actions variable without a rebuild. A
-deterministic Verdict: PASS|BLOCK line, ONE PR comment, and
-$GITHUB_OUTPUT compatibility (response/success/verdict).
+deterministic Verdict: PASS|BLOCK line, ONE PR comment (a HOP
+PASS/BLOCK message naming the reviewed head), and
+$GITHUB_OUTPUT compatibility (response/success/verdict/author).
 
 ## Parameter schema
 

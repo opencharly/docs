@@ -7,7 +7,7 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
   <span class="sr-only" translate="no">{siteTitle}</span>
 </a>
 <style>
-  /* A steel plaque: the crown and wordmark crops carry a black ground, so the plaque is black
+  /* A black plaque: the crown and wordmark crops carry a black ground, so the plaque is black
      inside in both shifts — framed, never re-coloured. */
   .oc-brand { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .55rem; max-width: 100%; width: fit-content; background: #000; border: 1px solid var(--oc-steel-500); border-radius: var(--oc-radius); text-decoration: none; }
   .oc-brand::after { content: ''; position: absolute; top: -1px; right: -1px; width: .55rem; height: .55rem; border-top: 2px solid var(--oc-accent); border-right: 2px solid var(--oc-accent); border-top-right-radius: var(--oc-radius); }

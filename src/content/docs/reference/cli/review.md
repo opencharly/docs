@@ -22,7 +22,8 @@ no tool loop, no plan executor, no runtime prompt file. The prompt is
 EMBEDDED (prompt.md); every model-behaviour knob is an AI_REVIEW_* env
 var declared below and consumed by config.go (FromEnv), so an operator
 sets everything from a GitHub Actions variable without a rebuild. A
-deterministic Verdict: PASS|BLOCK line, ONE PR comment, and
-$GITHUB_OUTPUT compatibility (response/success/verdict).
+deterministic Verdict: PASS|BLOCK line, ONE PR comment (a HOP
+PASS/BLOCK message naming the reviewed head), and
+$GITHUB_OUTPUT compatibility (response/success/verdict/author).
 
 `charly --help` prints the command tree, including where `review` is invoked and under which parent.

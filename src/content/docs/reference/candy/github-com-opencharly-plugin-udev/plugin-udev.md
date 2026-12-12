@@ -7,7 +7,7 @@ description: "OUT-OF-TREE charly COMMAND-class plugin serving the externalized `
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-udev:v2026.338.1010` |
+| **Repo** | `box/github.com/opencharly/plugin-udev:v2026.345.1125` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-udev/plugin-udev/) |
 
 OUT-OF-TREE charly COMMAND-class plugin serving the externalized `charly udev …`

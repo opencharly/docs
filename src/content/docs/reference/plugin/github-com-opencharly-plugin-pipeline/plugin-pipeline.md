@@ -9,7 +9,7 @@ description: "The workflow front-end — domain-neutral: resolve + validate a de
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-pipeline/candy/plugin-pipeline` |
-| **Release** | `v2026.338.1132` |
+| **Release** | `v2026.345.1531` |
 | **Candy** | `plugin-pipeline` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).

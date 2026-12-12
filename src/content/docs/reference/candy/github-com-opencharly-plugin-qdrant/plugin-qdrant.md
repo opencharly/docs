@@ -7,7 +7,7 @@ description: "The `charly qdrant` CLI for a deployed Qdrant vector-search server
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-qdrant:v2026.340.0749` |
+| **Repo** | `box/github.com/opencharly/plugin-qdrant:v2026.345.1319` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-qdrant/plugin-qdrant/) |
 
 The `charly qdrant` CLI for a deployed Qdrant vector-search server PLUS

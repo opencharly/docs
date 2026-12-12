@@ -9,7 +9,7 @@ description: "The `charly start`/`stop`/`restart`/`config`/`shell`/`service`/`lo
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-pod/candy/plugin-pod` |
-| **Release** | `v2026.341.1424` |
+| **Release** | `v2026.345.1300` |
 | **Candy** | `plugin-pod` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

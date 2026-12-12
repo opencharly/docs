@@ -7,7 +7,9 @@
 #
 #   1. clones the pinned charly (recursive, with its box/* submodules) into $RUNNER_TEMP/charly
 #      at CI time and checks out the recorded source commit, plus the pinned
-#      marketplace submodule (the corpus the skill pages project from),
+#      marketplace submodule (the corpus the skill pages project from) and the committed
+#      release lock (.github/docs-corpus/releases.tsv, the release of each documented
+#      repository),
 #   2. builds the standalone plugin-docs CLI binary at the pinned plugin tag (generation
 #      reads the pinned charly SOURCE TREE, so that checkout never has to compile),
 #   3. regenerates the generated half of the content tree with that plugin-docs CLI
@@ -61,9 +63,9 @@ permissions:
 # a gitlink by nature and needs no record here.
 env:
   CHARLY_REPO: https://github.com/opencharly/charly.git
-  CHARLY_PIN: 2cc489e1b0a3b4dfc86379aecad08a417a9c2cf3
+  CHARLY_PIN: 567982c6c13f206480a021ba5a4dfaa5238f79fc
   UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
-  UMBRELLA_PIN: c0a1ebccf402d01b34daa9a9d21c939433851b58
+  UMBRELLA_PIN: 1ddae0aa838ac712823be6fd1555d83407681aa2
 
 jobs:
   deploy:
@@ -237,7 +239,7 @@ jobs:
       # actually compiles here, rather than the pinned charly checkout outside the workspace.
       - name: Fetch the pinned docs generator
         timeout-minutes: 10
-        run: git clone --depth 1 --branch v2026.345.0532 https://github.com/opencharly/plugin-docs.git .docs-generator
+        run: git clone --depth 1 --branch v2026.346.0254 https://github.com/opencharly/plugin-docs.git .docs-generator
 
       - uses: actions/setup-go@v7
         timeout-minutes: 10
@@ -278,6 +280,7 @@ jobs:
             --root "$RUNNER_TEMP/charly" \
             --narrative "$RUNNER_TEMP/umbrella" \
             --plugins ${{ github.workspace }}/marketplace \
+            --releases ${{ github.workspace }}/.github/docs-corpus/releases.tsv \
             --out ${{ github.workspace }}/src/content/docs
 
       - name: Drift gate — the committed content must match the pinned charly

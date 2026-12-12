@@ -5,49 +5,56 @@
 
 ## Design identity
 
-OpenCharly is **the Agentic DevOps Factory for you and your hive.** The website is that
-factory's **monitor wall**. The factory itself is dark and out of sight. The site is the bank of
-camera feeds you watch it through. The design inspiration is a
-[lights-out factory](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)): a plant that runs
-in the dark and is watched through cameras and status lights.
+OpenCharly is **the Agentic DevOps Factory for you and your hive.** The website is that hive's
+front door. A hive is several independent sessions sharing one backlog as one record, with one
+owner per work item and no queen (GUIDANCE.md, *hive*); the site is built the same way: **every
+page is a cell, and cells sit in combs.** A comb is a group of pages that do the same thing for the
+reader.
 
-That is a design idea, not a product claim. "Lights-out" belongs in this file only: no page,
-README or caption presents a lights-out factory as a feature or a concept. (Pages may still state
-the real mechanism they describe — a `disposable: true` bed is destroyed and rebuilt unattended.)
+The visual language is **graphite and honey**: a dark, quiet floor, hairlines, mono labels,
+hexagons as the mark of a cell, and honey-amber for what you can act on. The only warm light on the
+page is the original artwork, shown on a black plate.
 
-**Cold chrome, warm feeds.** The interface is graphite steel, hairlines, monospace HUD labels and
-amber safety marks. The only warm light on the page is the original artwork, which is always shown
-as a camera feed. That contrast is the whole look: the floor is dark, and the cameras show the work
-going on.
+The metaphor lives in the chrome only. The words of the product are exactly the words the guidance
+page defines (candy, box, candybox, plan, check bed, target, keeper): no page renames a product
+word to fit the hive, writes a bee pun for one, or uses the word *queen*.
 
-## The camera model
+## The hive
 
-The site's structure *is* the monitor wall, and `src/cameras.mjs` is its single source of truth.
+The site's structure is written down once, in `src/hive.mjs`: the sidebar, the comb header, the
+comb overview pages and the home page's honeycomb all read it.
+
+A comb has a **depth**, the three depths of GUIDANCE.md (*Which page teaches what*):
+
+| Depth | The reader | Combs |
+| --- | --- | --- |
+| **Do first** (the door) | does something that works before reading why it is safe | Start here |
+| **Why** | learns the reasons and the idea | Who we are, the vision, how charly is taught, what it is reacting to; Why it works this way |
+| **How** | needs the rules and the measured configuration | The hive at work; Build and ship; the rulebook and architecture; the host references; the reference |
 
 | Surface | What it is | Where it lives |
-|---|---|---|
-| **Control room** | the home page: the main feed (CAM 00), the operator feed, the wall of nine camera monitors, and the plant telemetry | `src/components/Hero.astro` (body generated from `charly/README.md`) |
-| **Camera** | one part of the factory, in floor order: Loading dock, Drawing office, Forge, Inspection bay, Perimeter, Shipping dock, Operator deck, Machine shop, Media room | one entry in `src/cameras.mjs`, one sidebar group, one content directory |
-| **Camera feed** | a camera's hub page: its monitor, what it watches, its spotlights and the recipe-card families on its floor | `src/content/docs/<camera>/index.mdx` + `src/components/CameraHub.astro` |
-| **Spotlight** | one page the camera turns its light on | `src/content/docs/<camera>/<page>.md` |
-| **Parts archive** | the generated reference (CLI, candies, boxes, plugins, the provider index) | `reference/**` |
-| **Off-feed** | the narrative: Who We Are, The Vision, What it is reacting to, Liberation | generated from the umbrella |
+| --- | --- | --- |
+| **Home** | the main plate, the welcome, the honeycomb of the four hand-written combs, the counts | `src/components/Hero.astro` (body generated from `charly/README.md`) |
+| **Comb** | one hand-written group of pages: Start here, Why it works this way, The hive at work, Build and ship | one entry in `src/hive.mjs`, one sidebar group, one content directory |
+| **Overview** | a comb's first page: what the comb is for and its cells in reading order | `src/content/docs/<comb>/index.mdx` + `src/components/CombHub.astro` |
+| **Cell** | one page of a comb | `src/content/docs/<comb>/<page>.md`, listed in the comb's `pages` |
+| **Documents** | every `*.md` at the umbrella root, one generated page each | the generated half of the content tree |
+| **Reference** | the CLI, candies, boxes, plugins, the provider index and the recipe cards | `reference/**`, `recipes/**` (generated) |
 
 Rules:
 
-- **New sections are cameras or spotlights, never a parallel structure.** A new page is a
-  spotlight under the camera that watches its subject, and is listed in that camera's
-  `spotlights`. A new camera is a new manifest entry with a family image.
-- **Every recipe family belongs to exactly one camera.** `astro.config.mjs` checks this when it
-  loads the config. A recipe directory that no camera claims, or that two cameras claim, stops the
-  build.
-- **Moved pages keep their address.** `moved` in `src/cameras.mjs` drives an Astro redirect for
-  every old route.
-- Sidebar entries are generated from the manifest as `slug:` items, which Starlight fails on when
-  a page is missing. Literal `link:` targets are kept for the fixed entries, so plugin-docs'
-  sidebar gate can resolve them.
+- **A new hand-written page is a cell of the comb that fits its depth**, listed in that comb's
+  `pages`. A new comb is a new entry in `src/hive.mjs` with an illustration.
+- **A page teaches at one depth.** A door page does something and explains each word on first use;
+  a why page argues and does not walk through commands; a how page states rules and does not
+  argue. Where a page needs another depth it points to it.
+- Sidebar entries for hand-written pages are `slug:` items (Starlight fails the build on a slug with
+  no page). Entries for generated documents are literal `link:` targets, which the generator's
+  sidebar gate resolves against the pages it emits.
+- A page that moves takes a new address; every in-site link is updated in the same change and the
+  generator's link gate fails on one left behind. No redirect is kept.
 
-## Logo, mascot and feeds
+## Logo, mascot and illustrations
 
 Use the original gold crown with coloured droplets and the original OpenCharly wordmark. **Never
 redraw the logo as flat SVG geometry.** The supplied Charly illustrations are the canonical
@@ -56,78 +63,72 @@ and materials.
 
 Artwork is **framed, never altered**:
 
-- The crown and wordmark sit on a black **steel plaque** with an amber corner tick (`SiteTitle`),
-  black inside in both shifts because the crops carry a black ground.
-- The hero scene is the **CAM 00** control-room feed. The waving mascot is the **operator** feed.
-- Each of the nine family illustrations is the feed of **one camera**. It is shown at its native
-  size, centred on a black monitor screen (`Monitor.astro`), because these crops are small
+- The crown and wordmark sit on a black plaque with an amber corner tick (`SiteTitle`), black inside
+  in both shifts because the crops carry a black ground.
+- The hero scene is the home page's main plate; the waving mascot sits beside the welcome.
+- Each of the nine family illustrations belongs to one comb or home cell. It is shown at its native
+  size on a black plate (hexagon-clipped on the home page), because these crops are small
   reference-board pixels and are never enlarged.
-- "A kinder internet" stays as the signature on the main feed (`LINE 01 · A KINDER INTERNET`).
+- "A kinder internet" stays as the signature on the main plate.
 
 ## Palette
 
 | Token | Night shift (default) | Day shift | Purpose |
 | --- | --- | --- | --- |
-| Canvas | `#0A0C0F` + faint 32px grid | `#F4F6F8` + blueprint grid | page background |
+| Canvas | `#0A0C0F` + faint 32px grid | `#F4F6F8` + light grid | page background |
 | Nav / sidebar | `#0F1216` | `#FFFFFF` / `#EEF1F4` | chrome |
-| Panel | `#161A20` | `#FFFFFF` | cards, telemetry, switcher |
+| Panel | `#161A20` | `#FFFFFF` | cards, counts |
 | Hairline | `#2A313B` | `#C9D1DB` | borders |
 | Text | `#E6E9EE` | `#11151B` | body |
-| Safety amber | `#FFB020` | `#8F5400` | links, focus, primary button, safety marks |
-| Status cyan | `#22D3EE` | `#0E7490` | live LEDs, info |
-| OK / Halt | `#34D399` / `#F87171` | `#047857` / `#B91C1C` | status panels |
+| Honey amber | `#FFB020` | `#8F5400` | links, focus, primary button, hexagons |
+| Info cyan | `#22D3EE` | `#0E7490` | note asides |
+| OK / Danger | `#34D399` / `#F87171` | `#047857` / `#B91C1C` | tip and danger asides |
 | Crown gold | `#D4AF37` | same | only next to the logo |
 
-The nine family colours below are kept exactly. They mark cameras (LEDs, indices) and are never
+The nine family colours are kept exactly (`--oc-family-*`). They mark and index; they are never
 page backgrounds. Derived colours are implementation choices, not new brand swatches. Every text
 and UI pair meets WCAG AA (4.5:1 for body text, 3:1 for large text and UI), and
 `scripts/check-contrast.mjs` proves it.
 
-| Camera | Family | Colour | Feed image |
-| --- | --- | --- | --- |
-| 01 Loading dock | Packaging & Distribution | `#8B5CF6` | package |
-| 02 Drawing office | Tooling & Developer UX | `#64748B` | terminal |
-| 03 Forge | Forge & Build | `#F97316` | forged gear |
-| 04 Inspection bay | Proof & Evaluation | `#10B981` | verification emblem |
-| 05 Perimeter | Systems & Security | `#F4A308` | shield |
-| 06 Shipping dock | Network & Connectivity | `#06B6D4` | connected sphere |
-| 07 Operator deck | Agents & Intelligence | `#AB50F6` | illuminated brain |
-| 08 Machine shop | Runtime & Boxes | `#3B82F6` | crystal cube |
-| 09 Media room | Media & Interfaces | `#EC4899` | media symbol |
-
 ## Typography
 
 **Space Grotesk** for headings and the hero, **Inter** for body text and UI, and **JetBrains
-Mono** for code, HUD labels, eyebrows, table headers and camera ids. All three load through
-Starlight's `head` entries. HUD labels are uppercase mono with wide tracking. No serif anywhere.
+Mono** for code, labels, eyebrows and table headers. All three load through Starlight's `head`
+entries. Mono labels are uppercase with wide tracking. No serif anywhere.
 
-## Factory UI vocabulary
+## Interface vocabulary
 
 | Element | Use |
 | --- | --- |
-| **Feed bezel** (`.oc-feed`) | the frame around every artwork: steel border, corner brackets, faint scanlines, HUD chips (`CAM nn`, `● REC`, caption) |
-| **Feed header** (`PageTitle`) | above every title: `● CAM 04 · INSPECTION BAY › SPOTLIGHT` (Parts archive / Off-feed outside the cameras) |
-| **Light cone** (`.oc-spotlight`) | a soft spotlight behind the title block; everything else stays dark |
-| **Camera switcher** (`Pagination`) | `◀ CAM 03 · FORGE · CAM 04 · CAM 05 · PERIMETER ▶`, below Starlight's prev/next |
-| **Hazard stripe** | the thin amber dash under the header |
-| **Status LEDs and panels** | asides: note = INFO cyan, tip = OK green, caution = CAUTION amber with a hazard edge, danger = HALT red |
-| **Terminal panels** | code blocks in graphite with a steel border |
-| **Telemetry** | counts shown on the control room and camera feeds. **A displayed number is always computed from the content collection at build time, never typed.** |
+| **Plate** (`.oc-plate`) | the black frame around every artwork |
+| **Comb label** (`PageTitle`) | above every title: `⬢ BUILD AND SHIP › HOW` (Reference or Document outside the combs) |
+| **Cell** (`.oc-cell`, `.oc-cells`) | the cards on the home page and on comb overviews |
+| **Hexagon** (`.oc-hex`) | the mark of a cell, in the comb label and the eyebrows |
+| **Glow** (`.oc-cell-head`) | a soft light behind the title block; everything else stays dark |
+| **Dash** | the thin amber dash under the header |
+| **Asides** | note = cyan, tip = green, caution = amber with a hazard edge, danger = red |
+| **Counts** | the numbers on the home page. **A displayed number is always computed from the content collection at build time, never typed.** |
 
 ## Voice
 
-- **Factory frame, candy nouns.** `candy`, `box`, `candybox`, `recipe`, `plan`, `bed` and `mold`
-  are schema keywords and directory names, so they stay. The frame around them is the factory:
-  line, station, floor, run, inspection, the operator and their agents.
-- Kitchen, tasting and confectionery-process imagery is not used in authored prose.
-- **Quotes stay quotes.** The tenet blockquotes on spotlight pages quote VISION.md verbatim. A
-  quote is changed only by changing its source.
-- Each spotlight opens with one italic framing line that sets it in the factory.
+- **Say what charly is, and why, in the words GUIDANCE.md defines.** A page uses one word for one
+  thing: *keeper* for whoever answers for a project, a host or a deployment (never operator or
+  maintainer), *agent* for a mind made by training and *person* for a mind that was born (never
+  model or human), *charly* in lower case.
+- **Do first, explain after; say the limit with the promise.** "Break it safely" is true of a
+  target marked `disposable: true` and false of a production host; a page says both halves in the
+  same place.
+- **Warm, direct, a little cheeky** when the moment allows it, never instead of the answer. Candy
+  nouns are product words and stay. Imagery from kitchens and confectionery is not used in prose.
+- **Quotes stay quotes.** The tenet blockquotes on idea pages quote VISION.md verbatim. A quote is
+  changed only by changing its source.
+- Each hand-written page opens with one italic line that says what the page is for.
+- No page ranks a person against an agent, or gives one of them a lesser version of the same
+  instructions.
 
 ## Motion and accessibility
 
-- Motion is CSS-only, slow (cycles of 4s or more) and decorative: the scanline drift, the REC/LED
-  pulse and the hover light-up of monitors. Every decorative layer is `aria-hidden` or a
+- Motion is CSS-only, slow and decorative; every decorative layer is `aria-hidden` or a
   pseudo-element.
 - `prefers-reduced-motion` stops all of it. Print hides the decorative layers.
 - **Night shift is the default.** An unset preference renders dark regardless of the OS scheme
@@ -137,8 +138,8 @@ Starlight's `head` entries. HUD labels are uppercase mono with wide tracking. No
 ## Website rules
 
 - Keep navigation, search, code blocks and generated reference pages intact.
-- Do not edit generated `src/content/docs/index.md`, `reference/**`, `recipes/**` or the
-  narrative pages by hand. The home body comes from `charly/README.md`.
+- Do not edit a generated page by hand: `index.md`, the documents of the umbrella root, `reference/**`
+  and `recipes/**` carry a `DO-NOT-EDIT` header. The home body comes from `charly/README.md`.
 - Avoid neon gradients, glassmorphism, stock robot icons and generic SaaS blobs.
 - Use responsive raster formats for illustrations. SVG is only for authentic source vectors or
   simple functional UI symbols, never for a redraw of the official logo.
@@ -146,12 +147,12 @@ Starlight's `head` entries. HUD labels are uppercase mono with wide tracking. No
 ## Implementation and source limits
 
 `src/styles/opencharly.css` defines the tokens, the Starlight colour mapping, the canvas, the
-factory UI vocabulary, focus, reduced motion and print. The component overrides are `Hero`,
-`SiteTitle`, `PageTitle`, `Pagination`, `ThemeProvider` and `ThemeSelect`; `CameraHub` and
-`Monitor` are site components. Starlight retains its navigation, search, sidebar, code controls
-and generated narrative.
+interface vocabulary, focus, reduced motion and print. The component overrides are `Hero`,
+`SiteTitle`, `PageTitle`, `ThemeProvider` and `ThemeSelect`; `CombHub` is a site component.
+Starlight retains its navigation, search, sidebar, pagination, code controls and the generated
+documents.
 
-The operator approved extraction from the flattened **1774 × 887 RGB assetboard**.
+The keeper approved extraction from the flattened **1774 × 887 RGB assetboard**.
 `assets/brand/assetboard.png` is the sole source copy. The dimensions printed inside the board
 describe unavailable originals; they are not the dimensions or transparency of these supplied
 pixels. All extracted assets preserve the black background. Do not remove it with colour keying,
@@ -161,7 +162,7 @@ Run `node scripts/extract-brand.mjs` after `npm ci` to reproduce `public/brand/`
 canonical crop manifest, with pixel coordinates excluding printed filenames, family labels and
 swatches. It exports:
 
-- Crown (216 × 178), wordmark (462 × 88), the main-feed hero (826 × 300) and the waving mascot
+- Crown (216 × 178), wordmark (462 × 88), the main-plate hero (826 × 300) and the waving mascot
   (305 × 291) as WebP.
 - Nine family illustrations (190 × 152; packaging 184 × 152) as WebP, with HTML labels supplied
   separately for accessibility.
@@ -171,19 +172,19 @@ swatches. It exports:
 - A 1200 × 630 PNG social card composed from native-size crops on black, without enlarging their
   pixels.
 
-The hero is capped at its source width, the operator feed at 190 CSS pixels, family artwork at its
-native width inside the monitor, and the header wordmark below its native dimensions. These are
-intentionally compact web assets from a reference board. Future higher-resolution source art
-should replace the canonical board and the crop manifest together.
+The hero is capped at its source width, the mascot at 190 CSS pixels, family artwork at its native
+width, and the header wordmark below its native dimensions. These are intentionally compact web
+assets from a reference board. Future higher-resolution source art should replace the canonical
+board and the crop manifest together.
 
 ## Quality bar
 
-The site includes factory-voice English labels (search, theme picker) and a custom "No signal"
-recovery page built with StarlightPage. The recovery route owns the 404 output, links home and to
-installation, and is excluded from search indexing.
+The site includes plain English labels (search, theme picker) and a custom recovery page built with
+StarlightPage. The recovery route owns the 404 output, links home and to installation, and is
+excluded from search indexing.
 
 Check WCAG AA contrast (`node scripts/check-contrast.mjs`), keyboard and focus states, both shifts,
 mobile layouts, 200% zoom, reduced motion, reproducible asset extraction and
-`npm ci && npm run build`. The build fails on an unassigned recipe family. Verify the favicon,
-social metadata and redirects in the built HTML. Generated content stays owned by its generation
-workflow, and the repository's PR-only validation policy is kept.
+`npm ci && npm run build`. Verify the favicon and social metadata in the built HTML. Generated
+content stays owned by its generation workflow, and the repository's PR-only validation policy is
+kept.

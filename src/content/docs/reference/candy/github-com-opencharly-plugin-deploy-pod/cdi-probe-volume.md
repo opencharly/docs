@@ -7,7 +7,7 @@ description: "Declares the CDI keep-id bed's `probe` volume container path (/dat
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.344.0039` |
+| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0249` |
 
 Declares the CDI keep-id bed's `probe` volume container path (/data) so the fixture
 image's label carries it: the layer owns the path (D-VOL-1) and the deploy places only

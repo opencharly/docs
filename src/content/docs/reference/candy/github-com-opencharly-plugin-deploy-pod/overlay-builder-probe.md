@@ -7,7 +7,7 @@ description: "Fixture candy for the overlay builder bed: its package.json makes 
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.344.0039` |
+| **Repo** | `box/github.com/opencharly/plugin-deploy-pod:v2026.346.0249` |
 
 Fixture candy for the overlay builder bed: its package.json makes the image NEED the npm
 builder, so an overlay composing it must render the builder stage and copy the payload in.

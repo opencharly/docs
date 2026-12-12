@@ -7,7 +7,7 @@ description: "Minimal pod fixture for the service-status verdict (opencharly/cha
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.341.1424` |
+| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.345.1300` |
 | **Base** | `quay.io/fedora/fedora-minimal:43` |
 
 Minimal pod fixture for the service-status verdict (opencharly/charly#1271)
