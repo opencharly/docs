@@ -9,7 +9,7 @@ description: "RUNTIME (out-of-process) charly plugin serving `charly docs â€¦` â
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-docs/candy/plugin-docs` |
-| **Release** | `v2026.346.0254` |
+| **Release** | `v2026.346.0654` |
 | **Candy** | `plugin-docs` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).

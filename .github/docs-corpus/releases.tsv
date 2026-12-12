@@ -107,7 +107,7 @@ github.com/opencharly/plugin-deploy-vm	v2026.341.1728
 github.com/opencharly/plugin-desktop-kind	v2026.338.0818
 github.com/opencharly/plugin-distro	v2026.342.1348
 github.com/opencharly/plugin-dns	v2026.341.1637
-github.com/opencharly/plugin-docs	v2026.346.0254
+github.com/opencharly/plugin-docs	v2026.346.0654
 github.com/opencharly/plugin-doctor	v2026.341.1449
 github.com/opencharly/plugin-dsh	v2026.341.1739
 github.com/opencharly/plugin-egress	v2026.341.1344
@@ -165,7 +165,7 @@ github.com/opencharly/plugin-quickshell	v2026.342.1751
 github.com/opencharly/plugin-record	v2026.342.1751
 github.com/opencharly/plugin-refs	v2026.341.1308
 github.com/opencharly/plugin-resource	v2026.341.1746
-github.com/opencharly/plugin-review	v2026.345.2240
+github.com/opencharly/plugin-review	v2026.346.0724
 github.com/opencharly/plugin-secrets	v2026.342.1731
 github.com/opencharly/plugin-service	v2026.341.1711
 github.com/opencharly/plugin-settings	v2026.341.1609
@@ -199,6 +199,7 @@ github.com/opencharly/pod-herdr	v2026.338.0907
 github.com/opencharly/pod-hermes	v2026.343.2119
 github.com/opencharly/pod-immich	v2026.338.0832
 github.com/opencharly/pod-k8s-layer	v2026.338.0951
+github.com/opencharly/pod-kde-vnc-cdp	v2026.338.0929
 github.com/opencharly/pod-ollama	v2026.338.0806
 github.com/opencharly/pod-openwebui	v2026.343.2035
 github.com/opencharly/pod-os-layer	v2026.338.0948
