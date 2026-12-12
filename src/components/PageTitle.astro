@@ -1,32 +1,30 @@
 ---
-// The feed header: every page is a spotlight one camera turns on one thing (STYLE.md, "The camera
-// model"). The camera comes from src/cameras.mjs by route, so generated recipe cards and reference
-// pages carry it too. The title itself is Starlight's, unchanged.
+// The comb label above every title: which comb the page sits in and what the page does for the
+// reader (src/hive.mjs). Generated documents and the reference carry their own label. The title
+// itself is Starlight's, unchanged.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { cameraFor, camNumber } from '../cameras.mjs';
+import { combFor, depths } from '../hive.mjs';
 
 const { id } = Astro.locals.starlightRoute;
-const camera = cameraFor(id);
-const isHub = camera && id === camera.id;
-const source = camera
-  ? { label: `CAM ${camNumber(camera)} · ${camera.name}`, href: `/${camera.id}/`, led: `var(--oc-family-${camera.family})` }
-  : id.startsWith('reference/') || id === 'recipes'
-    ? { label: 'Parts archive', href: null, led: 'var(--oc-steel-400)' }
-    : { label: 'Off-feed', href: null, led: 'var(--oc-steel-400)' };
+const comb = combFor(id);
+const label = comb
+  ? { text: comb.name, href: `/${comb.id}/`, mode: depths[comb.depth] }
+  : id.startsWith('reference/') || id.startsWith('recipes')
+    ? { text: 'Reference', href: null, mode: 'How' }
+    : { text: 'Document', href: null, mode: null };
 ---
 
-<div class="oc-spotlight">
-  <p class="oc-feedbar oc-hud" style={`--led: ${source.led}`}>
-    <span class="oc-led" aria-hidden="true"></span>
-    {source.href ? <a href={source.href}>{source.label}</a> : <span>{source.label}</span>}
-    <span class="oc-feedbar__sep" aria-hidden="true">›</span>
-    <span class="oc-feedbar__mode">{isHub ? 'Camera feed' : 'Spotlight'}</span>
+<div class="oc-cell-head">
+  <p class="oc-comblabel oc-hud">
+    <span class="oc-hex" aria-hidden="true"></span>
+    {label.href ? <a href={label.href}>{label.text}</a> : <span>{label.text}</span>}
+    {label.mode && <><span class="oc-comblabel__sep" aria-hidden="true">›</span><span class="oc-comblabel__mode">{label.mode}</span></>}
   </p>
   <Default />
 </div>
 
 <style>
-  .oc-feedbar {
+  .oc-comblabel {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -34,8 +32,8 @@ const source = camera
     margin: 0;
     color: var(--sl-color-gray-3);
   }
-  .oc-feedbar a { color: var(--sl-color-gray-2); text-decoration: none; }
-  .oc-feedbar a:hover { color: var(--oc-accent); }
-  .oc-feedbar__sep { color: var(--sl-color-gray-4); }
-  .oc-feedbar__mode { color: var(--oc-accent); }
+  .oc-comblabel a { color: var(--sl-color-gray-2); text-decoration: none; }
+  .oc-comblabel a:hover { color: var(--oc-accent); }
+  .oc-comblabel__sep { color: var(--sl-color-gray-4); }
+  .oc-comblabel__mode { color: var(--oc-accent); }
 </style>

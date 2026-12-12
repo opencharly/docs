@@ -7,7 +7,7 @@ description: "External charly COMMAND-class plugin contributing the `release-pac
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-generate-packages:v2026.342.0109` |
+| **Repo** | `box/github.com/opencharly/plugin-generate-packages:v2026.345.1531` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-generate-packages/generate-packages/) |
 
 External charly COMMAND-class plugin contributing the `release-package`

@@ -9,7 +9,7 @@ description: "External charly COMMAND-class plugin contributing the `release-pac
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-generate-packages/candy/generate-packages` |
-| **Release** | `v2026.342.0109` |
+| **Release** | `v2026.345.1531` |
 | **Candy** | `generate-packages` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).

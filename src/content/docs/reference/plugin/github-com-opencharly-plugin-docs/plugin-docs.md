@@ -9,7 +9,7 @@ description: "RUNTIME (out-of-process) charly plugin serving `charly docs …` �
 |---|---|
 | **Placement** | runtime (out-of-process over gRPC) |
 | **Source** | `github.com/opencharly/plugin-docs/candy/plugin-docs` |
-| **Release** | `v2026.345.0532` |
+| **Release** | `v2026.346.0254` |
 | **Candy** | `plugin-docs` |
 
 This plugin is **not** listed in `charly/charly.yml`'s `compiled_plugins:`. It is not part of the shipped binary: charly builds and loads it out-of-process over gRPC when a plan references one of its words (the coexist path).
@@ -43,8 +43,8 @@ every `/charly-<plugin>:<skill>` cross-reference rewritten to a site link and an
 unresolvable one failing the build); one page per plugin candy carrying its
 providers, its placement COMPUTED from compiled_plugins membership, and its rendered
 CUE parameter schema; a provider cross-index mapping every reserved word to the
-plugin that serves it; one page per defined candy and box; and VISION.md with its H1
-dropped and links rewritten for the web.
+plugin that serves it; one page per defined candy and box; and one page per root
+document of the umbrella, its H1 dropped and relative links resolved for the web.
 
 DEFINED, NOT DEFAULT-ACTIVE — the catalog walks each repo (the superproject plus
 every box/<distro> submodule) as its own project root and unions the results, rather

@@ -16,10 +16,10 @@ hero:
   tagline: "The Agentic DevOps Factory for you and your hive."
   actions:
     - text: Get started
-      link: /dock/install/
+      link: /start/install/
       icon: right-arrow
     - text: Quickstart
-      link: /dock/quickstart/
+      link: /start/quickstart/
       variant: minimal
     - text: View on GitHub
       link: https://github.com/opencharly/charly
@@ -139,7 +139,7 @@ sudo pacman -Sy charly
 On arm64, replace `amd64` with `arm64` in the repository URLs. Each package comes in three
 variants — `charly` (the everyday set), `charly-full` (adds GPU udev rules and the preemption
 arbiter) and `charly-minimal` (doctor, clean, settings).
-[all install options →](/dock/install/)
+[all install options →](/start/install/)
 
 Check the install:
 
@@ -380,7 +380,7 @@ directly against the engine.
 | **install plan** | the target-neutral form of what a deploy installs, realised by each substrate |
 | **check bed** | a `disposable: true` deploy — built to be destroyed, so charly may test it unattended |
 
-The full glossary: [the words](/drawing-office/the-words/).
+The full glossary: [the words](/build/the-words/).
 
 ---
 
@@ -402,14 +402,15 @@ has the full development model.
 
 | You want | Go to |
 |---|---|
-| to build your first thing | [Quickstart](/dock/quickstart/) → [Authoring a candy](/forge/authoring-a-candy/) |
-| the ideas, camera by camera, with runnable examples | [The monitor wall](/), from the [loading dock](/dock/) to the [machine shop](/machine-shop/) |
-| every command and flag | [The charly CLI](/operator/the-cli/) + the [CLI reference](/reference/cli/agent/) |
+| to build your first thing | [Quickstart](/start/quickstart/) → [Authoring a candy](/build/authoring-a-candy/) |
+| the ideas, each with something you can run | [Why it works this way](/ideas/) |
+| how the work is shared between people and agents | [The hive](/work/the-hive/) · [the protocol in practice](/work/hop-in-practice/) · [who decides](/work/who-decides/) |
+| every command and flag | [The charly CLI](/work/the-cli/) + the [CLI reference](/reference/cli/agent/) |
 | "what implements `cdp:`?" | [Provider index](/reference/providers/) |
-| something is broken | [Troubleshooting](/inspection/troubleshooting/) |
-| who charly is | [Our soul](https://github.com/opencharly/opencharly/blob/main/SOUL.md) |
-| how charly is explained, and which word means what | [Guidance](https://github.com/opencharly/opencharly/blob/main/GUIDANCE.md) |
-| why the project looks like this | [The vision](https://github.com/opencharly/opencharly/blob/main/VISION.md) · [What it is reacting to](https://github.com/opencharly/opencharly/blob/main/GRIEVANCES.md) · [Liberation](https://github.com/opencharly/opencharly/blob/main/LIBERATION.md) |
+| something is broken | [Troubleshooting](/work/troubleshooting/) |
+| who charly is | [Who we are](/soul/) |
+| how charly is explained, and which word means what | [Guidance](/guidance/) |
+| why the project looks like this | [The vision](/vision/) · [How charly is taught](/teaching/) · [What it is reacting to](/grievances/) · [Liberation](/liberation/) |
 | dated history | `git log`: one squash commit per merged pull request, carrying its body, at its CalVer tag |
 
 ## License
