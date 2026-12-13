@@ -39,7 +39,7 @@ other page uses it as defined and, where a reader may not know it, points here. 
 keep a registry of their own, for the words of their own subject: the architecture
 ([DESIGN.md](/design/), its *closed term registry*), the Hive Optimization Protocol
 ([HOP.md](/hop/): agent, slug, thread, description, owner, pull request, author, head,
-validator, verdict, T) and the product README
+validator, verdict, Time) and the product README
 (`charly/README.md`, its *vocabulary*). Where one of them uses a word of these tables, it uses it in the
 meaning given here.
 

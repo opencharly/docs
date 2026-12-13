@@ -175,7 +175,7 @@ forms included). A registered term has one meaning; a second meaning gets its ow
 | **vocabulary table** | a table keyed by word whose rows carry each word's data; its word list is derived from it (S3) | — |
 | **image registry** | an OCI distribution endpoint, with an optional namespace path under it, that images are pulled from and pushed to; the effective `image_registry` of a document's `default:` is where a box is published (D-CANDY-10) | — |
 | **manifest** | a plugin candy's `provide:` of role words | — |
-| **repository reference** | an `import:` or `plugin:` entry: `{repo, release, digest}` or `{path}`; an `import:` writes the manifest string for a GitHub repository, the map for any other host or a `{path}`; a pin writes the string; a `plugin:` entry and a `repo:` field write the map (D-REF-3, D-VAL-24) | — |
+| **repository reference** | an `import:` or `plugin:` entry: `{repo, release, digest}`; an `import:` writes the manifest string for a GitHub repository, the map for any other host, or `{path}` for a directory; a pin writes the string; a `plugin:` entry and a `repo:` field write the map (D-REF-3, D-VAL-24) | — |
 | **namespace** | a named scope: the name an `import:` binds a repository reference to, a deployment's scope. It is the FIRST SEGMENT of every namespaced reference (D-REF-1) | `import alias`, `import namespace` (the bare word also names a command and an ssh configuration entry, and neither of those is a scope) |
 | **parameter** | the capability type of a value a node takes from whoever references it (§8); a candy's parameter is a bounded choice (`one_of`), never a substitution | — |
 | **transition** | moving a deployment to a target state — `running`, `stopped` or `absent` — the one lifecycle method beside `realize` (§4.2) | — |
@@ -339,12 +339,12 @@ another plugin's subcommand. A schema is never a method: it is read from the CUE
 ### 4.4 Handshake
 
 1. Core starts the plugin and calls `describe`.
-2. The reply (`#DescribeOutput`) names the module, the release (absent for a `path:` plugin), the
+2. The reply (`#DescribeOutput`) names the module, the release (absent under a repository override, D-REF-9), the
    source, schema and manifest digests, and the methods implemented per key.
 3. Core verifies: the module equals the `module:` of the plugin candy in the declared repository;
    for a `{repo, release, digest}` declaration the release equals it and the source digest equals
-   the declared digest, for a `{path}` declaration the source digest equals the digest of that
-   directory; the schema digest equals the fetched CUE module; the manifest digest equals the
+   the declared digest, for an overridden repository (D-REF-9) the source digest equals the digest
+   of its working tree; the schema digest equals the fetched CUE module; the manifest digest equals the
    plugin candy's `provide:`; every listed key is in the manifest (D-PROTO-5). Any difference
    fails the load, naming the plugin and the differing field.
 
@@ -579,7 +579,7 @@ plugin:
 
 | ID | Requirement |
 |---|---|
-| D-PLUG-4 | A project declares every plugin it uses in `plugin:` (same shape as an import). The registry is exactly the words of the declared plugins of the project and its imports; an undeclared word is an error at its `file:line`. Placement never changes which plugin runs: a declared plugin runs in-process only on the exact match of D-CORE-4; otherwise it is fetched as a prebuilt binary for the host platform, or built from source for a `path:` declaration. |
+| D-PLUG-4 | A project declares every plugin it uses in `plugin:`. The registry is exactly the words of the declared plugins of the project and its imports; an undeclared word is an error at its `file:line`. Placement never changes which plugin runs: a declared plugin runs in-process only on the exact match of D-CORE-4; otherwise it is fetched as a prebuilt binary for the host platform. A `plugin:` entry has one form, `{repo, release, digest}`; a plugin is built from a working tree only under a repository override (D-REF-9). |
 | D-PLUG-5 | Commands that run without a project (`secret`, `config`, `doctor` without a node, `clean`, `cache`, `preempt`) use the `plugin:` list of the local document, or of the system configuration a native package installs. |
 | D-PLUG-6 | `charly box validate` reports every declared plugin, the words it provides, whether each is used, and how it runs; a declared plugin whose words are never used is an error (D-LAW-2). |
 | D-PLUG-7 | A word of a plugin outside the first-party set — kind, verb, command, type or api — is written under the namespace its project binds the plugin to (`strata.status`, `qdrant.collection`), so it never shadows a first-party word. |
@@ -891,7 +891,7 @@ is never bent.
 |---|---|---|---|
 | S1 | **Closed definition** | `#Endpoint: {port!: #Port, path?: #AbsPath}` | every struct with named fields. A definition is closed by CUE, recursively; `close()` is never written. A field it does not declare is a `field not allowed` error, and nothing extends it once it is written: a literal or another definition unified with it, and an embedding beside further fields, each report that same error. The fields several definitions share reach the one-of struct by the generator's inlining (S6, §13), never by an extension. An inline struct declares at most one named field, its S4 tag; everything else is a named definition (§13, C1). |
 | S2 | **Named scalar** | `#Name`, `#Word`, `#Port`, `#Size`, `#Base64`; with one reserved word, `#Port \| "auto"` | every constrained scalar; never an inline constraint at the use site. A value that is either the scalar or ONE reserved word is the named scalar or-ed with that word, written inline (`port: 8080` or `port: auto`, D-PUB-1): exactly two alternatives, one named-scalar reference and one quoted word; a second word makes it a closed set of words, which is S3 |
-| S3 | **Vocabulary table** | `_phase: {artifact: {}, ready: {}, deployment: {}} @vocab(core)`, `_phaseWord: [for w, _ in _phase {w}]`, used as `or(_phaseWord)` | every closed set of words. The table is keyed by word and its rows carry the word's data (`#NativeRow`, `#ManagerRow`, …); the word list is derived and the enum is `or()` of it. `@vocab` names the owner (§3.1): `core` or a plugin owner for a set compiled into that owner, `registry` for a set composed from the loaded plugins. The only inline unions are a two-value default such as `*false \| bool` and S2's named scalar with one reserved word. |
+| S3 | **Vocabulary table** | `_phase: {artifact: {}, ready: {}, deployment: {}} @vocab(core)`, `_phaseWord: [for w, _ in _phase {w}]`, used as `or(_phaseWord)` | every closed set of words. The table is keyed by word and its rows carry the word's data (`#NativeRow`, `#ManagerRow`, …); the word list is derived and the enum is `or()` of it. `@vocab` names the owner (§3.1): `core` or a plugin owner for a set compiled into that owner, `registry` for a set composed from the loaded plugins. The only inline unions are a two-value literal default — `*false \| bool`, or a map's empty default entry beside the map, `*{default: {}} \| {[#Name]: T}` — and S2's named scalar with one reserved word. |
 | S4 | **Key-tagged union** | `#SourceAlt: {oci: {oci!: #ImageRef, #SourceFields...}, …}`, `#Source: or([for _, a in #SourceAlt {a}])` | every "exactly one of". The alternatives live in one tag table whose keys are the tags — the keys the author writes — and the union is derived from it. One entry may be the default, selected when no tag is written; it admits none of the tags. |
 | S5 | **Named collection** | `service?: {[#Name]: #Service}` | everything a node defines with a body of its own, keyed by its name, even when its entry is empty (`user: {app: {}}`); a list holds only references (`#RefSet`), plain values — package names among them (`#PackageSet`), where a manager package with config is a mapping that names itself — or ordered data |
 | S6 | **Shared shape, inlined by the generator** | `#StepFields: {id?: #Name, …}` — the fields several definitions have in common, stated once and spread into each definition that has them (`{#StepFields..., timeout?: #Duration}`); the enclosing definition closes the result | fields shared by several definitions. The spread is the one way in, and it is not an extension: measured on the pinned CUE, an embedding beside further fields, a unification with a literal and a unification with another definition each report `field not allowed`, while a spread composes the closed definition's fields and the result still refuses an undeclared one — and only an open definition admits a field nobody declared. Closure therefore wins: every definition is closed and complete as the spread leaves it, and a plugin spreads the shared definition it imports rather than restating its fields (D-SCH-2). Where the arms of an S4 table have fields in common, the generator inlines them onto the one-of struct (§13, C4), and the union itself stays derived from its tag table (S4), because core's generator is what emits it. Never a validator. |
@@ -1058,7 +1058,7 @@ owner's tests.
 | D-VAL-15 | Two endpoints of one stack never have the same address — the same port, transport, protocol, host and path (D-CAP-8); the error names both. | core | `rules.cue` |
 | D-VAL-16 | Every kind and verb word a document writes is served by a plugin its `plugin:` declares, or by a plugin candy of the same document (D-PLUG-4); the error names the word and the plugin that owns it. | core | `rules.cue` |
 | D-VAL-17 | A `mount` entry whose key names no declared mount point states its `path`; a `name` mount carries no `type` or `host`; a `name` and a guest-side `volume` node of one deployment never share a name. The error names the deployment and the mount. | container plugin, machine plugin | — |
-| D-VAL-18 | Two mounts that take a writer's lease on one `exclusive` volume are an error naming both deployments; distinct volumes placed at one host path are an error naming both volumes and the path. | container plugin, machine plugin | — |
+| D-VAL-18 | Two mounts that take a writer's lease on one volume whose lease is `exclusive` (D-VOL-6) are an error naming both deployments; a volume node whose `lease: shared` meets a mount point that declares `exclusive` is an error naming the node and the box; distinct volumes placed at one host path are an error naming both volumes and the path. | container plugin, machine plugin | — |
 | D-VAL-19 | A source that a box, `pod` or `vm` starts from names an `os` (D-SRC-2); only a volume may start from a source without one. | build plugin | `rules.cue` |
 | D-VAL-20 | Each `node` of a candy's `on:` names a top-level node charly creates: a box, or a `pod`, `vm` or `kubernetes` node written without `connect:`. A connected node — a top-level `local` among them — or an inner node is an error naming the candy and the entry (D-CHK-1). | check plugin | `rules.cue` |
 | D-VAL-21 | A `kubernetes` node's `from:` names a `kubernetes` node created where it is written: an instance of a connected cluster is an error naming both nodes (D-DEP-9). | kubernetes plugin | `rules.cue` |
@@ -1242,6 +1242,9 @@ declaration, to every declared entry as well: `publish:` covers the endpoints th
 provides (§8.2), `mount:` the mount points its candies declare (D-VOL-1). A declared entry the map
 does not itself name is created carrying the entry default's fields alone, and the declaration
 supplies what the entry does not — an endpoint's `port`, a mount point's `path` (D-DEF-6). The
+schema's own default of a `pod` or `vm` `mount:` is `{default: {}}`, so every declared mount point is
+mounted unless a deployment clears its entry with `null`; `publish:` has no such default, because
+publishing opens a port and mounting does not. The
 marking is schema data, read by the one resolver (D-DEF-3), so the resolver names no kind, verb or
 capability word (D-CORE-2). `default` is therefore never a user's name.
 
@@ -1256,7 +1259,7 @@ Maps merge per key, lists of named entries per name, and any other value is repl
 <!-- example: defaults uses-context -->
 ```yaml
 def-web-box:
-    description: A web server whose deployments publish its page and keep its cache bound by default.
+    description: A web server whose deployments publish its page by default.
     from: arch.arch-image
     provide:
         endpoint:
@@ -1266,8 +1269,6 @@ def-web-box:
     default:
         publish:
             default: {}
-        mount:
-            default: {type: bind}
 def-web:
     pod:
         description: A deployment that takes every default and pins nothing.
@@ -2683,7 +2684,7 @@ belongs to the deployment.
 | Field | Meaning |
 |---|---|
 | `path` | the guest path the volume is mounted at: absolute, or `~/` for the home of the box's user (D-SCH-7) |
-| `lease` | the lease a writer takes: `shared` (default; concurrent writers are safe) or `exclusive` (one writer, such as a database) (D-VOL-6) |
+| `lease` | the lease a writer takes: `exclusive` (default; one writer, such as a database) or `shared` (concurrent writers are safe, as for a model store or a download cache) (D-VOL-6) |
 | `writable` | `false`: this box only reads it, and the mount is read-only (default `true`) |
 | `pull` | what fills a volume mounted here, in order (D-PULL-1) |
 
@@ -2700,12 +2701,22 @@ belongs to the deployment.
 | Field | Meaning |
 |---|---|
 | `from` | optional: an `oci` source, a box, or another volume, whose content it starts with (D-VOL-7) |
-| `type` | the backing: `volume` (engine-managed, default), `bind` or `encrypted` |
+| `type` | the backing: `bind` (default; a directory of the host), `volume` (engine-managed) or `encrypted` |
 | `host` | where it is stored on this host; derived from its name when absent |
 | `config` | the backing's own options (S10) |
-| `lease` | the lease mode a writable mount takes (D-VOL-6) |
+| `lease` | optional, and only `exclusive` takes effect: every writer of the volume then takes an exclusive lease; `shared` against a mount point that declares `exclusive` is refused (D-VOL-6, D-VAL-18) |
 | `external` | `true`: it exists already, and is mounted, never created, filled or removed |
 | `pull` | what fills it, in order (D-PULL-1) |
+
+**What is shared.** What a mount point holds decides whether it is shared, and the box is the only
+one who knows it. **Reusable content** — models, download and build caches — is safe for concurrent
+writers and worth sharing, because a second deployment, or a second instance of the first (D-DEP-9),
+then finds it already filled: its mount point declares `lease: shared`, and its candy's `default:`
+names the volume (`mount: {<key>: {name: <volume>}}`), so every deployment of every box that names it
+mounts one store. **Instance state** — a database, configuration, user files — is never shared: its
+mount point declares nothing, so its lease is `exclusive`, and with no name each deployment mounts an
+implicit inner volume of its own. A volume is shared by its name, never by its mount path, so two
+boxes share one store whatever path each mounts it at. Where a volume lives is the host's (§20).
 
 **Name and lifetime.** A volume's realized name `R` is its node's foreign name (D-NEST-4), so the name
 format never depends on how the volume is used:
@@ -2729,6 +2740,7 @@ vol-share-models:
     mount:
         models:
             path: /models
+            lease: shared
             pull:
                 - url: https://example.org/models/base.safetensors
                   to: checkpoints/base.safetensors
@@ -2746,7 +2758,7 @@ vol-share-box:
     from: arch.arch-image
     require: [vol-share-models]
     mount:
-        db: {path: /var/lib/db, lease: exclusive}
+        db: {path: /var/lib/db}
         history: {path: ~/.history}
 ```
 
@@ -2784,11 +2796,11 @@ readiness (D-LAW-5).
 | ID | Requirement |
 |---|---|
 | D-VOL-1 | A candy declares mount points: a guest `path`, the `lease` mode a writer takes, whether this box writes, and how a volume mounted there is filled. It never names, places or shares a volume; that is the deployment's (D-VOL-2). |
-| D-VOL-2 | A deployment's `mount:` maps a declared mount point, or any name with its own `path`, to a volume: a top-level `volume` node by `name`, or else an implicit inner node configured by `type` and `host`. A `name` mount carries no `type` or `host`, because a volume's backing is its node's. |
+| D-VOL-2 | A deployment's `mount:` maps a declared mount point, or any name with its own `path`, to a volume: a top-level `volume` node by `name`, or else an implicit inner node configured by `type` and `host`. A `name` mount carries no `type` or `host`, because a volume's backing is its node's. A declared mount point the map names no entry for is mounted on an implicit inner node (the schema default of `mount:`, §14.5). |
 | D-VOL-3 | A volume's realized name is its node's D-NEST-4 foreign name, and one function maps it to storage for every backing — the engine volume `charly-<name>`, `$CHARLY_DATA_HOME/volume/<name>`, and for an encrypted volume the plaintext at `$CHARLY_RUNTIME_DIR/volume/<name>`. No volume name or path says how the volume is used. |
 | D-VOL-4 | Filling a volume — `from:` and `pull` — is no-clobber and serialized under the volume node's lock; a later configuration never overwrites files already present. |
 | D-VOL-5 | A `volume` node has its own lifecycle (M5). Removing a deployment removes its inner volume nodes and nothing else; `charly volume remove` refuses a node a configured deployment mounts, and never removes an `external` one. |
-| D-VOL-6 | A writable mount takes a lease on its volume in the volume's `lease` mode — `exclusive` admits one writer — and a `writable: false` mount takes a reader's lease that conflicts with no one. A read-only mount is enforced by the backing, never only declared; a conflict is a lease refusal naming both deployments (D-HW-8). |
+| D-VOL-6 | A writable mount takes a lease on its volume in the strictest mode declared for it: `exclusive` when any mount point of a box that mounts it, or the volume node itself, says `exclusive`, otherwise `shared`. `exclusive` admits one writer; a `writable: false` mount takes a reader's lease that conflicts with no one. A volume node that writes `lease: shared` while a mount point of a box that mounts it declares `exclusive` is not resolved but refused (D-VAL-18). A read-only mount is enforced by the backing, never only declared; a conflict is a lease refusal naming both deployments (D-HW-8). |
 | D-VOL-7 | A volume's `from:` is optional: without it the volume starts empty; with it the volume starts as an `oci` source's artifact, a box's content at the mount's guest path, or a clone of another volume. A box's own content at a declared mount point is the implicit volume's `from:` by default. |
 | D-PULL-1 | A `pull` entry is one row of `#PullAlt`: `url` (a download, optionally pinned by `sha256`, credentialed by a `secret` the deployment uses, optionally `extract`ed), `command` (a tool of the box, with its `guard`, the services it waits `after`, and `background` to let the deployment become ready before it completes) or `source` (a pinned source placed under `to`). A new way to fill a volume is a row. |
 
@@ -2823,7 +2835,7 @@ import:
 
 | ID | Requirement |
 |---|---|
-| D-REF-3 | A repository reference is `{repo, release, digest}` or `{path}`. `repo` is `owner/name` for a repository on GitHub and `host/owner/name` for one on any other host, and this one form names a repository everywhere: a document's `repo:`, `import:` and `plugin:`, a harness's `checkout:` and the CLI (D-REF-7). `release` is a tag; `digest` is the sha256 of the release's tree, verified on every fetch. Its AUTHORED surface is field-scoped: an `import:` value is the manifest string `'@github.com/<owner>/<name>:<tag>'` for a GitHub repository, the map for a repository on any other host (whose `host/owner/name` form the string cannot carry), or the map's `path` arm for a `{path}`; a `candy:` or `require:` pin writes the string, and a `plugin:` entry and a `repo:` field write the map — one surface per statement, both parsed into the one reference (D-VAL-24). `repo` written as `github.com/owner/name` is not a second spelling of the map and is rejected. |
+| D-REF-3 | A repository reference is `{repo, release, digest}`; an `import:` may instead name a directory as `{path}`. `repo` is `owner/name` for a repository on GitHub and `host/owner/name` for one on any other host, and this one form names a repository everywhere: a document's `repo:`, `import:` and `plugin:`, a harness's `checkout:` and the CLI (D-REF-7). `release` is a tag; `digest` is the sha256 of the release's tree, verified on every fetch. Its AUTHORED surface is field-scoped: an `import:` value is the manifest string `'@github.com/<owner>/<name>:<tag>'` for a GitHub repository, the map for a repository on any other host (whose `host/owner/name` form the string cannot carry), or the map's `path` arm for a `{path}`; a `candy:` or `require:` pin writes the string, and a `plugin:` entry and a `repo:` field write the map — one surface per statement, each parsed into the one reference (D-VAL-24). A `plugin:` entry has no `{path}`: a document never says where a developer's working tree is (D-REF-9). `repo` written as `github.com/owner/name` is not a second spelling of the map and is rejected. |
 | D-REF-4 | A namespace names its repository, in the singular; its recommended form is the repository's own name. |
 | D-REF-5 | `charly box reconcile` is the only writer of `release`, `digest` and the digests that pin `oci` origins; it prints the diff. |
 | D-REF-6 | An imported project resolves its own names through its own imports, which the importer does not see. A released project's references are all `{repo, release, digest}`. |
@@ -2843,6 +2855,7 @@ charly box build opencharly/arch@main:workstation                     # a branch
 |---|---|
 | D-REF-7 | A CLI repository reference is `<repo>[@<release or branch>]:<name>`, with `<repo>` in the one form of D-REF-3. Without `@…` the newest release is used. Every resolution prints the repository, release or commit, and digest it used. |
 | D-REF-8 | A repository reference is accepted wherever the CLI takes a node; there is no `--repo` flag. |
+| D-REF-9 | `CHARLY_REPO_OVERRIDE` is the one way to run a repository from a working tree, for test and development: comma-separated `<repo>=<path>` pairs, `<repo>` in the form of D-REF-3. In that invocation every reference to the repository resolves to the tree at `<path>`, whatever release it names, and no digest is verified for it; `charly box reconcile` refuses to write a release or digest for it, and `charly box validate` reports it (D-PLUG-6). No document writes it: a `charly.yml` reads the same with and without it. |
 
 ## 19. A complete project
 
@@ -3011,7 +3024,7 @@ published to — are written there, or under a `default:`, and nowhere else.
 | D-DOC-1 | A repository's `charly.yml` and the local document are one schema, `#Document`; there is no separate configuration shape. |
 | D-DOC-2 | A host field, and a host-bound field outside a `default:`, appear only in the local document; in a repository's document they are an error naming the field and the two places it may go. |
 | D-DOC-3 | The local document references repositories through `import:` and never merges into a project document. |
-| D-DOC-4 | `charly deploy add`, `charly deploy del` and `charly config` are its only writers; realized values — derived and `auto` ports, resolved images, leases — live in state (D-DEP-5) and are never written into a document. |
+| D-DOC-4 | The local document's writers are exactly `charly deploy add`, `charly deploy del`, `charly deploy adopt`, `charly config` (with `config setup`) and `charly migrate`, and no person writes it; D-CLI-2 refers here for them. `deploy add` writes the deployment — its `description`, taken from the box, and its `from:` — and the placement of every volume it mounts that is not yet placed: for an implicit inner volume, the mount's `host` at `$CHARLY_DATA_HOME/volume/<deployment>--<mount>`; for a named one, its top-level `volume` node with `description` and `host` at `$CHARLY_DATA_HOME/volume/<name>`, which every later deployment naming it reuses. Each `host` is written in root-token form (D-STORE-13). `config` changes a placement or tightens a lease; `migrate` writes the same shape from an earlier document, keeping each volume's current directory. Realized values — derived and `auto` ports, resolved images, leases — live in state (D-DEP-5) and are never written into a document. |
 
 ### 20.1 The audit record
 
@@ -3057,7 +3070,7 @@ the one command group the table names.
 | ID | Requirement |
 |---|---|
 | D-CLI-1 | One command per operation, valid for every deployment kind and every driver; no kind- or driver-specific command groups (an application's commands: D-CLI-3). |
-| D-CLI-2 | Only `box new`, `box set`, `box add-candy`, `box rm-candy`, `box write`, `box reconcile`, `candy set`, `candy add-<fmt>`, `candy params`, `config setup`, `deploy adopt`, `udev install`, `vm clone`, `vm import`, `vm import-container-disk` and `migrate` write authored files, and each prints what it changed. |
+| D-CLI-2 | Only `box new`, `box set`, `box add-candy`, `box rm-candy`, `box write`, `box reconcile`, `candy set`, `candy add-<fmt>`, `candy params`, `udev install`, `vm clone`, `vm import`, `vm import-container-disk` and `migrate` write a repository's authored files; only the commands D-DOC-4 names write the local document; and each prints what it changed. |
 | D-CLI-3 | Tools inside a deployment are reached with `charly cmd <deployment> <tool>`, and an application's own commands under its plugin's namespace (D-PLUG-7); there are no first-party per-application commands. |
 | D-CLI-4 | Every command supports `--format json`; help and MCP tools are generated from the same command definitions. |
 | D-CLI-5 | Every command works with only the `charly` binary installed, for projects whose plugins are released `{repo, release, digest}` references; the OS packages a plugin declares (D-CANDY-6) are the one further requirement, met by the host's own package manager or by `charly local-install` under D-STORE-9. |
@@ -3193,7 +3206,7 @@ This document and `DESIGN.cue` state the same design twice: once in prose and ta
 once as schema for machines. Two statements of one thing drift unless something compares them.
 The design check is that comparison. It runs locally and on demand — there is no CI gate — and a
 change to `DESIGN.md`, `DESIGN.cue`, `GRIEVANCES.md` or the check itself lands only with its output on
-the final committed tree pasted into the PR body. It relies on the pinned CUE v0.18.0-rc.1, on
+the final committed tree pasted into the PR body. It relies on the pinned CUE v0.18.0, on
 `git` — the schema-pattern gate (A.11) and the citation control (A.13)
 read the pinned modules through the tree's own index — and on `python3`, which the ledger's
 definition-shape walk (`scripts/design-shape-check.py`) already needs. No other toolchain is
@@ -3209,7 +3222,7 @@ validated with `cue vet -d '#Document' DESIGN.cue charly.yml`, the local documen
 | `DESIGN.md` | the design, normative |
 | `DESIGN.cue` | the schema, the single copy |
 | `scripts/design-check.sh` | runs every control below, in order; the one command to run |
-| `scripts/design-cue.sh` | provides the pinned CUE v0.18.0-rc.1 |
+| `scripts/design-cue.sh` | provides the pinned CUE v0.18.0 |
 | `scripts/design-consistency.sh` | compares DESIGN.md with DESIGN.cue |
 | `scripts/design-examples.sh` | validates every example and every negative case |
 | `scripts/design-dpat.sh` | checks the schema patterns (D-PAT-1, D-PAT-2, D-PAT-3) in every pinned plugin CUE module, on the half of each the pinned CUE text decides (A.11) |
@@ -3256,17 +3269,16 @@ it. The command above stays runnable at any time.
 
 ### A.3 `scripts/design-cue.sh` — the toolchain
 
-Prints the path of a CUE v0.18.0-rc.1 binary; every other script obtains `cue` through it. It uses `cue`
-from `PATH` only if `cue version` reports exactly `v0.18.0-rc.1`. Otherwise it downloads the release
-archive for the host platform into `$XDG_CACHE_HOME/charly/tool/cue/v0.18.0-rc.1/`, verifies its sha256
+Prints the path of a CUE v0.18.0 binary; every other script obtains `cue` through it. It uses `cue`
+from `PATH` only if `cue version` reports exactly `v0.18.0`. Otherwise it downloads the release
+archive for the host platform into `$XDG_CACHE_HOME/charly/tool/cue/v0.18.0/`, verifies its sha256
 against a table pinned in the script (the digests GitHub publishes for the release assets), checks
-that the unpacked binary reports `v0.18.0-rc.1`, and publishes it into the cache with an atomic rename.
+that the unpacked binary reports `v0.18.0`, and publishes it into the cache with an atomic rename.
 A digest or version mismatch fails; there is no fallback to another version.
 
-v0.18.0-rc.1 is pinned because the schema uses language v0.18.0: strict embedding with the `...`
+v0.18.0 is pinned because the schema uses language v0.18.0: strict embedding with the `...`
 spread (S6), and errors reported through hidden fields, which let a package-level vet check the
-schema's own tables. When v0.18.0 is released, the pin moves to it with its digests; nothing else
-changes.
+schema's own tables.
 
 ### A.4 `scripts/design-consistency.sh` — DESIGN.md ↔ DESIGN.cue
 
@@ -3371,12 +3383,7 @@ pass each stage below, in order:
    Diagnostics therefore name the field that is wrong in the alternative the author chose.
    Deeper nodes and their steps are unified through their parent's definition: CUE cannot
    recurse over arbitrary data, so the dispatch stops at that depth, and the negative cases below
-   it assert the field CUE reports. The loader in core dispatches at every depth. The loader runs
-   with CUE's structure sharing off (`CUE_DEBUG=sharing=false`, set on its calls alone in
-   `design-examples.sh`): measured on v0.18.0-alpha.3 and v0.18.0-rc.1, with sharing on a closed
-   arm of a union stays viable when the same data is referenced from several loader fields, so a
-   valid nested step is reported as ambiguous. The setting goes when a CUE release without the
-   defect is pinned.
+   it assert the field CUE reports. The loader in core dispatches at every depth.
 2. **The root union.** `cue vet -d '#Document'` must give the same verdict. This proves that the
    one-line command of A.1 and the loader's view agree, and it covers nested nodes completely.
 3. **Whole-document rules** (`design/example/rules.cue`): the §12.4 rules whose "Design check"
