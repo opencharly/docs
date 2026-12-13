@@ -89,8 +89,7 @@ pay for itself is a defect to fix in the open, not a constraint to work around. 
 
 *Enforces: C0, C1, C2, C11.* Every agent solves every task fully automatically, in one loop:
 
-**load the skills** (C0) → **find or file the issue** and **arm the watch** ([HOP](#hop),
-[Watch](#watch)) → **RCA** what you found (C1) → **spike** every candidate solution (C2) →
+**load the skills** (C0) → **find or file the issue** ([HOP](#hop)) → **RCA** what you found (C1) → **spike** every candidate solution (C2) →
 **conform** the winner to DESIGN (C3) → **plan** it and **claim** it (HOP.md section 4) →
 **schema first** if a shape changes (SDD) → **implement** → **prove** it (C8, C11) → **land** it
 producer-first, through HOP's path of a pull request ([Commit, push, land](#commit-push-land)) →
@@ -102,11 +101,12 @@ session's capability profile satisfies, then done.
 
 - **WORKING** — a thread the session owns or posted on holds a step it can take. This is the
   default: a report is never the end of a task, and a budget is never a reason to stop.
-- **WAITING** — allowed only when ALL hold: every open item depends on an external event; the
-  ONE watcher is armed over everything the session owns; and nothing else is actionable — no
-  `ASK`, `BLOCK` or `RELEASE` addressed to the session left unanswered, no ready issue of the
-  work order, no close-out step (`node scripts/gh/cli.ts due` lists none). The wake returns the
-  session to WORKING.
+- **WAITING** — allowed only when ALL hold: the session has work in flight (HOP.md rule 11) and
+  every item of it awaits an external event; the ONE watcher is armed over that work; and nothing
+  else is actionable — no `ASK`, `BLOCK` or `RELEASE` addressed to the session left unanswered,
+  no ready issue of the work order, no close-out step (`node scripts/gh/cli.ts due` lists none).
+  The wake returns the session to WORKING. A session with nothing in flight never waits for
+  something to happen: it takes the next item, or it is done.
 - **STOPPED** — allowed for exactly two reasons: **done** (the plan and every claimed issue are
   fully solved and fully upstreamed, and [Close out](#close-out) is complete), or **a question for the keeper**
   from the keeper questions K1–K8.
@@ -129,7 +129,7 @@ ID (K1–K8) that every other text cites:
   configuration, a credential, a quota, an org variable, a landing that stalls a second time on a
   new head;
 - **K7 — A live claim.** You would override another session's live claim outside HOP.md
-  section 8, or shorten T;
+  section 8, or shorten Time;
 - **K8 — A gate refusal.** A gate refuses an action the plan needs — a hook, a permission layer, a
   classifier, a safety check. Ask for the permission at once, naming the action, what refused it and
   why the plan needs it.
@@ -188,7 +188,7 @@ fixed at the source. *Detail:* `/charly-internals:marketplace`.
 |---|---|
 | Any task: the loop, the three states, asking the keeper, waiting, command hygiene, memory, a goal budget | `/charly-internals:session` |
 | Finding or filing an issue / issue labels / a label-combination work order or backlog batch | `/charly-internals:issues` |
-| Any HOP message — RCA, SPIKE, PLAN, CLAIM, RELEASE, DONE, ASK, ANSWER — on an issue or a pull request / a hand-over, a quiet owner, an approval / arming or re-arming the watcher / what is due / the header fields and the trailer block | `/charly-internals:coordination` |
+| Any HOP message — RCA, SPIKE, PLAN, CLAIM, RELEASE, DONE, ASK, ANSWER, and the ISSUE and PR descriptions — on an issue or a pull request / a hand-over, a quiet owner, an approval / arming or re-arming the watcher / what is due / the header, the footer and the trailer block | `/charly-internals:coordination` |
 | C1 — any unexpected failure, error, warning, anomaly, or doc-vs-reality divergence, before any remediation | `/charly-internals:root-cause-analyzer` |
 | An RCA has named a cause and a fix is about to be implemented / a spike round / a C2 exemption / a high-risk assumption (RDD) | `/charly-internals:spike` |
 | Adding or reshaping a field / shape / kind / verb / capability / mechanism / editing `DESIGN.md`, `DESIGN.cue` or `design/` / citing a `D-<AREA>-<n>` id / the C3 plan conformance pass / doubt about what the design requires / work that needs a feature DESIGN specifies and the code lacks / functionality DESIGN lacks / `charly task design-check` | `/charly-internals:design` |
@@ -244,7 +244,22 @@ list allows it.
   `/charly-internals:spike`.
 - **C3 — Conform to DESIGN (the ratchet).** **When:** over the PLAN once C2 named its winner and
   before the first implementation edit, then over the DIFF before the push, and whenever what to do
-  is in doubt. **Do:** follow DESIGN on `main` over anything older (the authority rule at the top of
+  is in doubt. **Do:** keep the order — **DESIGN first, code second.** What must be true lands in
+  `DESIGN.md`, `DESIGN.cue` or `design/` first, in its own keeper-signed pull request merged to
+  `main`; only then does code move.
+  **DESIGN changes for two reasons only: it lacks functionality the work needs, or it contradicts
+  itself** — `DESIGN.md`, `DESIGN.cue` or `design/` stating one thing two ways, or giving one thing
+  two forms. Either is fixed in DESIGN and nowhere else: a contradiction is a BLOCKING defect of
+  every change that touches that thing, never filed as debt, never implemented around, and never
+  settled by picking a side in code. **Where DESIGN states the functionality, the code and the
+  configs ALWAYS change to it**: code that implements it differently is never a reason to change
+  DESIGN, however much code, however long shipped, however well it works.
+  **Every line a change edits is a touch** — a mechanical,
+  toolchain-forced, generated or rename-only edit included — and a touched construct takes the form
+  DESIGN on `main` gives it, implemented producer-first in pull requests that land BEFORE the change
+  that needed the edit, which waits for them. A touched construct is never re-spelled in a form
+  DESIGN does not write, never kept as it is, and never filed as debt: debt is only code the change
+  does not edit. Follow DESIGN on `main` over anything older (the authority rule at the top of
   this file): when there is doubt what to do, implementing and migrating to DESIGN is the answer. A
   designed feature the work needs and the tree lacks is implemented at that moment, step by step and
   producer-first — never worked around — and no content is authored in a shape DESIGN retires. A
@@ -263,14 +278,15 @@ list allows it.
   whole under a `### REFERENCE:` section, the local `pr-validator` reads it directly — and, for
   every changed surface, quote the governing `| D-<AREA>-<n> |` row and judge the diff against its
   sentence; the body's map is a claim to verify against the design, never evidence, and an id or
-  quoted sentence absent from the design BLOCKS. The design is never edited to fit
-  an implementation or inside one: a plan that cannot conform goes to the keeper. **Any change to `DESIGN.md`, `DESIGN.cue` or
+  quoted sentence absent from the design BLOCKS. The design is never edited inside an
+  implementing change: a plan that cannot conform goes to the keeper. **Any change to `DESIGN.md`, `DESIGN.cue` or
   `design/` requires a keeper sign-off** (a PR comment from an account in the keeper set) and the
   design-check output on the final tree. The reason is whose loss it is: the keeper answers for the
   design, so the signature is the keeper's — and the validator still judges the change, so whoever
   made it does not judge it alone. **Done when:** the issue's `PLAN` carries the map and the body
   reads it back against the diff, every touched surface
-  has a row, nothing moved further from DESIGN, every designed feature the work needed is
+  has a row, nothing moved further from DESIGN, no contradiction in DESIGN that the change touches
+  is left standing, no DESIGN change was made to match code, every designed feature the work needed is
   implemented rather than worked around, functionality DESIGN lacked was added by a signed amendment
   that landed first, the body cites every keeper sign-off by its comment link, existing
   functionality the work touched matches DESIGN, and untouched non-conforming code is filed design
@@ -334,7 +350,7 @@ list allows it.
 ## HOP
 
 *Enforces: C1, C12.* Every message on an issue or a pull request is a HOP message, and every agent
-signs what it writes with HOP's header fields: [`HOP.md`](/hop/) is the protocol — the grammar,
+signs what it writes with HOP's footer: [`HOP.md`](/hop/) is the protocol — the grammar,
 the verbs, the path of an issue and of a pull request, hand-over, the quiet owner, approvals,
 attribution and the templates — and this rule states only charly's values for it. *Detail:*
 `/charly-internals:coordination` (every message, the watcher, what is due), `/charly-internals:issues`
@@ -342,10 +358,10 @@ attribution and the templates — and this rule states only charly's values for 
 
 - **Charly's profile.** **When:** you post a message, file an issue, open a pull request or
   commit. **Do:** use these values:
-  - **T** is 60 minutes; the tracker is the org's GitHub issues and pull requests.
+  - **Time** is 60 minutes; the tracker is the org's GitHub issues and pull requests.
   - **Every message, description and commit** carries `Harness:`, `Session:`, `Model:` and
-    `Confidence:` (and `Parent:` for a sub-agent), written by `node scripts/gh/cli.ts comment`,
-    `issue` and `header` and by the `commit-msg` hook — never by hand. Pass `--agent` and
+    `Confidence:` (and `Parent:` for a sub-agent) in its footer, written by `node scripts/gh/cli.ts
+    comment`, `issue` and `build` and by the `commit-msg` hook — never by hand. Pass `--agent` and
     `--model` once: the session records them. `--model` is the model's maker and the model's
     name as the maker spells it, the maker's name written once (`Anthropic Claude Opus 5.5`,
     `DeepSeek V4.1 Flash`), never the router or service that served it, so one model has one
@@ -381,15 +397,53 @@ attribution and the templates — and this rule states only charly's values for 
 
 ## Watch
 
-*Enforces: C1, C5.* **When:** from the moment you post on anything on GitHub. **Do:** run exactly
+*Enforces: C1, C5.* **When:** you are about to wait on work in flight. **Do:** run exactly
 ONE watcher per session — `node scripts/gh/cli.ts watch --owned`, a managed background command
 whose exit is the wake — armed with no event selection, before any wait, and re-armed after every
-wake. It derives HOP's watch set (HOP.md rule 11) again at every arm, and wakes on HOP's timers
-as well as on the pull requests' states. A message on any of them is read in full, with its
+wake while work stays in flight. It derives HOP's watch set (HOP.md rule 11) again at every arm:
+the work in flight — the issues the session owns, its pull requests and the issues they
+implement, and every thread where it owes or awaits an answer — never a thread it only filed or
+posted on. It wakes on HOP's timers as well as on the pull requests' states. A watch never
+replaces work: it is armed only when no step can be taken, and never over nothing — with nothing
+in flight the watcher refuses, and the session takes the next item or is done. A message on any of them is read in full, with its
 thread, before any other work. A bed or a long command is its own managed background job; a
 file, log or stream is the harness's monitor. A wait without its watcher is not a wait, and a
 hand-rolled poll is a C5 workaround. **Done when:** `node scripts/gh/cli.ts due --check` names
 nothing unwatched. *Detail:* `/charly-internals:coordination`.
+
+## The change chain
+
+*Enforces: C3, C6, C11.* **When:** any change — a DESIGN amendment, a toolchain move, a contract
+or API change, a feature or a fix — reaches more than one layer. **Do:** move it down one fixed
+chain, a layer at a time: **DESIGN** (`DESIGN.md`, `DESIGN.cue`, `design/`, keeper-signed) →
+**spec** (the schemas and contract types) → **sdk** (the plugin SDK API) → **charly core and the
+plugins** (a plugin core welds lands before core adopts it) → the **`charly migrate` row** →
+**authored content** → the **umbrella's pins**. A change starts at the highest layer it touches,
+and a layer moves only after the layer above it merged and was tagged.
+- **A release is its CalVer tag, and nothing is backward-compatible.** `tag-on-merge` tags every
+  merge; a consumer adopts a producer only by a tag, never a branch or a PR head. A spec or API
+  change is a breaking hard cutover in the producer's next tag, and every consumer adapts to it
+  in the change that adopts that tag. No compatibility path exists — no deprecated alias, shim,
+  dual field, second import path, version switch or negotiation, and no older contract kept
+  working: a consumer on an older tag simply stays on it until it adopts the new one.
+- **A DESIGN change reaches existing code** in this order: the amendment merges first (C3); a
+  feature the work needs is implemented down the chain at once; any other code takes DESIGN's form
+  when a change touches it (C3: every edited line); code nothing touches is filed design debt and
+  is worked down the chain. When DESIGN's form needs a newer toolchain — the older one cannot parse
+  or build it — the toolchain move and the construct's DESIGN form land in the same leg of that
+  repository; never a re-spelling of the old form in between.
+- **A toolchain change reaches existing code** as one wave: `toolchain.cue` advances first
+  ("Forward-only toolchains and dependencies"); the census records every module behind it; the
+  wave moves down the chain — spec, then sdk, then core and the plugins (a canary, then stages,
+  "Mass changes across repos") — each leg adopting its producers' new tags, and each umbrella pin
+  pass deletes the rows of the modules it moved. The manifest advances first; a repository's leg
+  that must edit a construct diverging from DESIGN waits for that construct's DESIGN form, or
+  carries it in the same leg when it needs the new toolchain.
+
+**Done when:** every leg landed in chain order, merged and tagged before the next adopted it; no
+compatibility path exists anywhere in the change; and the design and toolchain baselines only
+shrank. *Detail:* `/charly-internals:git-workflow` (`references/cross-repo.md`, the landing of
+each leg), `/charly-internals:design` (procedure step 8, a DESIGN feature's legs).
 
 ## Commit, push, land
 
@@ -421,8 +475,8 @@ nothing unwatched. *Detail:* `/charly-internals:coordination`.
    that carries the `merge queue` ruleset (`scripts/merge-queue.sh` in `opencharly/.github`) the
    PASS also ENQUEUES the PR: auto-merge arms but never enters the queue, so the landing step is
    `enqueuePullRequest`, and the queue re-runs the required checks on its own head — a `merge_group`
-   run — before it merges. Cross-repo work is
-   **producer-first**: producer PR → merge → tag → consumer ff → umbrella PR. Never
+   run — before it merges. Cross-repo work follows *The change chain*: producer PR → merge →
+   CalVer tag → the consumer adopts the tag → the umbrella PR. Never
    `gh pr merge`, `--admin`, bypass protection, or move a release tag.
 7. **Close out** — the *Close out* rule; a landing is not finished at the merge.
 
@@ -447,8 +501,8 @@ in place before the push.
 ### AI attribution (Fedora policy compliant)
 
 *Enforces: C8.* **When:** you author a commit, a description or a message. **Do:** sign it with
-HOP's header fields (HOP.md section 9): a message carries them as its header; a description and a
-commit end with them as a trailer block, whose `Assisted-by:` is DERIVED from `Harness:` and
+HOP's footer (HOP.md section 9): a message ends with its footer; a description and a
+commit end with the trailer block, whose `Assisted-by:` is DERIVED from `Harness:` and
 `Model:` — so every commit stays compliant with Fedora's AI-assisted contribution policy
 without anyone typing it. The `commit-msg` hook (`./charly/bin/charly task hooks` installs it in
 the umbrella and every module store) fills the block from the session's record and refuses a
@@ -511,6 +565,7 @@ reader (GUIDANCE.md, *Who judges a page*). Every section has a row here.
 | The ground-truth rules C1–C12 | C1–C12 | `charly task verify`; the commit and push hooks (C12); `scripts/check-code-rules.mjs` in the commit hook (C5: every Go `time.Sleep` in `charly`, `sdk` and `spec` is one of DESIGN's declared readiness waits, D-CODE-1) |
 | HOP | L3 | `node scripts/gh/cli.ts comment` (it refuses a message HOP would ignore); `scripts/check-hop.mjs` (HOP.cue, HOP.md's examples and the implementation agree) |
 | Watch | — | the stop control (`node scripts/gh/cli.ts due --check`) |
+| The change chain | C3, C6, C11 | `charly task toolchain` (the toolchain census); the design gates (`charly task design-check`) |
 | Commit, push, land | L1, L2, C11, C12 | the commit and push hooks; the org ruleset; `node scripts/gh/cli.ts pr-check` (the description's decidable facts, vetted against `HOP.cue`) |
 | Before every update push: read everything, fix everything | C1 | the push gate (`node scripts/gh/cli.ts due`: an unanswered `ASK`, `BLOCK` or `RELEASE` holds the push) |
 | When the gate cannot judge its own repair | — | the keeper sign-off on the gate PR; the repo-scoped `CHARLY_VERSION` bootstrap and its removal; `workflow-checks` (the ensure-charly control); the `config-load`/`engine-build`/`incomplete-bundle` INFRA classes |
@@ -520,6 +575,7 @@ reader (GUIDANCE.md, *Who judges a page*). Every section has a row here.
 | Prioritize Clean Architecture Above All Else | C3, C4 | the lint leg of the commit gate |
 | Present state only | C6 | — |
 | Hard Cutover by Default | C6 | — |
+| Forward-only toolchains and dependencies | C5, C6, C11 | `charly task toolchain` (`scripts/check-toolchain.mjs`, its census against `toolchain.cue`) in `charly task verify`; `--touched` in the commit hook |
 | Schema Driven Design (SDD) | C8 | `charly task cue-gen` as a no-op |
 | Agent Driven Evaluation (ADE) | C8 | `charly box validate` |
 | Disposable-Only Autonomy | C11 | — |
@@ -599,6 +655,17 @@ request is split into issues the hive works in parallel, one per coherent slice,
 complete cutover of what its issue names: size is never a reason for a half, and a surface is never
 carved into halves. *Detail:* `/charly-internals:cutover-policy`.
 
+### Forward-only toolchains and dependencies
+
+*Enforces: C5, C6, C11.* **When:** a change touches a Go toolchain (a `go` directive or a pinned
+Go version), a Go module requirement, the CUE toolchain or a pinned build or lint tool. **Do:** move
+it to the release `toolchain.cue` names, as a wave down *The change chain*, and adapt every
+consumer to it; keep no path for an older version and never pin one back. When upstream releases, `charly
+task toolchain --param MODE=advance` moves `toolchain.cue` forward, and that change is reviewed like
+any other. **Done when:** `charly task toolchain` passes and `scripts/toolchain-baseline.tsv`, the
+drift a wave still carries, only shrank. A pin left behind is the next failure: a linter older than
+its Go, or a library its upstream does not patch. *Detail:* `/charly-internals:umbrella`.
+
 ### Schema Driven Design (SDD)
 
 *Enforces: C4, C8, C3.* **When:** an authored, transmitted or persisted shape is added or changed.
@@ -638,12 +705,15 @@ user under `UserNS=keep-id`, a GPU stays a CDI device through a derived devices-
 
 ### Volume sharing and local placement
 
-*Enforces: C8, C3.* **When:** you author or change a volume, its sharing, or a deployment's local
-placement. **Do:** declare the volume's container `path` and its `sharing` in the LAYER (`exclusive`
-by default, `shared` only for concurrency-safe content, D-VOL-1); the LOCAL entry only places a
-declared volume (its backing `type`, and a bind's `host`), a database directory is never shared,
-and a second instance is `<base>/<instance>` with its own exclusive volumes. *Detail:*
-`/charly-core:deploy`, `/charly-pod-verbs:volume`.
+*Enforces: C8, C3.* **When:** you author or change a mount point, a volume, or a deployment's local
+placement. **Do:** in the CANDY, declare each mount point's guest `path`, and `lease: shared` only for
+content that concurrent writers keep intact, such as models and caches (`exclusive` is the default and
+holds every database); name a volume only to share it, in the candy's `default:` (D-VOL-1, D-VOL-2).
+Write no `host`, `type` or `volume` node in a repository: the LOCAL document is generated by
+`charly deploy add`, `charly config` and `charly migrate`, never by hand (D-DOC-4), and a local
+`lease` may only tighten (D-VOL-6). **Done when:** every mount point has the lease its content needs,
+and the local document holds only what those commands wrote. *Detail:* `/charly-core:deploy`,
+`/charly-pod-verbs:volume`.
 
 ### Delegation
 
