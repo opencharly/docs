@@ -63,7 +63,8 @@ and whenever you must decide where a new fact belongs.
    | what a thing is and where to go next | its `README.md` | a person who has never opened the source |
    | what to say about charly, and which word names whom or what | the umbrella `GUIDANCE.md` | whoever explains charly |
    | how to use the product | the docs site sources | a user |
-   | what must be true of the architecture | `DESIGN.md` / `DESIGN.cue` | a designer |
+   | the wireframe and schema of the architecture, never how it is implemented | `DESIGN.md` / `DESIGN.cue` | a designer |
+   | how a module is built: code rules, generators, gates, tooling | the rulebook or the owning skill | an agent doing it |
    | why something changed, what it replaced, the incident | the PR body | a historian |
    | what a tool's flags and outputs are | the tool's `--help` | whoever runs it |
 
@@ -76,7 +77,7 @@ and whenever you must decide where a new fact belongs.
    artefact").
 4. **Scan the added lines.** Before a push that adds or rewrites prose, read the lines the diff
    ADDS for the vocabulary history and identifiers leave behind — a history word and an issue or
-   PR number are D-CODE-4 findings there, and a phrase carried through a rewrite is an added line
+   PR number are present-state findings there, and a phrase carried through a rewrite is an added line
    like any other. A scan whose own pattern line is in the diff hits itself: drop that line first,
    and read whatever else it prints:
 
@@ -108,7 +109,7 @@ reader-facing page follows [`references/review.md`](/recipes/internals/guidance/
 | The same rule appears in two files | Each incident was written where the author stood | Keep it in the owner the table in step 1 names; make the other a pointer |
 | A skill keeps growing | Evidence, history and tool reference are being stored as guidance | Classify each paragraph with [`references/rewrite-recipe.md`](/recipes/internals/guidance/rewrite-recipe/); keep rules and procedures only |
 | A text and the code disagree | One of them is wrong | Establish which holds the intent; fix that side; file the rest with `basis:outdated` |
-| A cold reader fails a task | The text omits a step or orders it badly | Fix the text, then re-run with a NEW reader |
+| A cold reader fails a task | The text omits a step or orders it badly | Fix the text, then re-run with a NEW reader: one at a time, five in total per text change ([`references/cold-read.md`](/recipes/internals/guidance/cold-read/)) |
 | A reviewer reads a sentence that is true today as history | The sentence is phrased as a story | Restate it as a present fact with its reason |
 | Two skills both need a topic | The boundary is in the wrong place | One owns it; the other points — or the topic is its own skill |
 | A gate fails on a file you moved, renamed or deleted (the governance register in `opencharly/.github`) | The gate reads guidance by path | Move its rows to the file that states the claim on both main and your tree, in the gate's own repo first; run it with `--root` on both trees before either lands |

@@ -7,7 +7,7 @@ description: "The `charly start`/`stop`/`restart`/`config`/`shell`/`service`/`lo
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.345.1300` |
+| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.347.0444` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-pod/plugin-pod/) |
 
 The `charly start`/`stop`/`restart`/`config`/`shell`/`service`/`logs`/`remove`/`cp`/

@@ -29,6 +29,7 @@ defined in the product README's [vocabulary](https://github.com/opencharly/charl
 | virtual machines | `vm-` | 2 | `kind: vm` definitions for a family that has no image repo |
 | standalone boxes | `box-` | 0 | ONE box (a candy with `from:`) and its beds, for a box that belongs to no distro or product family |
 | cloud environments | `cloud-` | 0 | a cloud-environment target family: the generic cloud candy, one target candy per cloud, the setup artefacts it emits, and their beds |
+| data | `assets-` | 0 | what one pipeline publishes, and nothing authored by hand |
 | product and tooling | bare or product-specific | 12 | appliances, the org's review action, vendored upstream forks |
 
 Two repositories are deliberately **not** listed as their own-name submodules:
@@ -63,7 +64,7 @@ a scannable index. Their themes:
 
 | path | repo | role |
 |---|---|---|
-| `charly/` | [charly](https://github.com/opencharly/charly) | The agentic DevOps Factory for you and your hive — the product repo and the single source of truth. |
+| `charly/` | [charly](https://github.com/opencharly/charly) | The hive coding tool for you and your agents — the product repo and the single source of truth. |
 | `charly-lib/` | [charly-lib](https://github.com/opencharly/charly-lib) | The shared multi-call plugin host: ONE binary serving every welded plugin (`opencharly/sdk/charlylib`). |
 | `docs/` | [docs](https://github.com/opencharly/docs) | The documentation site (Astro/Starlight), published at opencharly.ai; generated trees, never hand-edited. |
 | `marketplace/` | [marketplace](https://github.com/opencharly/marketplace) | The GENERATED skill/agent/workflow corpus; every supported harness loads it natively. |

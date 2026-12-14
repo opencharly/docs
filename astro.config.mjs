@@ -42,7 +42,7 @@ export default defineConfig({
     mermaid({ autoTheme: true }),
     starlight({
       title: 'OpenCharly',
-      description: 'The Agentic DevOps Factory for you and your hive.',
+      description: 'The hive coding tool for you and your agents.',
       favicon: '/brand/favicon-32.png',
       // The recovery page uses StarlightPage directly, so it owns the /404 route.
       disable404Route: true,

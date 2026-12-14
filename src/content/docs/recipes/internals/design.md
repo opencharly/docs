@@ -21,8 +21,8 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
 
 ## Rules that never bend
 
-1. **A change conforms to every DESIGN requirement it touches.** A planned change the design
-   does not permit is redesigned until it does.
+1. **DESIGN first, code second; every edited line is a touch** (AGENTS.md C3): a construct a change
+   edits takes DESIGN's form under its own issue, found or filed, landed first — never debt.
 2. **A change never moves code, config or documentation further from DESIGN.**
 3. **The design is never edited to fit an implementation.** Functionality DESIGN lacks is added
    by an amendment from procedure step 10 — generic, a row of an existing mechanism, its own
@@ -39,20 +39,21 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
    built by procedure step 8, leg by leg: working code is reimplemented, never kept, wrapped or
    adapted. Until it lands there is no stand-in: no workaround in code, and no new content in a
    retired shape, such as a hand-written `check-*` deployment (DESIGN §16.7) or a retired field.
-8. **Non-conforming code the change does not touch is filed design debt (`basis:debt`)**; it does not block
-   the change unless the change's own gate is red because of it, which makes it blocking (C1).
-   The change never widens it. A designed feature the work NEEDS is never debt (rule 7).
-9. **When a grep shows `DESIGN.md` and `DESIGN.cue` contradicting each other, neither wins**: it
-   is a design defect, fixed by its own signed cutover (rules 3 and 4). Where DESIGN names the
-   shape (as §16.7 does for `check-*`), the case is step 8, with no keeper question.
-
+8. **Only code the change does not edit is design debt (`basis:debt`)**: filed, never widened, and
+   blocking only when the change's own gate is red because of it (C1); a needed feature never is.
+9. **`DESIGN.md` and `DESIGN.cue` contradicting each other blocks every change that touches it**:
+   neither wins, it is never debt; a design cutover fixes it (step 10, items 2 and 3; C3). A tree
+   that lacks a shape DESIGN does state is no contradiction: step 8, with no keeper question.
 10. **A contract word set is reused only through a construct the design permits.** A plugin
     schema that needs a closed word set the contract owns cites a public definition of the
     contract (`schema.#X`). It never selects an optional field (`schema.#Placement.pull_policy`),
     which leaves the citing field open to any value or closed to the words it should accept, and
-    never uses a public alias of a private table, which D-LAW-1 and D-MOD-2 forbid. A test that
+    never uses a public alias of a private table, which D-LAW-1 forbids. A test that
     accepts the words and refuses a word outside them proves the reuse. Where no public
     definition exists, DESIGN lacks one (procedure step 10), never a reason for a second table.
+11. **DESIGN states the wireframe and the schema only** (D-LAW-9). A sentence that names a package,
+    a library, a code rule, a generator, a script, a gate or a test belongs in the rulebook or a
+    skill; an amendment never adds one. A word it adds is served by `plugin-<word>` (D-LAW-10).
 
 ## The procedure
 
@@ -65,36 +66,36 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
 2. **Find the mechanism** the change is a row of, and judge the proposal by DESIGN §1's four
    principles: P1 mechanism not instance, P2 one term for many instances, P3 derived not
    authored, P4 no foreign concept. A proposal that needs an exception is redesigned.
-3. **Run the plan conformance pass**: one row per planned change — each field, shape, kind,
-   verb, capability, mechanism, dependency, config key and emitted artifact — with the
-   requirement that governs it and the sentence it satisfies.
+3. **Run the plan conformance pass**: one row per planned change — each field, shape, kind, verb, capability,
+   mechanism, dependency, config key and emitted artifact — with the requirement that governs it and the
+   sentence it satisfies.
 
    ```
    ### Plan conformance
-   **Winning candidate:** <the same candidate the Spike block names as Winner>
+   **Winning candidate:** (<label>) — <the candidate the supporting `SPIKE`'s **Winner:** names>
    | Planned change | Governing requirement | Disposition |
    |---|---|---|
-   | <what will exist, in the design's vocabulary> | <D-id or § — "the quoted sentence"> | conforms |
-   | <a touched area that still diverges, not widened> | <D-id> | debt filed <owner>/<repo>#<n> |
+   | <what will exist, in the design's vocabulary> | <D-id or §> | conforms — "<the quoted sentence it satisfies>" |
+   | <an untouched sibling that still diverges> | <D-id> | debt filed <owner>/<repo>#<n> — <why the gap is separable> |
    ```
 
-   The dispositions are exactly `conforms` and `debt filed #<n>`. A change that touches no
-   governed surface says `No DESIGN-governed surface — <reason>`; a design cutover (step 10)
-   says `Design change — <reason>`; each is one line in place of the rows.
+   Dispositions: `conforms — <sentence>` or `debt filed <owner>/<repo>#<n> — <why>` (C3), and a
+   row for a surface the diff edits is `conforms` only — `debt filed` is for an untouched sibling; no
+   governed surface: `No DESIGN-governed surface — <reason>`; a design cutover (step 10): `Design
+   change — <reason>`. The shape is `HOP.cue`'s `#PlanConformance`, which `pr-check` vets.
 4. **A row with no governing requirement stops the pass.** Either the change is a row of a
    mechanism the design already has — find it and cite it — or it is redesigned. If neither
    works, DESIGN lacks the functionality: procedure step 10.
-5. **A capability enters by a path `design/dulling-admission.tsv` lists** (DESIGN A.8: one row
+5. **A capability enters by a path `design/dulling-admission.tsv` lists** (design/checks.md A.8: one row
    per path — a kind, a verb, an operation, a driver row, a capability type, a stage). The map
    cites that path's row and its `guideline` D-id; a new instance of a listed path (a second
    hypervisor, `a new driver row`, D-DRV-1) edits no ledger and needs no sign-off. A path the
    ledger does not list is a `design/` change: step 10 and rule 4's sign-off.
 6. **Implement**, then read the same map back against the diff before the push. The map is part
-   of the issue's `PLAN` ([`/charly-internals:coordination`](/recipes/internals/coordination/)), and the PR description's
-   `## Rulebook compliance` carries it as it reads against the diff. The validator checks the map from the design itself: C3 in
-   `AGENTS.md` states the obligation, and `.agents/agents/pr-validator.md` states its procedure —
-   this skill does not restate them.
-7. **Run the design check** when the diff touches a surface it reads:
+   of the issue's `PLAN` ([`/charly-internals:coordination`](/recipes/internals/coordination/)); the description's `## Rulebook
+   compliance` carries it as it reads against the diff. The validator checks it from the design
+   itself: C3 in `AGENTS.md` states the obligation, `.agents/agents/pr-validator.md` its procedure.
+7. **Run the design check** when the diff touches a surface it reads; paste its output and rc:
 
    ```sh
    ./charly/bin/charly task design-check      # or: bash scripts/design-check.sh
@@ -105,10 +106,10 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
       far the tree has come.
    2. Search for its issue; claim it, or the slice its owner agrees to
       ([`/charly-internals:issues`](/recipes/internals/issues/)), or file it `--blocking` and claim it.
-   3. List the legs, producer first: the schema in `spec` ([`/charly-internals:go`](/recipes/internals/go/)), then
-      `sdk`, then the owning plugin ([`/charly-internals:plugin`](/recipes/internals/plugin/)), then `charly`, then the
-      `charly migrate` row that moves authored content off the retired shape, then the
-      content itself. Skip a leg only when the feature has nothing in it.
+   3. List the legs in the order of AGENTS.md *The change chain*: the schema in `spec`
+      ([`/charly-internals:go`](/recipes/internals/go/)), then `sdk`, then the owning plugin ([`/charly-internals:plugin`](/recipes/internals/plugin/))
+      and `charly`, then the `charly migrate` row, then the content. Skip a leg only when the
+      feature has nothing in it.
    4. Land each leg as its own change through this procedure and C11, merged and tagged
       before the next one moves ([`/charly-internals:git-workflow`](/recipes/internals/git-workflow/), producer-first order).
    5. Resume the work that needed it, on the shape DESIGN gives. Work that does not depend on
@@ -119,7 +120,7 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
 10. **Functionality the work needs and DESIGN lacks** becomes an amendment, before any code:
     1. Name the mechanism (§1.1) it extends and the patterns it builds on; shape it for every
        instance it will serve, not the one at hand, and judge it by P1–P4 (step 2).
-    2. Make it its own cutover in DESIGN A.6's order (an RFC first when the call is contested) —
+    2. Make it its own cutover in design/checks.md A.6's order (an RFC first when the call is contested) —
        `DESIGN.cue`, examples and negatives, prose, a `design/dulling-admission.tsv` row for a new
        entry path, the design check — its plan conformance block `Design change — <reason>`.
     3. Ask the keeper for the approval at once ([`/charly-internals:coordination`](/recipes/internals/coordination/), the keeper's approval)
@@ -149,8 +150,9 @@ doubt, or the work needs a feature the code lacks or DESIGN lacks.
 | The diff edits `DESIGN.md` and the map claims conformance | One change cannot both edit the design and conform to it | Split: the design change is its own signed-off cutover |
 | The design check fails on prose against schema | A disagreement inside the design | A design defect: a question for the keeper, then its own cutover |
 | The pre-push gate cannot read a pinned module | The module's commit is not in the local store | [`/charly-internals:umbrella`](/recipes/internals/umbrella/): materialize the paths it names |
+| A toolchain upgrade, a rename or another mechanical edit forces a change to a construct that diverges from DESIGN | The edit is a touch, and the construct's DESIGN form is not implemented yet | Procedure step 8 first: implement the construct to DESIGN, producer-first, merged; the change that needed the edit waits for it — or, when DESIGN's form needs the new toolchain, both land in one leg (AGENTS.md *The change chain*). Never re-spell the old form, never file it as debt |
 | A reviewer finds code that contradicts a D-id you did not touch | Design debt | File it `basis:debt` — a filed deferral, not a live contradiction ([`/charly-internals:issues`](/recipes/internals/issues/)) |
-| A DESIGN-cited defect is observed with a wrong output | A live defect, not debt | `basis:behavior`; the D-id goes in `--cited` |
+| A DESIGN-cited defect is observed with a wrong output | A live defect, not debt | `basis:behavior`; the D-id is named in the issue's text |
 | The change itself must amend DESIGN | A design decision | `type:decision` + `basis:request`, its own signed-off cutover |
 
 ## References

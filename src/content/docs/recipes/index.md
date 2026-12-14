@@ -7,7 +7,7 @@ description: "A dedicated page for every candy, box, verb and subsystem — the 
 
 Every candy, box, verb and subsystem in OpenCharly ships a **recipe card**: the vocabulary the compiler runs on, and what an agent loads as a skill. Each card is a dedicated page describing what the thing does, how it is made, and how it should behave — the same cards an agent loads while working on the project, published here unchanged.
 
-271 cards across 40 plugins, in four groups.
+270 cards across 40 plugins, in four groups.
 
 ## Commands — runtime CLI verbs
 
@@ -437,7 +437,6 @@ CLI utilities and the charly binary deploy artifacts — ripgrep, whisper, nano-
 - [dsh](/recipes/tools/dsh/)
 - [dsh-cli](/recipes/tools/dsh-cli/)
 - [dsh-tui](/recipes/tools/dsh-tui/)
-- [generate-podcast](/recipes/tools/generate-podcast/)
 - [gifgrep](/recipes/tools/gifgrep/)
 - [goplaces](/recipes/tools/goplaces/)
 - [mcporter](/recipes/tools/mcporter/)

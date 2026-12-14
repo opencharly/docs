@@ -5,9 +5,10 @@
 
 ## Design identity
 
-OpenCharly is **the Agentic DevOps Factory for you and your hive.** The website is that hive's
+OpenCharly is **the hive coding tool for you and your agents.** The website is that hive's
 front door. A hive is several independent sessions sharing one backlog as one record, with one
-owner per work item and no queen (GUIDANCE.md, *hive*); the site is built the same way: **every
+owner per work item; each hive runs itself, and many hives make one family (GUIDANCE.md, *hive*
+and *The hive image*). The site is built the same way: **every
 page is a cell, and cells sit in combs.** A comb is a group of pages that do the same thing for the
 reader.
 
@@ -15,9 +16,15 @@ The visual language is **graphite and honey**: a dark, quiet floor, hairlines, m
 hexagons as the mark of a cell, and honey-amber for what you can act on. The only warm light on the
 page is the original artwork, shown on a black plate.
 
-The metaphor lives in the chrome only. The words of the product are exactly the words the guidance
-page defines (candy, box, candybox, plan, check bed, target, keeper): no page renames a product
-word to fit the hive, writes a bee pun for one, or uses the word *queen*.
+The metaphor lives in the chrome, the why-pages and the pages generated from the READMEs (the
+home page among them), and only the pictures GUIDANCE.md's *The hive image* lists, each paired
+with the product word it stands for. The how-pages — the reference, the recipes — keep the plain
+words. The words of the product are exactly the words the guidance page defines
+(candy, box, candybox, plan, check bed, target, keeper): no page renames a product word to fit the
+hive. The tone is friendly, curious and warm: a bee pun now and then is welcome, and may play on a
+product word (beekeepers really do feed their bees candy), but never renames one. No page uses the
+words GUIDANCE.md's tone rules exclude, *queen* among them, or reaches for an assimilating
+collective, even to deny it.
 
 ## The hive
 

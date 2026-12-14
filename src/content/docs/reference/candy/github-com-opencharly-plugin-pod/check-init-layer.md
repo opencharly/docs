@@ -7,7 +7,7 @@ description: "Check fixture layer: a run-to-completion (one-shot) service beside
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.345.1300` |
+| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.347.0444` |
 
 Check fixture layer: a run-to-completion (one-shot) service beside the bed's long-running one.
 Declares `check-init`, which runs to completion and exits 0 (`restart: no`, `start_sec: 0`,
