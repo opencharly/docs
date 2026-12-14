@@ -5,12 +5,11 @@ description: Every capability charly has is a plugin candy — including ones th
 
 *Every capability charly has is a plugin — and you can build your own.*
 
-> **A gourmet kitchen: a tiny core, an all-you-can-eat buffet.** The core stays small on purpose —
-> a kernel that loads, composes, gates, builds, and dispatches, and nothing else. Every capability
-> the kitchen has — every verb, mold, probe, builder, and command — is a candy speaking one shared
-> SDK, so the buffet grows without the core growing.
+> **A small core.** The heart of the tool only reads descriptions, puts rooms together and hands
+> each job to the right plugin, and nothing else. Every other capability is a plugin, an add-on
+> anyone can write, so the hive grows without the core growing.
 >
-> — [tenet: where the factory is heading](/vision/)
+> — [the vision: where the hive is going](/vision/)
 
 Core is a plugin host. Verbs, entity kinds, deploy targets, install steps, builders and CLI
 commands are all contributed by **plugin candies**, and the dispatch layer cannot tell the
@@ -93,6 +92,6 @@ page here.
 
 ## See also
 
-- **[The plugin internals recipe card](/recipes/internals/plugin/)** — the boundary law, the
+- **[The plugin internals recipe](/recipes/internals/plugin/)** — the boundary law, the
   authoring recipes, and the full CUE-schema contract.
 - **[Provider index](/reference/providers/)** — every reserved word and the plugin serving it.

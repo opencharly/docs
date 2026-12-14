@@ -5,10 +5,11 @@ description: A build that works once is not the goal — a build that produces t
 
 *A build is judged on the second run, not the first: the same recipe has to produce the same box again.*
 
-> **Conched smooth, then tempered to set.** A candybox is brought to one correct, reproducible
-> state and held there: its version read from its own contents, so it stays put whenever nothing
-> changed; its candies nucleating around one matching set of versions instead of a half-pinned
-> jumble.
+> **Ripened and capped.** Ripe honey sealed under wax keeps for years; unripe honey spoils. Smooth
+> is not the same as settled. A room is brought to one correct, reproducible state and held there:
+> its version computed from what is inside it, so nothing moves when nothing changed; its parts
+> settled on one matching set of versions; the whole of it re-proven from a clean rebuild every
+> time, never once. What we keep out is the room that builds today and drifts tomorrow.
 >
 > — [the vision](/vision/)
 

@@ -5,10 +5,10 @@ description: When a fresh box costs what a patch costs, patching the wrong desig
 
 *When charly can rebuild a box for the price of a patch, a wrong design starts over.*
 
-> **Free to forge a better candybox.** And when the box itself is wrong — the wrong mix of
-> candies, a missing one, a composition that won't melt together — the agent forges a fresh box
-> rather than make do with a broken design. Because a candybox is just a recipe, and a throwaway
-> one, building the right box from scratch costs no more than patching the wrong one.
+> **Free to build new comb.** When a room itself is wrong — the wrong candies, a missing one,
+> pieces that will not fit — the mind builds a fresh room instead of making do. A room is only a
+> description, so building the right one from scratch costs no more than patching the wrong one,
+> and a clean rebuild always beats a workaround.
 >
 > — [the vision](/vision/)
 
@@ -62,4 +62,4 @@ even the quick fix arrives documented and verifiable. That is
 
 - **[Disposability is the license](/ideas/disposability-is-the-license/)** — why the rebuild is cheap.
 - **[Authoring a candy](/build/authoring-a-candy/)** — the scaffold-to-composed walkthrough.
-- **[One recipe, many molds](/ideas/one-recipe-many-molds/)** — what you are editing.
+- **[One description, any room](/ideas/one-description-any-room/)** — what you are editing.

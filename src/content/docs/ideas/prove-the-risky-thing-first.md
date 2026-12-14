@@ -5,9 +5,10 @@ description: Documentation and code are hypotheses. When being wrong would inval
 
 *The assumption that could sink the plan is proven first, on a live bed.*
 
-> **Taste every candy before making the recipe — Risk Driven Development.** The riskiest question
-> — *do these candies actually melt together the way I think they do* — gets proven on a real,
-> disposable candybox first. Reality is the only ground truth.
+> **Scouts fly first.** Before a swarm moves, scouts inspect the new home. Before the hive commits
+> to a plan, the riskiest question — *do these pieces really fit together the way I think?* — is
+> answered by a **spike**: a small, throwaway try in a room built to be thrown away. Only what it
+> taught is kept. Scouts go first so nobody has to *bee* sorry later.
 >
 > — [the vision](/vision/)
 

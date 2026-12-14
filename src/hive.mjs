@@ -39,13 +39,13 @@ export const combs = [
     lead: 'The ideas behind charly, each with something you can run.',
     pages: [
       'what-charly-means', 'the-box-is-the-boundary', 'disposability-is-the-license', 'prove-the-risky-thing-first', 'the-spec-is-the-test',
-      'one-recipe-many-molds', 'the-schema-comes-first', 'every-piece-has-a-card', 'the-cookbook-never-lies',
+      'one-description-any-room', 'the-schema-comes-first', 'every-find-gets-its-dance', 'the-comb-never-lies',
       'reproducible-not-merely-successful', 'rebuild-beats-patch', 'boxes-all-the-way-down',
     ],
   },
   {
     id: 'work', name: 'The hive at work', depth: 'how', art: 'agents',
-    lead: 'How people and agents work the same bench, and what to do when it breaks.',
+    lead: 'How the minds of a hive work one backlog together, and what to do when it breaks.',
     pages: ['the-hive', 'hop-in-practice', 'who-decides', 'the-objective', 'you-and-your-agents', 'the-cli', 'agent-verbs', 'troubleshooting'],
   },
   {

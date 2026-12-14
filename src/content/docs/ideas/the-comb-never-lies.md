@@ -1,14 +1,17 @@
 ---
-title: The cookbook never lies
+title: The comb never lies
 description: Documentation speaks in the present tense, and a running system always outranks a page describing it.
 ---
 
 *The written record is kept in the present tense; when the running system and a page disagree, the system wins.*
 
-> **The cookbook never lies.** The cookbook — every recipe card, house rule, and tasting note in
-> the factory — is a living document that speaks only in the present tense: the moment a batch
-> contradicts a page, the page is wrong, and it is corrected the same day, everywhere the stale
-> claim appears.
+> **The comb never lies.** A lesson is worth nothing until it is written down, and written down
+> true. Everything the hive writes speaks in the present tense: the moment a room contradicts a
+> page, the page is wrong, and it is corrected everywhere the claim appears. Bees stop dancing for
+> flowers that have dried up. What *happened* belongs in the record each change leaves behind (its
+> description, kept in the project's history), never on the page, and anything a mind remembers is
+> a claim like any other: checked before it is trusted. Kept this way the comb never gets stale,
+> and everyone starts from everything learned before them.
 >
 > — [the vision](/vision/)
 
@@ -63,6 +66,6 @@ the failure detector.
 
 ## See also
 
-- **[Every piece has a card](/ideas/every-piece-has-a-card/)** — what generation covers.
+- **[Every find gets its dance](/ideas/every-find-gets-its-dance/)** — what generation covers.
 - **[The docs command](/recipes/build/docs/)** — the generator itself.
 - **[Prove the risky thing first](/ideas/prove-the-risky-thing-first/)** — where "the bed wins" comes from.

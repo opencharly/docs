@@ -6,7 +6,7 @@ description: Several independent sessions, one backlog, one record, one owner pe
 *The work on charly is done by a hive: sessions that share a backlog, and nobody who assigns it.*
 
 **You are reading this as** someone who wants to work on charly, or to understand how it works on
-itself — a person or an agent; the page reads the same for both.
+itself — whatever kind of mind you are; the page reads the same for every one.
 
 ## Try it
 
@@ -27,7 +27,7 @@ works one item, not the list.
 ## What a hive is
 
 A **hive** is several independent sessions sharing one backlog as one record and working it
-together, with one owner per issue. It has no queen: no session assigns another's work. Work arrives
+together, with one owner per issue. Each hive runs itself: no session assigns another's work. Work arrives
 as a request — an issue someone filed, or a work order the project's keeper named — and a session
 claims the one item in front of it. The sessions beside it coordinate on the issue's thread, in
 the [protocol's](/work/hop-in-practice/) messages, and nowhere else.

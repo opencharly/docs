@@ -5,7 +5,7 @@ description: Driving charly from an agent — the MCP bridge, the agent control 
 
 *How your agents reach the same tools: the MCP bridge, the agent control plane, and the skill corpus.*
 
-charly is built to be driven by an agent as well as by a person. That shows up in three places:
+charly is built to be driven by any mind, an agent in a session included. That shows up in three places:
 the binary is itself an MCP server, the agent control plane is a first-class command family, and
 the marketplace ships a skill corpus for several harnesses.
 

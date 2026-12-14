@@ -5,10 +5,11 @@ description: The shape of everything you can author is defined once in CUE — a
 
 *Every shape charly accepts is drawn once, in CUE, before any code is written to handle it.*
 
-> **Carve the master pattern before building the machine — Schema Driven Design.** The shape of
-> everything the factory accepts is carved ONCE, as a master pattern, before any machinery is
-> built to handle it. Nothing is copied freehand beside the pattern — a freehand copy drifts; a
-> casting cannot.
+> **Every cell the same shape.** The shape of everything the hive accepts — every description of a
+> room or a candy — is drawn once, as a schema (a precise, machine-checked statement of what a
+> valid description looks like), before anything is built to handle it. Every part is made to that
+> one shape, so every part fits; nothing is copied freehand beside it, because a freehand copy
+> drifts.
 >
 > — [the vision](/vision/)
 

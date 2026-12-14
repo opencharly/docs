@@ -5,9 +5,9 @@ description: Safety lives at the walls of the running candybox — never in a sh
 
 *Safety lives in the walls of the running candybox, not in a shrunken toolset.*
 
-> **Secure the room, not the candy.** Safety lives at the boundary of a candybox — rootless
-> containers, isolated VMs, encrypted volumes — never in a shrunken toolset. A walled room you
-> can hand over *completely* beats an empty sandbox you keep narrowing.
+> **Guard the entrance, not the bees.** Safety lives at the walls of the room: unprivileged
+> containers, isolated virtual machines, encrypted storage. Inside, everything is yours. A room
+> you can hand over whole beats a sandbox you keep emptying.
 >
 > — [the vision](/vision/)
 
@@ -20,8 +20,8 @@ finishes — every incident adds another entry to the deny-list, and the list is
 about which capabilities are dangerous.
 
 Candyboxing inverts the direction. The boundary is a **candybox** — a running, isolated thing
-with kernel-enforced walls: a rootless container, a VM, or a check bed. Inside it, people and
-agents get the *entire* toolset: a package manager, a compiler, nested containers, a browser,
+with kernel-enforced walls: a rootless container, a VM, or a check bed. Inside it, every mind
+gets the *entire* toolset: a package manager, a compiler, nested containers, a browser,
 root if the box grants it.
 
 The practical rule that follows is the one worth remembering: **never secure by whitelisting
