@@ -9,7 +9,7 @@ description: "COMPILED-IN charly COMMAND-class plugin that OWNS the externalized
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-clean/candy/plugin-clean` |
-| **Release** | `v2026.341.1243` |
+| **Release** | `v2026.346.1510` |
 | **Candy** | `plugin-clean` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -26,8 +26,9 @@ The reserved words this plugin serves:
 COMPILED-IN charly COMMAND-class plugin that OWNS the externalized `charly clean`
 CLI — the build-artifact retention/prune surface. The plugin owns the command end to
 end: the flag grammar (--dry-run / --images / --check / --deep / --cache / --scopes /
---build-cache / --exports / --store / --keep / --invalidate), the category orchestration,
-and the report output. --exports removes the builder's INTERMEDIATE OCI export archives
+--build-cache / --exports / --store / --volumes / --keep / --invalidate), the category orchestration,
+and the report output. --volumes only REPORTS the directories of the engine's volume store
+that the engine does not list. --exports removes the builder's INTERMEDIATE OCI export archives
 (one per build, deleted when its bridge completes; only a failed or crashed build leaves
 one — opencharly/plugin-build#64), guarded by the live-build floor AND an open-handle
 scan, because the lock alone was measured empty while a build was mid-resolve.
@@ -359,6 +360,11 @@ The CUE schema below is the authoritative grammar for this plugin's input. It is
 			// build-cache row above), so the archive's own filename shape is named in prose.
 			contract: "Remove the builder's intermediate OCI export archives — one per image build, deleted when its bridge into the run engine completes, so only a failed or crashed build leaves one. Declines while any build is live and names any archive a process holds open; runs on a bare run"
 			bare: true
+		},
+		{
+			flag: "volumes"
+			contract: "Report the directories under the engine's volume store that the engine does not list, by name and size. Removes NOTHING: with transient_store the engine forgets its records at reboot while the data stays. Never runs on a bare run"
+			bare: false
 		},
 	]
 }

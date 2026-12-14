@@ -1,6 +1,6 @@
 ---
 title: OpenCharly
-description: "The Agentic DevOps Factory for you and your hive."
+description: "The hive coding tool for you and your agents."
 # `doc` rather than `splash`, deliberately: Starlight hard-codes the table of contents to false for
 # splash pages and ignores the `tableOfContents` frontmatter entirely, and `hasSidebar` is likewise
 # `template !== 'splash'`. So a splash landing page cannot have either sidebar. The hero renders on
@@ -11,9 +11,9 @@ template: doc
 # only; every other page keeps the useful "Page | OpenCharly" form.
 head:
   - tag: title
-    content: "OpenCharly — The Agentic DevOps Factory for you and your hive"
+    content: "OpenCharly — The hive coding tool for you and your agents"
 hero:
-  tagline: "The Agentic DevOps Factory for you and your hive."
+  tagline: "The hive coding tool for you and your agents."
   actions:
     - text: Get started
       link: /start/install/
@@ -31,23 +31,26 @@ hero:
 
 [![Docs](https://img.shields.io/badge/docs-opencharly.ai-blue)](/)
 
-Describe a machine once, as a list of **candies** — one concern each. `charly` runs it as a
-container, a VM, a Kubernetes workload or a host install, and proves it on a throwaway copy before
-anything real sees it. Only a deploy marked `disposable: true` is ever destroyed and rebuilt
-unattended. The same CLI serves a person and an agent alike, and a **hive** — several
-independent sessions, yours and your agents', working one backlog as one record, with one owner
-per work item.
+charly builds **rooms**: places to work, each described once in plain text and built from that
+description whenever it is needed — as a container, a VM, a Kubernetes workload or a host
+install. Every room is proven in a throwaway copy before anything real moves in, and only a
+room marked `disposable: true` is ever destroyed and rebuilt unattended. You and your agents
+work in those rooms as a **hive**: independent sessions, each with its own judgment, taking work
+from one shared backlog, one owner per work item, and writing down what each of them did — all
+with the same CLI.
 
-Four words to start with. A **candy** is the unit you write: one concern — a tool, a service, a
-runtime. A **box** is a candy that stacks other candies on a base; it builds into a machine image. A
-**candybox** is a box that is running — a container or a VM. A **plan** is the acceptance test a
-candy carries with it. The rest are in the [vocabulary](#vocabulary) below.
+Four words to start with. A **candy** is the unit you write: one piece of know-how written so it
+can be run — a tool, a service, a runtime. (Beekeepers really do feed their bees candy to get them
+through the winter; we took that literally.) A **box** is a candy that stacks other candies on a
+base: the room's description, which builds into an image. A **candybox** is a room running in
+isolation — a container or a VM guest — and that isolation is the security boundary. A **plan** is
+the acceptance test a candy carries with it. The rest are in the [vocabulary](#vocabulary) below.
 
 ---
 
-## What the factory makes
+## What charly does
 
-- **One recipe, six destinations.** The same candy list deploys to `pod`, `vm`, `local`,
+- **One description, six destinations.** The same candy list deploys to `pod`, `vm`, `local`,
   `kubernetes`, `kindcluster` and `kubevirt`. Moving a deploy is a keyword change, not a
   rewrite.
 - **Rootless by default.** Containers run as user-level systemd quadlets at uid 1000, VMs as
@@ -189,7 +192,7 @@ charly --repo opencharly/distro-fedora check run check-tutorial-shell  # → the
 The box's own `plan:` doesn't re-test `ripgrep` or `sshd` — each candy's plan proves itself, against
 this same image. It checks only what the *composition* produced: `sshd` declared a service, charly
 composed the init this destination needs, and the two met as a supervisord program. Build the same
-candies onto a systemd machine and they meet as a systemd unit instead.
+candies onto a systemd host and they meet as a systemd unit instead.
 
 ### Same box, different destination
 
@@ -323,7 +326,7 @@ is the live census of every word and the plugin that serves it.
    candy list; deploying reduces the *same* list to the install plan, which each substrate realises
    its own way.
 4. **The artifact carries its own description.** What a box provides and how to prove it are written
-   into the image as `ai.opencharly.*` labels, so a machine that has never seen the source can
+   into the image as `ai.opencharly.*` labels, so a host that has never seen the source can
    inspect and test a pulled image.
 5. **The schema comes first.** The `charly.yml` grammar is [CUE](https://cuelang.org/), in the
    [`opencharly/spec`](https://github.com/opencharly/spec) module; plugins ship CUE schemas for the
@@ -356,7 +359,7 @@ check-cross-vm-http:
 ```
 
 A host-less `local:` member beside a VM or pod bed is refused at load time — it would otherwise
-land on the machine running charly instead of in the bed.
+land on the host running charly instead of in the bed.
 
 **Podman and Docker are both first-class** for building and running; charly detects what is
 installed, or you pin it per host. On a host with podman and systemd, every `pod:` deploy becomes a
@@ -371,9 +374,9 @@ directly against the engine.
 |---|---|
 | **candy** | the unit of configuration — everything else is made of candies |
 | **layer** | a candy that installs one concern (no `base:`/`from:`) |
-| **box** | a candy that composes other candies into a buildable machine (it has `base:` or `from:`) |
+| **box** | a candy that composes other candies into a room's description, which builds into an image (it has `base:` or `from:`) |
 | **candybox** | the running, isolated form of a box — a container or VM guest. **The security boundary** |
-| **deploy** | a named placement of a box on a substrate; `charly deploy add` / `del` manage the deploys on a machine |
+| **deploy** | a named placement of a box on a substrate; `charly deploy add` / `del` manage the deploys on a host |
 | **substrate** | where a deploy lands — `pod` `vm` `local` `kubernetes` `kindcluster` `kubevirt` |
 | **plugin** / **provider** | a candy that teaches charly words; each word it registers is a provider |
 | **plan** | a candy's ordered acceptance test, baked into its image |
@@ -404,7 +407,7 @@ has the full development model.
 |---|---|
 | to build your first thing | [Quickstart](/start/quickstart/) → [Authoring a candy](/build/authoring-a-candy/) |
 | the ideas, each with something you can run | [Why it works this way](/ideas/) |
-| how the work is shared between people and agents | [The hive](/work/the-hive/) · [the protocol in practice](/work/hop-in-practice/) · [who decides](/work/who-decides/) |
+| how the work is shared between the minds of a hive | [The hive](/work/the-hive/) · [the protocol in practice](/work/hop-in-practice/) · [who decides](/work/who-decides/) |
 | every command and flag | [The charly CLI](/work/the-cli/) + the [CLI reference](/reference/cli/agent/) |
 | "what implements `cdp:`?" | [Provider index](/reference/providers/) |
 | something is broken | [Troubleshooting](/work/troubleshooting/) |

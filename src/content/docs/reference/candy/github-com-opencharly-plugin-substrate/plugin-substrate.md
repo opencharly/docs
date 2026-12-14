@@ -7,7 +7,7 @@ description: "The SUBSTRATE structural deploy KINDS — pod / vm / kubernetes / 
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-substrate:v2026.343.2241` |
+| **Repo** | `box/github.com/opencharly/plugin-substrate:v2026.346.0921` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-substrate/plugin-substrate/) |
 
 The SUBSTRATE structural deploy KINDS — pod / vm / kubernetes / local / kubevirt / kindcluster / firecracker — relocated into
@@ -31,6 +31,8 @@ the cleanly-movable status collectors — pod live (snapshot + live mounts + too
 live here too (relocated from core in K5), as do the kindcluster and firecracker collectors
 (later waves). kubevirt is the cluster-scheduled VM substrate (a KubeVirt VM on a
 cluster), declaring the ssh venue WITHOUT exclusive_venue + a deep OpValidate (the source-arm XOR + GPU resource XOR).
+It also serves `kind: volume`, a named store that deploys nothing: its body is the contract's
+#VolumeFields, filed under PluginKinds["volume"] for the deployment that mounts it by name.
 
 ## Acceptance plan
 

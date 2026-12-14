@@ -7,14 +7,15 @@ description: "COMPILED-IN charly COMMAND-class plugin that OWNS the externalized
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-clean:v2026.341.1243` |
+| **Repo** | `box/github.com/opencharly/plugin-clean:v2026.346.1510` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-clean/plugin-clean/) |
 
 COMPILED-IN charly COMMAND-class plugin that OWNS the externalized `charly clean`
 CLI — the build-artifact retention/prune surface. The plugin owns the command end to
 end: the flag grammar (--dry-run / --images / --check / --deep / --cache / --scopes /
---build-cache / --exports / --store / --keep / --invalidate), the category orchestration,
-and the report output. --exports removes the builder's INTERMEDIATE OCI export archives
+--build-cache / --exports / --store / --volumes / --keep / --invalidate), the category orchestration,
+and the report output. --volumes only REPORTS the directories of the engine's volume store
+that the engine does not list. --exports removes the builder's INTERMEDIATE OCI export archives
 (one per build, deleted when its bridge completes; only a failed or crashed build leaves
 one — opencharly/plugin-build#64), guarded by the live-build floor AND an open-handle
 scan, because the lock alone was measured empty while a build was mid-resolve.

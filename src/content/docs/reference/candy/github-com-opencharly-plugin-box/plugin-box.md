@@ -7,7 +7,7 @@ description: "The build-mode `charly box …` verb HANDLERS relocated into a COM
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-box:v2026.341.1413` |
+| **Repo** | `box/github.com/opencharly/plugin-box:v2026.347.0105` |
 | **Plugin** | yes — see the [plugin reference](/reference/plugin/github-com-opencharly-plugin-box/plugin-box/) |
 
 The build-mode `charly box …` verb HANDLERS relocated into a COMPILED-IN command plugin

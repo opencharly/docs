@@ -7,7 +7,7 @@ description: "Combined fast check fixture — image/layer/pod/deploy-target mech
 
 | | |
 |---|---|
-| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.345.1300` |
+| **Repo** | `box/github.com/opencharly/plugin-pod:v2026.347.0444` |
 | **Base** | `quay.io/fedora/fedora-minimal:43` |
 
 Combined fast check fixture — image/layer/pod/deploy-target mechanism smoke
@@ -25,4 +25,3 @@ This box composes:
 - `@github.com/opencharly/layer-examplestep-consumer:v2026.274.0449`
 - `@github.com/opencharly/plugin-example-builder/candy/plugin-example-builder:v2026.334.1027`
 - `@github.com/opencharly/layer-examplebuilder-consumer:v2026.272.0058`
-- `check-shared-volume`

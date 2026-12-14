@@ -22,7 +22,7 @@ names how to tell it is done.
 | 3 | **Close every issue the PR implemented** | `gh issue view <i> --json state`; if `OPEN`: `gh issue close <i> --reason completed` | the same |
 | 4 | **Answer what the merge ends** | an `ANSWER` to every `ASK` you are still owed an answer on because of this work, if any | the same |
 | 5 | **Remove your worktree** | `./charly/bin/charly task prune --param MODE=prune --param SLUG=<slug>` in each repo the session worked in — it removes only `.worktrees/<slug>/` and `feat/<slug>`, so another session's work is never in reach; it skips a worktree with modified tracked files, so check `git status --short` first | `git -C <umbrella> worktree remove .worktrees/<slug>/opencharly`, and the same per repo |
-| 6 | **Delete the branch, local and remote** | `./charly/bin/charly task prune --param MODE=prune --param SLUG=<slug>` removes the local branch (a squash merge is not an ancestor, so `git branch -d` refuses it); `git ls-remote --heads origin feat/<slug>` — if it still prints the branch, `git push origin --delete feat/<slug>`; then `git fetch --prune` | the same, per repo |
+| 6 | **Delete the branch, local and remote** | `./charly/bin/charly task prune --param MODE=prune --param SLUG=<slug>` removes the local branch (a squash merge is not an ancestor, so `git branch -d` refuses it); `git ls-remote --heads origin feat/<slug>` — if it still prints the branch at the merged PR's head (`gh pr view <n> --json headRefOid`), `git push origin --delete feat/<slug>`; then `git fetch --prune` | the same, per repo |
 | 7 | **Fast-forward local `main`** | `git fetch origin --prune --tags`, then `git merge --ff-only origin/main` in the tree that holds `main` | the same, in the umbrella's main checkout |
 | 8 | **Move the consumer's pins**, when a producer landed | repoint the consumer at the new tag (`charly box reconcile`) and land that | a scoped `charly task pins --param MODE=ff --param SCOPE=<repo>` → `init` → `verify`, landed by PR ([`/charly-internals:umbrella`](/recipes/internals/umbrella/)) |
 | 9 | **Re-arm the watcher** | `watch --owned` derives the set again; a closed issue leaves it | the same |
@@ -51,7 +51,8 @@ session's slug, so another session's leftovers are not reported as yours;
   GitHub, and an issue in another repo closes only with a qualified reference. Step 2 checks
   the issue itself.
 - **The remote branch is checked, not assumed gone.** A repository setting deletes it at merge
-  in the usual case; `ls-remote` decides.
+  in the usual case; `ls-remote` decides. A branch at any other commit than the merged head is newer
+  work under the same name — the slug's next pull request, or a later push — and stays.
 - **A merge without its tag is a finding**: RCA it and report it on the issue; tags are only
   ever added, never moved.
 - **Local `main` only fast-forwards.** If it cannot, stop and RCA; never reset it.
@@ -80,4 +81,4 @@ Work that will not land — a disproven premise, a superseded approach — is cl
 | `worktree remove` refuses | Uncommitted changes | Read them: land them, or confirm they are in the merged PR; never force over unread work |
 | `branch -d` refuses a merged branch | A squash merge is not an ancestor | Let `prune` remove it; it proves the merge through the PR |
 | `prune` skips a worktree | It has modified tracked files | Resolve them, then run it again |
-| A merge has no tag minutes later | The tag job runs on `pull_request: closed (merged)`, with a scheduled sweep over the last 24h as the backstop | Not a finding inside the sweep window; check after it |
+| A merge has no tag minutes later | The tag job runs on the merge's `push`, one run per repository at a time | Read that run: queued behind another, it is not a finding; finished without the tag, it is ([`/charly-internals:repo-setup`](/recipes/internals/repo-setup/)) |

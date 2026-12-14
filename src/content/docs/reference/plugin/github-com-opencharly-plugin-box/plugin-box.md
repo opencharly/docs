@@ -9,7 +9,7 @@ description: "The build-mode `charly box …` verb HANDLERS relocated into a COM
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-box/candy/plugin-box` |
-| **Release** | `v2026.341.1413` |
+| **Release** | `v2026.347.0105` |
 | **Candy** | `plugin-box` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.

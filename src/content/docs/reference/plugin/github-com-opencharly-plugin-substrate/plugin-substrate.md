@@ -9,7 +9,7 @@ description: "The SUBSTRATE structural deploy KINDS — pod / vm / kubernetes / 
 |---|---|
 | **Placement** | compiled-in (in-process) |
 | **Source** | `github.com/opencharly/plugin-substrate/candy/plugin-substrate` |
-| **Release** | `v2026.343.2241` |
+| **Release** | `v2026.346.0921` |
 | **Candy** | `plugin-substrate` |
 
 This plugin is listed in `charly/charly.yml`'s `compiled_plugins:`, so its providers are compiled into the `charly` binary and register in-process.
@@ -25,6 +25,7 @@ The reserved words this plugin serves:
 - **`local`** — kind class
 - **`pod`** — kind class
 - **`vm`** — kind class
+- **`volume`** — kind class
 
 ## What it does
 
@@ -49,6 +50,8 @@ the cleanly-movable status collectors — pod live (snapshot + live mounts + too
 live here too (relocated from core in K5), as do the kindcluster and firecracker collectors
 (later waves). kubevirt is the cluster-scheduled VM substrate (a KubeVirt VM on a
 cluster), declaring the ssh venue WITHOUT exclusive_venue + a deep OpValidate (the source-arm XOR + GPU resource XOR).
+It also serves `kind: volume`, a named store that deploys nothing: its body is the contract's
+#VolumeFields, filed under PluginKinds["volume"] for the deployment that mounts it by name.
 
 ## Parameter schema
 
@@ -1259,6 +1262,14 @@ _backendWord: [for w, _ in _backend {w}]
 
 _vmKind: {container_disk: {}, bootc: {}} @vocab(plugin-substrate)
 _vmKindWord: [for w, _ in _vmKind {w}]
+```
+
+### `schema/volume.cue`
+
+```cue
+// #VolumeValue is the host-side value gate def for the `volume` kind: the contract's volume node
+// plus its description. @go(-): the body is read through spec.VolumeFields.
+#VolumeValue: {schema.#VolumeFields, description?: string} @go(-)
 ```
 
 
