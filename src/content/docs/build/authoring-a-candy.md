@@ -62,7 +62,7 @@ carries exactly that shape: a `description:` written for a stranger, a `package:
 `plan:` of deterministic checks (the binary lands at `/usr/bin/rg`,
 `rg --version` parses, a present pattern matches, an absent one exits non-zero).
 
-Write the `description:` for a stranger — it is published verbatim as that candy's card wherever
+Write the `description:` for a stranger — it is published verbatim as that candy's page wherever
 the candy's project is published, and it is baked into every image that composes the candy.
 
 ### Per-distro packages

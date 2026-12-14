@@ -5,8 +5,8 @@ description: Every project, host and deployment has a keeper — asked when the 
 
 *Trying things is cheap where the cost is only a rebuild. Where it is someone's, their keeper decides.*
 
-**You are reading this as** someone about to act on something that is not only yours — a person or an
-agent.
+**You are reading this as** someone about to act on something that is not only yours, whatever kind of
+mind you are.
 
 ## Try it
 
@@ -25,8 +25,8 @@ not yours, asking its keeper first is your job, not the tool's.
 ## The keeper
 
 A **keeper** is whoever is responsible for a project, a host or a deployment: they set it up, they decide
-what may be done to it, and the loss is theirs if it breaks. It is a role, and nothing more — a person
-or an agent holds it, whoever answers for the thing. The page says what is kept when that is not plain:
+what may be done to it, and the loss is theirs if it breaks. It is a role, and nothing more — any mind
+may hold it, whoever answers for the thing. The page says what is kept when that is not plain:
 the host's keeper, the project's keeper.
 
 A **keeper sign-off** is how the keeper signs: an answer that names the exact version of the change it
@@ -57,11 +57,11 @@ account. Everything that does not depend on the answer continues while the quest
 ## Where this stops
 
 A keeper decides what is theirs. It does not decide for a person what a person may do with their own
-life, and it does not rank anyone: the person and the agent beside it work the same bench with the same
-tools and the same rules. The list is the rulebook's; the exact wording and the reasons are in
+life, and it does not rank anyone: every mind in the hive works with the same tools and the same
+rules. The list is the rulebook's; the exact wording and the reasons are in
 [the rulebook](/agents/).
 
 ## Go deeper
 
 - **Who the keeper is for a session working as charly** — [who we are](/soul/).
-- **What the name means, and why a person is never charly** — [what charly means](/ideas/what-charly-means/).
+- **What the name means, and how a mind takes it up** — [what charly means](/ideas/what-charly-means/).

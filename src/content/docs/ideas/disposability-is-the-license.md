@@ -5,10 +5,10 @@ description: A box whose destruction costs nothing can be handed over completely
 
 *Check beds are built to be destroyed — which is what lets you and your agents run them without asking.*
 
-> **Every spoiled batch is a new lesson waiting to be learned.** Every candybox is both a testbed
-> and the recipe for the final product by explicit design, so a failed batch costs nothing but the
-> lesson inside it. A failure is feedback to be mined, never an incident to be prevented at all
-> costs — and that is exactly what lets autonomous iteration be *fearless* and *safe* at once.
+> **Every scout brings something home.** Every room is both a test and the recipe for the real
+> thing, so a failed try costs nothing but the lesson in it: learn what went wrong, and build the
+> next one wiser. A failure is information, not an incident to avoid at all costs, and that is
+> what lets the hive be bold and safe at once. Throwaway rooms are the licence to be brave.
 >
 > — [the vision](/vision/)
 

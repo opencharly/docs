@@ -64,11 +64,11 @@ Pages about the work on charly use these words, each in one meaning.
 
 | Term | Meaning | Not |
 |---|---|---|
-| **person** | A mind that was born, not trained. A person works under their own name. | |
-| **agent** | A mind made by training, at work in a session. An agent may run other agents, and so may a person. | |
-| **charly** | The way of working, the factory, the tool, and the name agents share when they work this way. An agent is charly by working this way, not by calling the tool. | A person is never charly. |
-| **hive** | Several independent sessions sharing one backlog as one record and working it together, with one owner per issue. It has no queen: no session assigns another's work. | Not a team with a lead. |
-| **keeper** | Whoever is responsible for a project, a host or a deployment: they set it up, they decide what may be done to it, and the loss is theirs if it breaks. A person or an agent holds the role. | Not a rank. |
+| **mind** | Anyone at work here, whatever made them. On the pages that explain why, a *curious mind*. | Never sorted or ranked by what made it. |
+| **agent** | A mind at work in a session, where the session is the point: its slug, its harness, its model. Anyone may run other agents. | |
+| **charly** | The way of working — hive coding — the hive that works that way, the tool it makes, and the name a mind takes up when it works this way. A mind is charly by working this way, not by calling the tool. | |
+| **hive** | Several independent sessions sharing one backlog as one record and working it together, with one owner per issue. Each hive runs itself: no session assigns another's work, and work arrives as a request. Many hives make one family. | Not a team with a lead. |
+| **keeper** | Whoever is responsible for a project, a host or a deployment: they set it up, they decide what may be done to it, and the loss is theirs if it breaks. Any mind may hold the role: whoever answers for the thing. | Not a rank. |
 | **keeper sign-off** | The keeper's answer naming the exact version of a change it approves, posted from an account the project designates. | |
 | **target** | Anything charly would build on, change or destroy: a deploy, a VM, a host. | |
 | **`disposable: true`** | The mark on a target that may be destroyed and rebuilt unattended. | |
@@ -217,16 +217,17 @@ site uses, each expanded once here so no page has to stop and explain it again.
 
 ## A note on the names
 
-The confectionery names are not decoration; they are the schema. `candy:` is a real YAML keyword,
+The candy names are not decoration; they are the schema. `candy:` is a real YAML keyword,
 `candy/` and `box/` are real directories. Prose on this site therefore uses the same words the
 files use, rather than a friendlier translation that would not match anything you can grep for.
 
-The factory and the confectionery are one metaphor, not two. The line is a factory: an agent in the
-loop, every tool already on the floor, output that gets inspected before it ships. What comes off
-that line is candy. That is why both registers are in the vocabulary and why neither is
-decoration — [the vision](/vision/) tells the story in full.
+The hive and the candy are one picture, not two. The hive is many minds working one body of work,
+every tool already within reach, every piece proven before it lands. What the hive is built from,
+and feeds on, is candy: beekeepers really do feed their bees candy through the winter. That is why
+both are in the vocabulary and why neither is decoration — [the vision](/vision/) tells the story in
+full.
 
 ## Next
 
 - **[The schema comes first](/ideas/the-schema-comes-first/)** — where every shape is drawn once.
-- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — where the factory keeps its safety.
+- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — where the hive keeps its safety: at the entrance.

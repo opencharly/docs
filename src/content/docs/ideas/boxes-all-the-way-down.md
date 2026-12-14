@@ -5,17 +5,19 @@ description: One of the things a recipe can build is charly itself — running i
 
 *The last idea turns the tool around: charly, running inside one of its own boxes.*
 
-> **The factory fits in a box, too — candyboxes all the way down.** One of the molds a recipe can
-> pour into is the *factory itself*: the whole `charly` line, nested inside one of its own
-> disposable candyboxes. A candybox forged inside a candybox: that nesting is the whole trick.
+> **New hives from old.** One of the rooms the hive can build is the hive itself: all of charly,
+> running inside one of its own throwaway rooms. From in there it builds, runs and tests fresh
+> rooms, and the result of each pass decides the next. That is *hive-in-the-loop* evaluation.
+> Because the outer room is as throwaway as the rooms it builds, the hive can test and rebuild
+> itself without fear.
 >
 > — [the vision](/vision/)
 
 ## The idea
 
 Every page before this one describes something charly does to *other* software. This one closes
-the loop: `charly` is itself just another thing a recipe can install, so one of the molds a recipe
-pours into is the toolchain that pours the molds.
+the loop: `charly` is itself just another thing a description can install, so one of the rooms
+a description builds is the room that builds rooms.
 
 The consequence is that the whole build-deploy-prove cycle can run *one level in* — from inside a
 disposable outer candybox, building fresh candyboxes, testing them on live deployments, and
@@ -58,7 +60,7 @@ That is the twelve. From here:
 
 - **[The vision](/vision/)** — the tenets in their original form, plus where this is heading.
 - **[Quickstart](/start/quickstart/)** — if you have been reading rather than running.
-- **[Recipe cards](/recipes/)** — the catalog, now that the vocabulary means something.
+- **[Recipes](/recipes/)** — the catalog, now that the vocabulary means something.
 
 ## See also
 

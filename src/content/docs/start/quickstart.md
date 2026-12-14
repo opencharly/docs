@@ -115,7 +115,7 @@ and a command you type there still runs. Whether to run it is its keeper's decis
 it can run `check box` without this repository. And a change to charly itself is judged the same way:
 by a validator that did none of the work. [How the hive does that →](/work/hop-in-practice/)
 
-## Change the mold
+## Change the room
 
 The same candies are not tied to containers. A `local:` deploy applies them to a *machine* — and
 because that means real packages and real units on whatever it targets, this repository
@@ -152,7 +152,7 @@ disposable guest, as in the example, that is free to experiment with. Targeting 
 machine you are sitting at — do that when you mean to, not while following a tutorial.
 :::
 
-[One recipe, many molds →](/ideas/one-recipe-many-molds/)
+[One description, any room →](/ideas/one-description-any-room/)
 
 ## Where to go next
 
@@ -160,4 +160,4 @@ machine you are sitting at — do that when you mean to, not while following a t
 - **[The concepts tour](/ideas/the-box-is-the-boundary/)** — twelve short pages, in the order
   the project's own [vision](/vision/) states them.
 - **[Authoring a candy](/build/authoring-a-candy/)** — start your own project.
-- **[Recipe cards](/recipes/)** — the dedicated page for every candy, box and verb.
+- **[Recipes](/recipes/)** — the dedicated page for every candy, box and verb.

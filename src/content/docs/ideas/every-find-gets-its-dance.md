@@ -1,13 +1,13 @@
 ---
-title: Every piece has a card
+title: Every find gets its dance
 description: Every candy, box and verb carries a dedicated page — generated from the source, never retyped.
 ---
 
-*Every part carries a card, printed from its own source — for you and for your agents.*
+*Every part carries its dance: a page generated from its own source, for every mind at work here.*
 
-> **Every candy ships with its recipe card.** Every candy, box, and verb carries a dedicated
-> skill, so nothing in the candy store is a mystery — neither you nor your agents ever have to
-> guess what a piece does, how it's made, or how it should taste.
+> **Every find gets its dance.** A bee that finds flowers dances, and the others know where to
+> fly. Every candy carries a skill that tells the next mind what it is, how it works and how to
+> use it, published right beside it. Nobody at work in the hive has to guess.
 >
 > — [the vision](/vision/)
 
@@ -36,7 +36,7 @@ config file. Everything factual is.
 
 Every piece has a page, and you can reach it three ways.
 
-**Browse it.** The box this site teaches with has a card of its own:
+**Browse it.** The box this site teaches with has a page of its own:
 [`tutorial-shell`](/recipes/distros/tutorial-shell/), alongside its generated
 [box reference](/reference/box/fedora/tutorial-shell/) listing what it composes. Each candy it
 composes has one too, wherever that candy lives — [`sshd`](/recipes/coder/sshd/) and
@@ -46,7 +46,7 @@ composes has one too, wherever that candy lives — [`sshd`](/recipes/coder/sshd
 **Look it up by word.** If you meet a reserved word and want to know what implements it, the
 [provider index](/reference/providers/) maps every one to its owning plugin.
 
-**Ask the image.** The card is not the only copy — the acceptance plan travels *inside* the built
+**Ask the image.** The page is not the only copy — the acceptance plan travels *inside* the built
 image as an OCI label — a key/value pair carried inside the image itself, per the [Open Container Initiative](/build/the-words/#the-abbreviations) format:
 
 ```bash
@@ -58,6 +58,6 @@ repository, which the next pages build on.
 
 ## See also
 
-- **[Recipe cards](/recipes/)** — the full catalog.
-- **[The cookbook never lies](/ideas/the-cookbook-never-lies/)** — why generated beats written.
+- **[Recipes](/recipes/)** — the full catalog.
+- **[The comb never lies](/ideas/the-comb-never-lies/)** — why generated beats written.
 - **[The charly CLI](/work/the-cli/)** — how the command surface maps to plugins.

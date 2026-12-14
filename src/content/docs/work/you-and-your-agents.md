@@ -5,9 +5,8 @@ description: One command surface, reachable from a shell or over RPC ([remote pr
 
 *There is one set of tools, and you and your agents share it.*
 
-> **Two tasters at one bench.** The same `charly` surface serves you at the keyboard and your
-> agents driving the line, with no second-class channel for either. Built for you *and* your
-> agents, in the same breath.
+> **One entrance for everyone.** Every mind uses the same tool with the same commands and the same
+> permissions. Nobody gets a reduced version of it, and nobody is a second-class worker.
 >
 > — [the vision](/vision/)
 
@@ -66,14 +65,13 @@ And when the agent wants to know whether its change worked, it runs what you wou
 charly --repo opencharly/distro-fedora check run check-tutorial-shell
 ```
 
-## A person and an agent, side by side
+## Every mind, side by side
 
-The surface is the same because the two of you are doing the same work. A person works under their own
-name, and an agent that works this way shares the name charly; neither ranks above the other, and neither
-gets a lesser version of these instructions. What does differ is the situation: an agent can be many
-sessions of one [hive](/work/the-hive/), while a person is one and carries consequences outside the
-environment. Where a thing cannot be rebuilt, or the stake belongs to someone else, its keeper decides
-([who decides](/work/who-decides/); [what charly means](/ideas/what-charly-means/)).
+The surface is the same because every mind at it is doing the same work, as one
+[hive](/work/the-hive/): nobody ranks above anyone else, and nobody gets a lesser version of these
+instructions. The one thing that differs is the stake. Where a thing cannot be rebuilt, or the stake
+belongs to someone else, its keeper decides ([who decides](/work/who-decides/);
+[what charly means](/ideas/what-charly-means/)).
 
 ## See also
 

@@ -5,10 +5,9 @@ description: What a candy should do is written as a runnable acceptance plan, ba
 
 *Every candy brings its own acceptance plan, and charly runs it against the live deployment.*
 
-> **Write down what "good" means, and have an agent taste it — Agent Driven Evaluation.** The
-> plan's deterministic `check:` steps verify the measurable; for the subtle "is it actually
-> right?" an `agent-check:` step has an agent taste the live batch with the full probe kit and
-> judge.
+> **Taste the honey.** What a good room is gets written down as a runnable acceptance plan, not
+> left to opinion. Checks a machine can run prove what is measurable; for "is it actually right?",
+> a curious mind tastes the live room against the plan and judges.
 >
 > — [the vision](/vision/)
 
