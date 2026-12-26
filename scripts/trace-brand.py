@@ -9,13 +9,13 @@ with the page cream: the sticker edge that keeps Charly's dark lines visible on 
 
 scripts/check-brand.mjs compares every result with its crop.
 """
-import json, re, sys
+import json, math, re, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import vtracer
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 from scipy.cluster.vq import kmeans2
 
@@ -30,6 +30,10 @@ LINE = 26  # how much a thin line differs from its surroundings, of 255
 ISLAND = 25  # the smallest patch of a dark tone, in pixels of the sheet
 DARK = 66  # below this on every channel a colour is part of the dark drawing
 OUTLINE = np.array([5, 4, 4], float)
+
+
+def rgb_of(colour):
+    return list(bytes.fromhex(colour[1:]))
 
 
 def cleaned(mask, least):
@@ -72,16 +76,93 @@ def eye(spec, scale):
     return [white, pupil, brush(x1, a + lift * .1, x2 + w * .01, b, w * .045, high * .13)]
 
 
-def brow(spec, scale):
-    """Draw the far eyebrow, which the small sheets run into the outline: left end, top, right end, underside."""
-    x1, y1, xt, yt, x2, y2, under = (v * scale for v in spec)
-    return (f'<path d="M{x1:.1f} {y1:.1f}Q{x1 + scale * .6:.1f} {yt:.1f} {xt:.1f} {yt:.1f}Q{(xt + x2) / 2:.1f} {yt + scale * .4:.1f} {x2:.1f} {y2:.1f}'
-            f'Q{(x1 + x2) / 2:.1f} {2 * under - (y1 + y2) / 2:.1f} {x1:.1f} {y1:.1f}Z" fill="#050404" stroke="#050404" stroke-width="{scale * .5}" stroke-linejoin="round"/>')
+def arc(x1, y1, x2, y2, up, thick):
+    """A shut eye: a bow with round ends."""
+    return (f'<path d="M{x1} {y1}Q{x1 + (x2 - x1) * .45:.1f} {(y1 + y2) / 2 - up * 2:.1f} {x2} {y2}" fill="none" stroke="#050404" stroke-width="{thick}" stroke-linecap="round"/>')
 
 
-def nose(spec, scale):
-    x1, y1, xt, yt, x2, y2 = (v * scale for v in spec)
-    return brush(x1, y1, x2, y2, (y1 + y2) / 2 - yt, scale * .95)
+INK = 'fill="#050404" stroke="#050404" stroke-width=".7" stroke-linejoin="round"'
+BROWS = [f'<path d="M70.2 69.4C70.6 62.4 75 57 80.4 57C84.8 57 88 59.8 88.8 63.2C84 61.4 80.2 61.6 76.8 63.4C74 65 71.8 67.2 70.2 69.4Z" {INK}/>',
+         f'<path d="M100.2 64.6C100.4 60.6 102.6 57.4 105.8 57.4C109 57.4 111.4 60 112.4 63.4C109.6 61.6 107.4 61.2 105.2 61.6C103 62.1 101.4 63.2 100.2 64.6Z" {INK}/>']
+NOSE = [brush(102.6, 88.8, 110, 89.2, 2.3, .95)]
+SMILE = [f'<path d="M72.4 95.4Q74.6 92.6 77.4 93" fill="none" stroke="#050404" stroke-width="1.9" stroke-linecap="round"/>',
+         f'<path d="M75 94.4C80.6 107.6 103.6 110.4 110.4 95.8C105.6 105.4 86.6 105.8 75 94.4Z" {INK.replace('".7"', '"1.3"')}/>']
+
+
+def laugh(low, tongue):
+    """An open mouth that hangs from a smile, down to low."""
+    d = low - 97
+    return [f'<path d="M74.4 97.2Q77.2 95.4 78.6 92.6M109.6 91.8Q111.8 93.6 114.6 93.6" fill="none" stroke="#050404" stroke-width="1.9" stroke-linecap="round"/>',
+            f'<path d="M77.6 95.6C88 100 102 99.4 111.6 93.2C112.8 {97 + d * .72:.1f} 104 {low} 96.4 {low}C87.6 {low} 79.6 {97 + d * .6:.1f} 77.6 95.6Z" fill="#050404" stroke="#050404" stroke-width="1.6" stroke-linejoin="round"/>',
+            f'<path d="M86 {97 + d * .74:.1f}Q91.4 {97 + d * (.74 - tongue):.1f} 96.4 {97 + d * .66:.1f}Q101.6 {97 + d * (.7 - tongue):.1f} 105.8 {97 + d * .7:.1f}Q102 {low - .8} 96.4 {low - .8}Q90 {low - .8} 86 {97 + d * .74:.1f}Z" fill="#F0483E"/>']
+
+
+OPEN = eye((72, 81, 93, 74.8, 90.6), 1) + eye((99.8, 75.4, 117, 71.4, 85.4), 1)
+SHUT = [arc(73.4, 80.4, 91, 76.4, 3.4, 2.3), arc(100.8, 75.6, 115.4, 73.2, 3, 2.3)]
+TEARS = [f'<path d="M{x} {y}q-3 4.4 0 5.4q3 -1 0 -5.4Z" fill="#7CC4F8" stroke="#050404" stroke-width=".8" stroke-linejoin="round"/>' for x, y in ((70.2, 85), (118.6, 80))]
+# One face for every pose, as lists of drawings in the pixels of the pose "confident".
+FACES = {
+    "calm": BROWS + OPEN + NOSE + SMILE,
+    "happy": BROWS + SHUT + NOSE + SMILE,
+    "rest": BROWS + [arc(73, 77.4, 91, 74.6, -2.4, 2.3), arc(100.8, 73.4, 115.6, 71.4, -2.2, 2.3)] + NOSE + SMILE,
+    "hello": BROWS + OPEN + NOSE + laugh(108, .1),
+    "grin": BROWS + SHUT + NOSE + laugh(108, .1),
+    "laugh": BROWS + SHUT + NOSE + laugh(115, .12),
+    "chuckle": BROWS + OPEN + NOSE + laugh(114, .12) + TEARS,
+    "cool": BROWS + ['<g transform="translate(2.5 4.5)">', *NOSE, '</g><g transform="translate(20 21.5) scale(.86)">', *SMILE, "</g>"],
+    "peek": BROWS + eye((72, 81, 93, 74.8, 90.6), 1),
+    "eyes": OPEN,
+}
+# What the sheet has there is taken out first, inside these outlines.
+WHOLE = [(66, 71), (68, 58), (80, 53.6), (107, 54), (116, 62), (123, 74), (123, 88), (116, 100), (106, 112), (94, 117), (82, 111), (70, 98), (66, 86)]
+WIDE = WHOLE[:7] + [(120, 103), (111, 117), (95, 122), (78, 115), (67, 104)] + WHOLE[12:]
+CLEAR = {
+    **dict.fromkeys(("hello", "grin", "laugh", "chuckle"), [WIDE]),
+    "peek": [[(66, 71), (68, 58), (80, 53.6), (107, 54), (112, 64), (111, 74), (109, 88), (95, 93), (84, 95), (68, 90)]],
+    "eyes": [[(69, 85), (71, 77), (94, 71), (96, 82), (93, 92), (84, 94), (75, 91)], [(97.5, 77), (99, 72), (118.5, 68.5), (120, 80), (114, 88), (104, 86)]],
+}
+BASE = (72, 81, 117, 71.4)  # where the lids begin and end in that pose
+
+
+def placed(face):
+    """The matrix that lays the face on a pose: lids from (x1, y1) to (x2, y2); mirrored if they run left."""
+    x1, y1, x2, y2 = face[1:]
+    side = 1 if x2 > x1 else -1
+    u, v = complex(BASE[2] - BASE[0], BASE[3] - BASE[1]), complex((x2 - x1) * side, y2 - y1)
+    t = v / u
+    a, b, c, d = side * t.real, t.imag, -side * t.imag, t.real
+    return a, b, c, d, x1 - a * BASE[0] - c * BASE[1], y1 - b * BASE[0] - d * BASE[1]
+
+
+# A wing, from where it grows out of the back: nearly a hexagon, with round corners.
+WING = [(0, -5), (20, -27), (33, -27), (48, -11), (42, 13), (24, 19), (0, 7)]
+
+
+def winged(rgb, alpha, spec, scale):
+    """Add the wing the sheet left out: the first one mirrored, on the same back, behind everything that is
+    there. Where it is joined follows from the face, so it cannot float beside him, and what a prop covers
+    stays covered. "wing" is how far it is raised, in degrees, and for a Charly who lies in the air also where
+    it is joined; there it is the far wing, behind the first."""
+    _, x1, y1, x2, y2 = spec["face"]
+    raised, *joint = spec["wing"]
+    tall = math.hypot(x2 - x1, y2 - y1) / 46
+    side = (1 if x2 > x1 else -1) * (-1 if joint else 1)
+    x, y = joint or ((x1 + x2) / 2 + side * 17.5 * tall, (y1 + y2) / 2 + 45 * tall)
+    turn = tall * complex(math.cos(math.radians(raised)), -math.sin(math.radians(raised)))
+    img = Image.new("L", alpha.shape[::-1])
+    ImageDraw.Draw(img).polygon([((x + side * p.real) * scale, (y + p.imag) * scale) for p in (complex(*q) * turn for q in WING)], fill=255)
+    far = nd.distance_transform_edt(np.array(img) == 0) / scale
+    line = 5.2 * tall ** .5
+    # A sliver between a prop and its outline reads as a stain, not as a wing.
+    parts, _ = nd.label(~alpha & (far <= 1.6))
+    seen = np.bincount(parts.ravel()) >= 45 * (tall * scale) ** 2
+    seen[0] = False
+    if not seen.any():
+        raise SystemExit("this pose hides its second wing: take \"wing\" out of crops.json")
+    pale = seen[parts]
+    new = ~alpha & (far <= 1.6 + line) & (nd.distance_transform_edt(~pale) <= (line + 2) * scale)
+    rgb[new] = np.where(pale[new][:, None], BRAND[1], OUTLINE)
+    return alpha | new
 
 
 def shapes(rgb, alpha, speckle):
@@ -108,6 +189,10 @@ def trace(name, spec):
         area = nd.sum(alpha, lab, range(1, n + 1))
         alpha = np.isin(lab, [i + 1 for i, s in enumerate(area) if s >= 12 * scale * scale])
 
+    drawn = alpha
+    if "wing" in spec:
+        alpha = winged(rgb, alpha, spec, scale)
+
     smooth = np.dstack([nd.gaussian_filter(rgb[..., c], scale * 0.5) for c in range(3)])
     grad = sum(nd.gaussian_gradient_magnitude(rgb[..., c], scale * 0.5) for c in range(3))
     flat = alpha & (grad < 30 / scale) & (nd.distance_transform_edt(alpha) > scale)
@@ -131,7 +216,7 @@ def trace(name, spec):
             c = near
         if all(np.sqrt(((c - p) ** 2).sum()) > snap for p in pal):
             pal.append(c)
-    pal = np.array(pal)
+    pal = np.array(pal + [np.array(rgb_of(c)) for c in spec.get("add", [])], float)
 
     # A blurred border between two colours can look like a third. So flat areas are decided first, and
     # every other pixel takes the closest colour among the flat areas right beside it.
@@ -162,6 +247,8 @@ def trace(name, spec):
                     continue
                 if mean[0] > 110 and mean[0] - mean[2] < 60:  # a gap between two light shapes
                     tone = min(pal[1:], key=lambda c: ((c - mean) ** 2).sum())
+            elif mean.min() > 85 and mean[0] - mean[2] > .08 * mean[0]:  # a gap through which a wing shows
+                tone = BRAND[1]
             elif mean.min() > 150:
                 tone = BRAND[3]
             elif mean[0] > 100 and mean[0] - mean[2] > 60:
@@ -176,20 +263,22 @@ def trace(name, spec):
             here = nd.gaussian_filter(here.astype(float), scale * 0.45) > 0.47
             index[where][here] = found[0]
     honey = np.flatnonzero((pal == BRAND[0]).all(1))
-    if "honey" in spec:  # an area to leave plain: what it holds is drawn as strokes
-        x0, y0, x1, y1 = (int(v * scale) for v in spec["honey"])
-        index[y0:y1, x0:x1][smooth[y0:y1, x0:x1, 0] > 130] = honey[0]
-    # What is drawn anew replaces the traced one: take that out first, and keep the thick outline.
-    boxes = [(x1 - 3, min(y1, y2) - 2.4, x2 + 4, low + 1) for x1, y1, x2, y2, low in spec.get("eyes", [])]
-    if "brow" in spec:
-        x1, y1, xt, yt, x2, y2, _ = spec["brow"]
-        boxes.append((x1 - 1.5, yt - 1, x2 + 1, max(y1, y2) + 1))
-    if "nose" in spec:
-        x1, y1, xt, yt, x2, y2 = spec["nose"]
-        boxes.append((x1 - 2, yt - 1.5, x2 + 2, max(y1, y2) + 1.8))
-    for left, top, right, bottom in boxes:
-        box = np.zeros_like(alpha)
-        box[int(top * scale):int(bottom * scale), int(left * scale):int(right * scale)] = True
+    for x0, y0, x1, y1, colour in spec.get("plain", []):  # an area the sheet left blotchy
+        found = np.flatnonzero((np.abs(pal - rgb_of(colour)) < 1).all(1))
+        if not len(found):
+            pal, found = np.vstack([pal, rgb_of(colour)]), [len(pal)]
+        here = np.s_[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)]
+        part = smooth[here]
+        pale = part.min(-1) > 195
+        same = pale if min(rgb_of(colour)) > 195 else ~pale & (part[..., 0] > 130)
+        index[here][same & drawn[here]] = found[0]
+    # The shared face replaces the drawn one: take that out first, and keep the thick outline.
+    if "face" in spec:
+        a, b, c, d, e, f = placed(spec["face"])
+        img = Image.new("L", alpha.shape[::-1])
+        for part in CLEAR.get(spec["face"][0], [WHOLE]):
+            ImageDraw.Draw(img).polygon([((a * x + c * y + e) * scale, (b * x + d * y + f) * scale) for x, y in part], fill=255)
+        box = np.array(img) > 0
         outline = nd.binary_opening(index == 0, disc(scale * 1.9))
         lab, _ = nd.label(outline)
         outline &= ~np.isin(lab, np.setdiff1d(lab[box], lab[~box]))
@@ -207,6 +296,9 @@ def trace(name, spec):
     lab, n = nd.label(limb)
     limb = np.isin(lab, 1 + np.flatnonzero(nd.mean(light, lab, range(1, n + 1)) > 17)) if n else limb
     lines = dark & ~limb
+    for x0, y0, x1, y1 in spec.get("black", []):
+        limb[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = False
+    lines = dark & ~limb
     img[limb] = BRAND[2]
     img[dark & ~cleaned(dark & ~lines, ISLAND * scale * scale) & ~lines] = OUTLINE
 
@@ -219,12 +311,9 @@ def trace(name, spec):
     paths += shapes(img, alpha, max(4, scale * 2))
     for colour, wide, line, *fill in spec.get("strokes", []):
         paths.append(f'<path d="{line}" transform="scale({scale})" fill="{(fill or ["none"])[0]}" stroke="{colour}" stroke-width="{wide}" stroke-linecap="round"/>')
-    if "brow" in spec:
-        paths.append(brow(spec["brow"], scale))
-    if "nose" in spec:
-        paths.append(nose(spec["nose"], scale))
-    for one in spec.get("eyes", []):
-        paths += eye(one, scale)
+    if "face" in spec:
+        a, b, c, d, e, f = (v * scale for v in placed(spec["face"]))
+        paths.append(f'<g transform="matrix({a:.3f} {b:.3f} {c:.3f} {d:.3f} {e:.1f} {f:.1f})">' + "".join(FACES[spec["face"][0]]) + "</g>")
     if spec.get("ink"):  # lettering takes the colour of the text around it
         paths = [re.sub(r'fill="#([0-9A-Fa-f]{6})"', lambda m: 'fill="currentColor"' if max(bytes.fromhex(m[1])) < 80 else m[0], p) for p in paths]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size[0]} {size[1]}">' + "".join(paths) + "</svg>\n"

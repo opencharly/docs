@@ -23,7 +23,7 @@ Canonical files:
   `STYLE.md` is the standard for the path, the shape of a page and the look.
 - `src/content/docs/{start,ideas,work,build}/` — hand-authored pages. The directory is a page's
   address; its stage is in `src/hive.mjs`.
-- `assets/brand/` — the supplied brand sheets, and `crops.json`, the figures the site cuts from them.
+- `assets/brand/` — the supplied brand sheets, and `crops.json`, the figures traced from them.
 - `src/content/docs/index.md`, one page per root document of the umbrella (`soul.md`,
   `hive.md`, …), `reference/**`, `recipes/**` — GENERATED pages (each carries a `DO-NOT-EDIT`
   header).

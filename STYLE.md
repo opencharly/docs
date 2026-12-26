@@ -58,17 +58,20 @@ Rules for all of them:
 
 ## Charly
 
-Charly is a flat cartoon bee: honey yellow, dark outline, half-closed eyes, quite sure of itself. The wings are
+Charly is a flat cartoon bee: honey yellow, dark outline, relaxed eyes, quite sure of itself. The face is the same
+in every pose: open eyes with large pupils, drawn as soft ovals and never as perfect circles. The wings are
 **nearly hexagons**: a nod to the most efficient shape there is, drawn by hand and not constructed. Keep their
-corners; never round them off and never make them regular.
+corners; never round them off and never make them regular. There are two of them, of one size, and both grow out of the
+back between the shoulders. What a prop covers stays covered; no wing floats beside the body to be seen.
 
 - `assets/brand/` keeps all supplied sheets, used or not. They are the originals. Never edit them.
-- `assets/brand/crops.json` names each figure the site uses and where it is on its sheet.
+- `assets/brand/crops.json` names each figure, where it is on its sheet, and what is drawn anew because the sheet
+  has it wrong: the face, a second wing, some props.
 - `scripts/trace-brand.py` traces those figures to `public/brand/*.svg` and adds a cream edge, so that Charly's
   outline stays visible on a dark page. `scripts/build-brand.mjs` makes the favicons and the social card.
-- `scripts/check-brand.mjs` compares every figure with its original, and the wings once more on their own.
-- One pose per stage. On a lesson, *Try it* and *Where this stops* have a small one. Everywhere else, no picture
-  is better than one that says nothing.
+- `scripts/check-brand.mjs` compares every figure with its original, and looks for the face and the second wing.
+- Every pose of the collection is there to use. The site uses one per stage. On a lesson, *Try it* and *Where this
+  stops* have a small one. Everywhere else, no picture is better than one that says nothing.
 - The logo is the supplied lettering with its honey underline. It takes the text colour of the theme.
 - Of the hive icons, only the eight without another project's logo are used.
 
