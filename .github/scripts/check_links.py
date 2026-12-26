@@ -102,8 +102,9 @@ def self_test():
                 (root / name).write_text(text)
             run = subprocess.run([sys.executable, __file__, temp], capture_output=True, text=True)
         *problems, count = run.stdout.splitlines()
-        good_end = run.returncode == 0 and count.endswith(" 0 problems")
-        ok = good_end if expected is None else run.returncode == 1 and len(problems) == 1 and expected in problems[0]
+        wanted = [] if expected is None else [expected]
+        ok = run.returncode == len(wanted) and count.endswith(f" {len(wanted)} problems") \
+            and len(problems) == len(wanted) and all(want in problem for want, problem in zip(wanted, problems))
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {what}: {'; '.join(problems) or 'accepted'}")
     return failed
@@ -113,7 +114,8 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         sys.exit(1 if self_test() else 0)
     pages, links, problems = check(Path(sys.argv[1]))
-    print(*problems[:50], sep="\n", end="\n" if problems else "")
+    for problem in problems:
+        print(problem)
     print(f"{pages} pages, {links} links, {len(problems)} problems")
     sys.exit(1 if problems else 0)
 
