@@ -30,7 +30,7 @@ class Page(HTMLParser):
         if tag == "a" and "href" in attrs:
             self.open = [attrs["href"], bool(attrs.get("aria-label") or attrs.get("title"))]
             self.links.append(self.open)
-        elif self.open and tag == "img" and attrs.get("alt"):
+        elif self.open and attrs.get("alt"):
             self.open[1] = True
 
     def handle_data(self, data):
@@ -79,7 +79,8 @@ def self_test():
            '<a href="/two">no slash</a><a href="/two/?a=b#top">query</a><a href="/b%20c/">space</a>' \
            '<a href="https://example.com/x">away</a><a href="http://example.com/">away</a>' \
            '<a href="//example.com/x">away</a><a href="mailto:a@example.com">mail</a>' \
-           '<a href="/two/"><img alt="two"></a><a href="/two/" aria-label="two"></a><a href="/two/" title="two"></a>'
+           '<link href="style.css"><a>no address</a><img alt="no link"><a href="/two/"><b></b>two</a>' \
+           '<a href="/two/"><i title="x"></i><img alt="two"></a><a href="/two/" aria-label="two"></a><a href="/two/" title="two"></a>'
     cases = {
         "a site with good links": (good, None),
         "a page that is not there": ('<a href="/three/">x</a>', "leads to no page"),
