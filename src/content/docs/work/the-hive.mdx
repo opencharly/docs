@@ -3,6 +3,8 @@ title: The hive
 description: Several independent sessions, one backlog, one record, one owner per item — how the work on charly is shared, and how a session picks what to take.
 ---
 
+import Hives from '../../../components/Hives.astro';
+
 *The work on charly is done by a hive: sessions that share a backlog, and nobody who assigns it.*
 
 **You are reading this as** someone who wants to work on charly, or to understand how it works on
@@ -60,6 +62,10 @@ a hive's members are whoever works its issues, read from the record.
 |---|---|---|
 | **Area hive** | exactly one, where the repository is pinned | which body of work the remedy belongs to |
 | **Target hive** | any number | the distro, engine, VM backend or substrate the work is specific to |
+
+These are the area hives:
+
+<Hives />
 
 A fix to libvirt's own shutdown path in `plugin-vm` is in its area hive, in `hive:vm` (the repository
 is dedicated to it) and in `hive:libvirt` (the remedy changes libvirt's own code path), so each of those

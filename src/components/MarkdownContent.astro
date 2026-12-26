@@ -1,0 +1,14 @@
+---
+// The home page's text is the product's whole README. It stays complete and stays closed, so a
+// newcomer meets one step at a time (STYLE.md, "The path").
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+const home = Astro.locals.starlightRoute.id === '';
+---
+{home
+  ? <details class="oc-everything"><summary>Everything on one page</summary><Default><slot /></Default></details>
+  : <Default><slot /></Default>}
+<style>
+  .oc-everything { padding: 1rem 1.25rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); }
+  summary { cursor: pointer; font-weight: 600; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
+  .oc-everything[open] summary { margin-bottom: 1rem; }
+</style>

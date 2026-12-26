@@ -1,39 +1,20 @@
 ---
-// The comb label above every title: which comb the page sits in and what the page does for the
-// reader (src/hive.mjs). Generated documents and the reference carry their own label. The title
-// itself is Starlight's, unchanged.
+// The label above every title: the stage a page belongs to and its place in it (src/hive.mjs).
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { combFor, depths } from '../hive.mjs';
+import { placeOf } from '../hive.mjs';
 
 const { id } = Astro.locals.starlightRoute;
-const comb = combFor(id);
-const label = comb
-  ? { text: comb.name, href: `/${comb.id}/`, mode: depths[comb.depth] }
-  : id.startsWith('reference/') || id.startsWith('recipes')
-    ? { text: 'Reference', href: null, mode: 'How' }
-    : { text: 'Document', href: null, mode: null };
+const place = placeOf(id);
+const reference = id.startsWith('reference/') || id.startsWith('recipes/');
+const lessons = place && ['start', 'build', 'work'].includes(place.stage.id);
 ---
-
-<div class="oc-cell-head">
-  <p class="oc-comblabel oc-hud">
-    <span class="oc-hex" aria-hidden="true"></span>
-    {label.href ? <a href={label.href}>{label.text}</a> : <span>{label.text}</span>}
-    {label.mode && <><span class="oc-comblabel__sep" aria-hidden="true">›</span><span class="oc-comblabel__mode">{label.mode}</span></>}
-  </p>
-  <Default />
-</div>
-
+<p class="oc-place">
+  {place && place.number > 0
+    ? <><a href={`/${place.stage.id}/`}>{place.stage.name}</a>{lessons && <span> · {place.number} of {place.stage.pages.length}</span>}</>
+    : <a href="/start/look-up/">{place ? null : reference ? 'Look up' : 'Document'}</a>}
+</p>
+<Default />
 <style>
-  .oc-comblabel {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0;
-    color: var(--sl-color-gray-3);
-  }
-  .oc-comblabel a { color: var(--sl-color-gray-2); text-decoration: none; }
-  .oc-comblabel a:hover { color: var(--oc-accent); }
-  .oc-comblabel__sep { color: var(--sl-color-gray-4); }
-  .oc-comblabel__mode { color: var(--oc-accent); }
+  .oc-place { margin: 0; min-height: 1.6em; font-family: var(--sl-font-mono); font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .oc-place a { color: var(--sl-color-text-accent); text-underline-offset: 0.2em; }
 </style>

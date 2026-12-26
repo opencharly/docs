@@ -1,0 +1,10 @@
+---
+// The lettering, inline, so it takes the text colour of either theme.
+import wordmark from '../../public/brand/wordmark.svg?raw';
+interface Props { width: string }
+---
+<span class="oc-wordmark" style={`width:${Astro.props.width}`} aria-hidden="true" set:html={wordmark} />
+<style>
+  .oc-wordmark { display: block; max-width: 100%; color: var(--sl-color-white); }
+  .oc-wordmark :global(svg) { display: block; width: 100%; height: auto; }
+</style>

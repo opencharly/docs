@@ -1,69 +1,81 @@
-// hive.mjs — the ONE manifest of the site's structure. See STYLE.md "The hive".
+// hive.mjs — the ONE manifest of the site's structure. See STYLE.md, "The path".
 //
-// The site is a hive: every page is a cell, and cells sit in combs. A comb groups the pages of one
-// DEPTH, the three depths GUIDANCE.md sets: the door (do something that works), the why (the
-// reasons) and the how (the rules and the measured configuration). Everything that knows the
-// structure derives from this file — the sidebar (astro.config.mjs), the comb header (PageTitle),
-// the comb hub pages (CombHub) and the home page's honeycomb (Hero) — so the structure is written
-// down exactly once.
-//
-// Plain JavaScript on purpose: astro.config.mjs imports it at config load, before Vite.
+// The site is one path in five stages, and a reader can stop after any of them. The menu
+// (astro.config.mjs), the label above a title (PageTitle), a stage's overview (CombHub) and the home
+// page (Hero) all read this file. A page is named by its full path, so it can move to another stage
+// without changing its address. Plain JavaScript, because astro.config.mjs imports it before Vite runs.
+
+/** The one line that goes with the name. */
+export const tagline = 'The hive coding tool';
 
 /**
- * @typedef {'door' | 'why' | 'how'} Depth
- * @typedef {object} Comb
- * @property {string} id       slug and content directory (src/content/docs/<id>/)
- * @property {string} name     the comb's name
- * @property {Depth} depth     what the comb's pages do for the reader
- * @property {string} art      public/brand/<art>.webp — the comb's illustration
- * @property {string} lead     one line: what a reader gets here
- * @property {string[]} pages  page slugs inside <id>/, in reading order
+ * @typedef {string | { page: string, label: string }} Page  a content id, with a menu label where the title is too long
+ * @typedef {object} Stage
+ * @property {string} id       the content id of the stage's overview page
+ * @property {string} name     the stage's name in the menu
+ * @property {string} art      public/brand/<art>.svg — Charly's pose for this stage
+ * @property {string} can      what the reader can do afterwards: "You can …"
+ * @property {string} lead     one or two sentences at the top of the overview
+ * @property {Page[]} pages    its pages, in reading order
  */
 
-/** @type {Record<Depth, string>} What each depth is, as the reader meets it. */
-export const depths = {
-  door: 'Do first',
-  why: 'Why',
-  how: 'How',
-};
-
-/** @type {Comb[]} The hand-written combs, in the order a reader walks them. */
-export const combs = [
+/** @type {Stage[]} */
+export const stages = [
   {
-    id: 'start', name: 'Start here', depth: 'door', art: 'packaging',
-    lead: 'Install charly, run it, break something on a throwaway copy, and see the proof.',
-    pages: ['install', 'quickstart'],
+    id: 'start', name: 'Start', art: 'welcome',
+    can: 'run a box, break it and get it back.',
+    lead: 'Install charly and use it. Four short lessons, each with something that works at the end.',
+    pages: ['start/install', 'start/quickstart', 'start/prove-it', 'start/somewhere-else'],
   },
   {
-    id: 'ideas', name: 'Why it works this way', depth: 'why', art: 'tooling',
-    lead: 'The ideas behind charly, each with something you can run.',
+    id: 'build', name: 'Build', art: 'boxes',
+    can: 'make a box of your own and run it where you need it.',
+    lead: 'Write your first candy. Then take the same box to a virtual machine or a cluster.',
+    pages: ['build/authoring-a-candy', 'build/vms', 'build/kubernetes', 'build/authoring-a-plugin', 'build/the-words'],
+  },
+  {
+    id: 'work', name: 'Work together', art: 'comb',
+    can: 'share the work with others and with your agents.',
+    lead: 'How several minds work on one list of tasks without getting in each other’s way.',
+    pages: ['work/you-and-your-agents', 'work/the-hive', 'work/hop-in-practice', 'work/who-decides', 'work/the-objective'],
+  },
+  {
+    id: 'ideas', name: 'Why', art: 'idea',
+    can: 'explain to someone else why charly works this way.',
+    lead: 'The reasons. None of these pages is needed to use charly. Read them in any order.',
     pages: [
-      'what-charly-means', 'the-box-is-the-boundary', 'disposability-is-the-license', 'prove-the-risky-thing-first', 'the-spec-is-the-test',
-      'one-description-any-room', 'the-schema-comes-first', 'every-find-gets-its-dance', 'the-comb-never-lies',
-      'reproducible-not-merely-successful', 'rebuild-beats-patch', 'boxes-all-the-way-down',
+      'ideas/what-charly-means', 'ideas/the-box-is-the-boundary', 'ideas/disposability-is-the-license',
+      'ideas/rebuild-beats-patch', 'ideas/reproducible-not-merely-successful', 'ideas/one-description-any-room',
+      'ideas/the-spec-is-the-test', 'ideas/prove-the-risky-thing-first', 'ideas/the-schema-comes-first',
+      'ideas/every-find-gets-its-dance', 'ideas/the-comb-never-lies', 'ideas/boxes-all-the-way-down',
+      { page: 'vision', label: 'The vision' }, { page: 'soul', label: 'Who we are' },
+      { page: 'teaching', label: 'How charly is taught' }, { page: 'grievances', label: 'What it is reacting to' },
     ],
   },
   {
-    id: 'work', name: 'The hive at work', depth: 'how', art: 'agents',
-    lead: 'How the minds of a hive work one backlog together, and what to do when it breaks.',
-    pages: ['the-hive', 'hop-in-practice', 'who-decides', 'the-objective', 'you-and-your-agents', 'the-cli', 'agent-verbs', 'troubleshooting'],
-  },
-  {
-    id: 'build', name: 'Build and ship', depth: 'how', art: 'forge',
-    lead: 'Write a candy, write a plugin, and ship the same box as a pod, a VM or a cluster workload.',
-    pages: ['the-words', 'authoring-a-candy', 'authoring-a-plugin', 'vms', 'kubernetes'],
+    id: 'start/look-up', name: 'Look up', art: 'read',
+    can: 'find any command, box, word or rule.',
+    lead: 'Everything in full. Nobody reads this from start to end; search it when you need one detail.',
+    pages: [
+      'work/troubleshooting', 'work/the-cli', 'work/agent-verbs',
+      { page: 'recipes', label: 'All skills' }, { page: 'reference/providers', label: 'All words and their plugins' },
+      { page: 'agents', label: 'The rulebook' }, { page: 'design', label: 'The architecture' },
+      { page: 'hop', label: 'The Hive Optimization Protocol' }, { page: 'contributing', label: 'Contributing' },
+    ],
   },
 ];
 
-/**
- * The comb a content entry id belongs to; `null` for the home page, the generated documents and
- * the reference.
- * @param {string} id content collection id, e.g. `build/authoring-a-candy`
- */
-export function combFor(id) {
-  const head = id.split('/')[0];
-  return combs.find((c) => c.id === head) ?? null;
-}
+const pageId = (page) => (typeof page === 'string' ? page : page.page);
 
-/** A recipe CARD is a skill page, `recipes/<family>/<skill>`; deeper ids are its detail pages. */
-export const isRecipeCard = (id) => id.startsWith('recipes/') && id.split('/').length === 3;
+/** The stage's pages as { id, label }, the label undefined where the page's own title is used. */
+export const pagesOf = (stage) => stage.pages.map((p) => ({ id: pageId(p), label: p.label }));
+
+/** Where a page stands on the path: its stage and its number in it (0 for the overview), or null. */
+export function placeOf(id) {
+  for (const stage of stages) {
+    if (stage.id === id) return { stage, number: 0 };
+    const i = stage.pages.findIndex((p) => pageId(p) === id);
+    if (i >= 0) return { stage, number: i + 1 };
+  }
+  return null;
+}

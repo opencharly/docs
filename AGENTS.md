@@ -19,9 +19,11 @@ Canonical files:
   repository, one `<repository path><TAB><tag>` row each. A regeneration reads it and
   resolves no tag from the network; it is rewritten only by the refresh act below.
 - `package.json` — the Astro/Starlight toolchain and the `astro build` script.
-- `src/hive.mjs` — the one manifest of the site's structure (the combs and their pages);
-  `STYLE.md` is its guide.
-- `src/content/docs/{start,ideas,work,build}/` — hand-authored pages, one directory per comb.
+- `src/hive.mjs` — the one manifest of the site's structure (the stages and their pages);
+  `STYLE.md` is the standard for the path, the shape of a page and the look.
+- `src/content/docs/{start,ideas,work,build}/` — hand-authored pages. The directory is a page's
+  address; its stage is in `src/hive.mjs`.
+- `assets/brand/` — the supplied brand sheets, and `crops.json`, the figures the site cuts from them.
 - `src/content/docs/index.md`, one page per root document of the umbrella (`soul.md`,
   `hive.md`, …), `reference/**`, `recipes/**` — GENERATED pages (each carries a `DO-NOT-EDIT`
   header).
@@ -45,6 +47,8 @@ Canonical files:
 - `node scripts/check-mermaid.mjs` — after a build: fails on a mermaid fence shown as a code block
   (the `astro-mermaid` integration draws every fence in the browser) and on a large chunk that is
   not mermaid's engine.
+- `node scripts/check-contrast.mjs` and `node scripts/check-brand.mjs` — the colours of both themes against
+  WCAG AA, and every drawing of Charly against its original. Both take `--self-test`.
 - `python3 .github/scripts/check_dependency_advisories.py` — the
   dependency-advisory gate. It audits the tree the committed lockfile resolves
   (the same tree `npm ci` installs) and FAILS on a known advisory in the
@@ -70,8 +74,8 @@ Canonical files:
 
 ## Modify this repo
 
-- Hand-authored pages (`start/`, `ideas/`, `work/`, `build/`) are edited here directly, and a
-  page's depth (door, why, how) decides its comb (`STYLE.md`).
+- Hand-authored pages (`start/`, `ideas/`, `work/`, `build/`) are edited here directly, in the
+  shape `STYLE.md` gives a page of that stage.
 - A refresh of the release lock is a regeneration PR: run the generator with
   `--releases .github/docs-corpus/releases.tsv --refresh-releases` (it resolves the newest
   release of each documented repository, rewrites the lock with exactly the repositories the
@@ -82,8 +86,8 @@ Canonical files:
   here that bumps the pinned charly commit — the pinned umbrella commit, for a
   narrative change, and the pinned `marketplace` commit, for a corpus change —
   and carries the regenerated pages.
-- The home page is one of the generated ones — to change the front page, change
-  the charly `README.md`.
+- The home page has two parts: `src/components/Hero.astro`, edited here, and below it the generated
+  text of the charly `README.md`.
 
 ## Landing
 

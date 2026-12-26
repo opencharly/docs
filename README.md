@@ -1,7 +1,7 @@
 # opencharly/docs
 
 The documentation site for [OpenCharly](https://github.com/opencharly/charly) — the hive
-coding tool for you and your agents. Published at **[opencharly.ai](https://opencharly.ai)**.
+coding tool. Published at **[opencharly.ai](https://opencharly.ai)**.
 
 Built with [Starlight](https://starlight.astro.build/) on Astro, deployed by Cloudflare Pages on
 every push to `main`.
@@ -21,19 +21,21 @@ The site has two halves, and they are maintained very differently.
 **Hand-written** — the pages a website needs and a repository does not have:
 
 ```
-src/content/docs/start/            install, quickstart
-src/content/docs/concepts/         candies & boxes, candyboxing, lifecycle, RDD/ADE, schema
-src/content/docs/guides/           authoring a candy, authoring a plugin, the CLI, troubleshooting, virtual machines, Kubernetes, agents
+src/content/docs/start/    install, first run, prove it, run it somewhere else
+src/content/docs/build/    your own candy, virtual machines, Kubernetes, plugins, the words
+src/content/docs/work/     agents, the hive, who decides, the CLI, troubleshooting
+src/content/docs/ideas/    why charly works this way
 ```
+
+[`src/hive.mjs`](src/hive.mjs) puts them in reading order, and [`STYLE.md`](STYLE.md) is the standard for
+how a page teaches and how the site looks. The brand originals are in [`assets/brand/`](assets/brand/).
 
 **Generated** — everything that already exists in the pinned charly checkout, projected rather
 than copied, because a copy drifts and a projection cannot:
 
 ```
 src/content/docs/index.md               charly's README.md (the home page)
-src/content/docs/grievances.md          charly's GRIEVANCES.md, verbatim
-src/content/docs/vision.md              charly's VISION.md, verbatim
-src/content/docs/liberation.md          charly's LIBERATION.md, verbatim
+src/content/docs/<name>.md              one page per root document of opencharly/opencharly
 src/content/docs/reference/cli/         one page per command word
 src/content/docs/reference/candy/       every defined candy
 src/content/docs/reference/box/         every defined box
@@ -66,8 +68,8 @@ so a diff means the tree needs a regeneration landing:
 
    (or simply push the pin bump and let this workflow's drift gate list exactly what changed).
 
-Hand-written pages (`start/`, `concepts/`, `guides/`) are edited directly in this repo; the
+Hand-written pages (`start/`, `build/`, `work/`, `ideas/`) are edited directly in this repo; the
 drift gate keeps proving the generated half still matches the pinned charly.
 
-The home page is one of the generated ones — it is projected from charly's `README.md`. To
-change the front page, change the README.
+The home page has two parts: [`src/components/Hero.astro`](src/components/Hero.astro), written here, and
+below it the text of charly's `README.md`, generated.
