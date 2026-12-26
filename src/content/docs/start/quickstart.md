@@ -18,7 +18,7 @@ tool and a login service. Its description is in the public project
 charly --repo opencharly/distro-fedora box build tutorial-shell
 ```
 
-The first build downloads a lot and takes a while (about six minutes on the machine this was written on). Later builds reuse the work.
+The first build downloads a lot and takes a while. Later builds reuse the work.
 
 **2. Step inside.**
 
