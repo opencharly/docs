@@ -27,7 +27,7 @@ copied, because a copy drifts:
 
 ```
 src/content/docs/index.md               charly's README.md (the home page)
-src/content/docs/<name>.md              one page per root document of opencharly/opencharly
+src/content/docs/<name>.md              one page per root document of opencharly/opencharly (VISION.md: vision.md)
 src/content/docs/reference/cli/         one page per command word
 src/content/docs/reference/candy/       every defined candy
 src/content/docs/reference/box/         every defined box
@@ -43,17 +43,18 @@ regeneration overwrites the whole tree.
 
 1. Change the source (a candy's `description:`, a skill, a root document, charly's README) in its own
    repository and let that change merge.
-2. Here, run the generator. It clones the newest state of all sources into the directory you name and
-   writes the pages:
+2. Here, run the generator. It clones the default branches of all sources into the directory you name
+   and writes the pages:
 
    ```bash
    bash .github/docs-corpus/regenerate.sh /var/tmp/docs-sources
    ```
 
-3. Open a pull request with everything it wrote. The deploy workflow runs the same script and fails
-   unless the result is the same.
+3. Open a pull request with everything it wrote. Because it changes generated pages, the deploy
+   workflow runs the same script for it and fails unless the result is the same.
 
-A pull request that changes only hand-written pages needs none of this.
+A change to a source reaches the site only this way. A pull request that changes only hand-written pages
+runs no generator and needs no regeneration.
 
 The home page is one of the generated ones — it is projected from charly's `README.md`. To
 change the front page, change the README.
