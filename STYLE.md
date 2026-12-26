@@ -10,7 +10,7 @@ The site is one path in five stages. A reader can stop after any stage and has s
 
 | Stage | Afterwards the reader can |
 |---|---|
-| **Start** | run a box, break it and get it back |
+| **Start** | build a box, step inside and prove that it works |
 | **Build** | make a box of their own |
 | **Work together** | share the work with others and with agents |
 | **Why** | explain to someone else why charly works this way |
@@ -43,7 +43,7 @@ Rules for all of them:
 - Every command has been run with the released `charly` program and nothing else. An output is pasted, never
   invented; `…` stands for lines left out.
 - A page explains a product word when it first needs it, in GUIDANCE.md's wording, and brings in few at once.
-  *Your first run*: box, candybox. *Your first candy*: candy, layer. *Your first plugin*: plugin, provider.
+  *Quickstart*: box, candybox. *Your first candy*: candy, layer. *Your first plugin*: plugin, provider.
   *Who decides*: keeper.
 - Removing a detail from the open part of a page means moving it into a closed section or to the page that
   owns it. Nothing gets lost.

@@ -23,8 +23,8 @@ export const tagline = 'The hive coding tool';
 export const stages = [
   {
     id: 'start', name: 'Start', art: 'welcome',
-    can: 'run a box, break it and get it back.',
-    lead: 'Install charly and use it. Two short lessons, each with something that works at the end.',
+    can: 'build a box, step inside and prove that it works.',
+    lead: 'Install charly, then use it on a box that already exists.',
     pages: ['start/install', 'start/quickstart'],
   },
   {

@@ -21,7 +21,7 @@ The site has two halves, and they are maintained very differently.
 **Hand-written** — the pages a website needs and a repository does not have:
 
 ```
-src/content/docs/start/    install, first run, look up
+src/content/docs/start/    install, quickstart, look up
 src/content/docs/build/    your own candy, virtual machines, Kubernetes, plugins, the words
 src/content/docs/work/     agents, the hive, who decides, the CLI, troubleshooting
 src/content/docs/ideas/    why charly works this way

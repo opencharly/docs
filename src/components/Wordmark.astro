@@ -1,6 +1,7 @@
 ---
 // The lettering, inline, so it takes the text colour of either theme.
-import wordmark from '../../public/brand/wordmark.svg?raw';
+import { readFileSync } from 'node:fs';
+const wordmark = readFileSync('public/brand/wordmark.svg', 'utf8');
 interface Props { width: string }
 ---
 <span class="oc-wordmark" style={`width:${Astro.props.width}`} aria-hidden="true" set:html={wordmark} />
