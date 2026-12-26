@@ -1,5 +1,6 @@
 ---
 // The label above every title: the stage a page belongs to and its place in it (src/hive.mjs).
+// A stage's overview has none: its title is the stage's name.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { placeOf } from '../hive.mjs';
 
@@ -8,11 +9,11 @@ const place = placeOf(id);
 const reference = id.startsWith('reference/') || id.startsWith('recipes/');
 const lessons = place && ['start', 'build', 'work'].includes(place.stage.id);
 ---
-<p class="oc-place">
-  {place && place.number > 0
+{place?.number !== 0 && <p class="oc-place">
+  {place
     ? <><a href={`/${place.stage.id}/`}>{place.stage.name}</a>{lessons && <span> · {place.number} of {place.stage.pages.length}</span>}</>
-    : <a href="/start/look-up/">{place ? null : reference ? 'Look up' : 'Document'}</a>}
-</p>
+    : <a href="/start/look-up/">{reference ? 'Look up' : 'Document'}</a>}
+</p>}
 <Default />
 <style>
   .oc-place { margin: 0; min-height: 1.6em; font-family: var(--sl-font-mono); font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }

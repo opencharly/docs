@@ -4,7 +4,7 @@ assets/brand/crops.json is the one list of what is traced. Each crop is enlarged
 flat colours it is drawn in, and traced. Under the figure lies its own outline, widened and filled
 with the page cream: the sticker edge that keeps Charly's dark lines visible on a dark page.
 
-    python3 -m venv /tmp/v && /tmp/v/bin/pip install vtracer==1.0.8 numpy scipy pillow
+    python3 -m venv /tmp/v && /tmp/v/bin/pip install vtracer==1.1.0 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0
     /tmp/v/bin/python scripts/trace-brand.py [name ...]
 
 scripts/check-brand.mjs compares every result with its crop.

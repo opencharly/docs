@@ -43,8 +43,7 @@ Rules for all of them:
 - Every command has been run with the released `charly` program and nothing else. An output is pasted, never
   invented; `…` stands for lines left out.
 - A page explains a product word when it first needs it, in GUIDANCE.md's wording, and brings in few at once.
-  *Your first run*: box, candybox. *Prove it*: plan, check bed, `disposable: true`. *Run it somewhere else*:
-  deploy, substrate. *Your first candy*: candy, layer. *Your first plugin*: plugin, provider.
+  *Your first run*: box, candybox. *Your first candy*: candy, layer. *Your first plugin*: plugin, provider.
   *Who decides*: keeper.
 - Removing a detail from the open part of a page means moving it into a closed section or to the page that
   owns it. Nothing gets lost.

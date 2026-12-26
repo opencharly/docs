@@ -7,8 +7,12 @@ description: Build a box, step inside, break it, and get it back.
 
 ## Try it
 
+You need charly from [Install](/start/install/), and `podman`, the program that runs containers. `charly doctor` tells
+you if it is missing.
+
 **1. Build a box.** A box is a ready-made system, stored on your disk. This one is a small Fedora Linux with a search
-tool and a login service. `--repo` says where its description is: in the public project `opencharly/distro-fedora`.
+tool and a login service. Its description is in the public project
+`opencharly/distro-fedora`, which the command names.
 
 ```bash
 charly --repo opencharly/distro-fedora box build tutorial-shell
@@ -44,7 +48,8 @@ whoami
 user
 ```
 
-If it prints another name, or your prompt has not changed, you are not: go back to step 2. Now delete the tool and ask for it again:
+If it prints another name, or your prompt has not changed, you are not: go back to step 2. Now delete the tool and ask for it again. `sudo` does not
+ask for a password in here:
 
 ```bash
 sudo rm /usr/bin/rg
@@ -61,10 +66,9 @@ It is gone. Now leave:
 exit
 ```
 
-**4. Get it back.** Step inside again, with the same command as before:
+**4. Get it back.** Step inside again, with the command from step 2, and ask for the tool:
 
 ```bash
-charly --repo opencharly/distro-fedora shell tutorial-shell
 rg --version
 ```
 
@@ -93,10 +97,9 @@ own computer `rm` deletes for good. On a machine that others rely on, ask whoeve
 ## More detail
 
 <details>
-<summary>Do I have to download the project for <code>--repo</code>?</summary>
+<summary>Do I have to download the project first?</summary>
 
-No. It is a repository on GitHub; charly fetches it and keeps a copy. If you have the project on your disk, run the command in its folder and
-leave `--repo` out.
+No. It is a repository on GitHub; charly fetches it and keeps a copy.
 
 </details>
 
@@ -119,15 +122,21 @@ around the box, not around you: [The box is the boundary](/ideas/the-box-is-the-
 </details>
 
 <details>
-<summary>I want to keep a file</summary>
+<summary>Can charly test the box itself?</summary>
 
-Files you create inside go away with the candybox. Give it a folder of your own to work in, and those files stay:
+Yes. Every box carries its own acceptance test, a list of steps called its **plan**:
 
 ```bash
-charly --repo opencharly/distro-fedora shell tutorial-shell --bind workspace=~/project
+charly --repo opencharly/distro-fedora check box tutorial-shell     # run the baked plan against the image
 ```
 
-They are your real files then: deleting them inside deletes them outside too.
+```
+25 steps: 20 passed, 0 failed, 5 skipped
+```
+
+The *image* in that command is your stored box. Most of the skipped steps test what happens while it runs, so they need
+a candybox. The plan is stored inside the box, so whoever receives the box can
+test it too. It proves what it tests and no more: [The spec is the test](/ideas/the-spec-is-the-test/).
 
 </details>
 
@@ -141,4 +150,4 @@ Run `charly doctor` first: it names what is missing on your machine. Then see
 
 ## Next
 
-[Prove it](/start/prove-it/): let charly test the box, so that you do not have to take its word for it.
+[Build](/build/): write a box of your own.

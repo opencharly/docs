@@ -24,8 +24,8 @@ export const stages = [
   {
     id: 'start', name: 'Start', art: 'welcome',
     can: 'run a box, break it and get it back.',
-    lead: 'Install charly and use it. Four short lessons, each with something that works at the end.',
-    pages: ['start/install', 'start/quickstart', 'start/prove-it', 'start/somewhere-else'],
+    lead: 'Install charly and use it. Two short lessons, each with something that works at the end.',
+    pages: ['start/install', 'start/quickstart'],
   },
   {
     id: 'build', name: 'Build', art: 'boxes',
