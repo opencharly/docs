@@ -63,6 +63,16 @@ class GeneratedPagesTest(unittest.TestCase):
         (self.repo / "src/content/docs/index.md").unlink()
         self.assertEqual(self.found(), ["index.md"])
 
+    def test_generated_page_moved_away(self):
+        docs = self.repo / "src/content/docs"
+        (docs / "reference/cli/box.md").rename(docs / "start/box.md")
+        self.assertEqual(self.found(), ["reference/cli/box.md", "start/box.md"])
+
+    def test_new_generated_page(self):
+        self.write("vision.md", MARK + "vision\n")
+        self.write("start/new.md", "written by hand\n")
+        self.assertEqual(self.found(), ["vision.md"])
+
     def test_new_file_in_a_generated_tree(self):
         self.write("reference/box/mine.md", "written by hand\n")
         self.write("recipes/mine.md", "written by hand\n")

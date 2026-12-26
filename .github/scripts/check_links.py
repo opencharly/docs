@@ -48,19 +48,19 @@ def check(root):
         page = Page()
         page.feed(file.read_text(encoding="utf-8"))
         pages["/" + file.relative_to(root).as_posix().removesuffix("index.html")] = page
-    links, problems = 0, []
+    links, problems = 0, [] if pages else [f"{root} holds no page"]
     for here, page in pages.items():
         for address, named in page.links:
             links += 1
             if not named:
                 problems.append(f"{here}: the link to {address} has no name")
+            if address.startswith(("http:", "https:", "mailto:", "//")):
+                continue
             if address.startswith("#"):
                 path, anchor = here, address[1:]
-            elif address.startswith("/") and not address.startswith("//"):
+            elif address.startswith("/"):
                 path, anchor = urldefrag(address)
                 path = unquote(path.split("?")[0])
-            elif address.startswith(("http:", "https:", "mailto:", "//")):
-                continue
             else:
                 problems.append(f"{here}: {address} is not an address from the root of the site")
                 continue
@@ -75,7 +75,10 @@ def check(root):
 
 def self_test():
     good = '<h2 id="a b">x</h2><a href="/two/#top">two</a><a href="#a%20b">here</a><a href="/f.svg">file</a>' \
-           '<a href="/two">no slash</a><a href="https://example.com/x">away</a><a href="/two/"><img alt="two"></a>'
+           '<a href="/two">no slash</a><a href="/two/?a=b#top">query</a><a href="/b%20c/">space</a>' \
+           '<a href="https://example.com/x">away</a><a href="http://example.com/">away</a>' \
+           '<a href="//example.com/x">away</a><a href="mailto:a@example.com">mail</a>' \
+           '<a href="/two/"><img alt="two"></a><a href="/two/" aria-label="two"></a><a href="/two/" title="two"></a>'
     cases = {
         "a site with good links": (good, None),
         "a page that is not there": ('<a href="/three/">x</a>', "leads to no page"),
@@ -83,15 +86,19 @@ def self_test():
         "an anchor that is not on this page": ('<a href="#gone">x</a>', "leads to no place"),
         "a relative address": ('<a href="two/">x</a>', "not an address from the root"),
         "a link with only a drawing in it": ('<a href="/two/"><svg></svg></a>', "has no name"),
+        "a link with only an unnamed picture in it": ('<a href="/two/"><img alt=""></a>', "has no name"),
+        "a link with only a space in it": ('<a href="/two/"> </a>', "has no name"),
+        "an empty link before a text": ('<a href="/two/"></a> two', "has no name"),
+        "a site without a page": (None, "holds no page"),
     }
     failed = 0
     for what, (html, expected) in cases.items():
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / "two").mkdir()
-            (root / "index.html").write_text(html)
-            (root / "two/index.html").write_text('<h2 id="top">x</h2>')
-            (root / "f.svg").write_text("<svg/>")
+            site = {"index.html": html, "two/index.html": '<h2 id="top">x</h2>', "b c/index.html": "x", "f.svg": "<svg/>"}
+            for name, text in site.items() if html else ():
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_text(text)
             _, _, problems = check(root)
         ok = not problems if expected is None else len(problems) == 1 and expected in problems[0]
         failed += not ok
@@ -103,8 +110,6 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         sys.exit(1 if self_test() else 0)
     pages, links, problems = check(Path(sys.argv[1]))
-    if not pages:
-        problems.append(f"{sys.argv[1]} holds no page")
     print(*problems[:50], sep="\n", end="\n" if problems else "")
     print(f"{pages} pages, {links} links, {len(problems)} problems")
     sys.exit(1 if problems else 0)
