@@ -61,7 +61,7 @@ Canonical files:
 - Generated pages are never edited here: `index.md` projects the charly `README.md`; every other
   root-level page projects one `*.md` at the umbrella root; `reference/**` projects the charly
   repository; `recipes/**` projects the marketplace corpus. Edit the source. Once it has merged, run
-  `bash .github/docs-corpus/regenerate.sh <work directory>` and land everything it writes in one PR:
+  `bash .github/docs-corpus/regenerate.sh` and land everything it writes in one PR:
   when a source moves before that PR merges, run it again.
 - The home page is one of the generated ones — to change the front page, change
   the charly `README.md`.

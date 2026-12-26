@@ -179,7 +179,7 @@ jobs:
         # The deadline of the slowest step this job has: cloning the sources and generating about
         # a thousand pages. It stays under the job's total, so a stall names this step.
         timeout-minutes: 45
-        run: bash .github/docs-corpus/regenerate.sh "$RUNNER_TEMP/sources"
+        run: bash .github/docs-corpus/regenerate.sh
 
       - name: Drift gate — a changed generated page is exactly what the generator writes
         if: steps.generated.outputs.changed == 'true'

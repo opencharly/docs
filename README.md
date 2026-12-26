@@ -43,11 +43,11 @@ regeneration overwrites the whole tree.
 
 1. Change the source (a candy's `description:`, a skill, a root document, charly's README) in its own
    repository and let that change merge.
-2. Here, run the generator. It clones the default branches of all sources into the directory you name
-   and writes the pages:
+2. Here, run the generator. It clones the default branches of all sources and writes the pages. You
+   can run it again at any time:
 
    ```bash
-   bash .github/docs-corpus/regenerate.sh /var/tmp/docs-sources
+   bash .github/docs-corpus/regenerate.sh
    ```
 
 3. Open a pull request with everything it wrote. Because it changes generated pages, the deploy

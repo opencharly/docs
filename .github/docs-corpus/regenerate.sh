@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Write the generated half of the site into src/content/docs, from the newest state of its sources:
-# the default branches of charly, the umbrella, the marketplace and the generator.
-#
-#   bash .github/docs-corpus/regenerate.sh <work directory>
+# the default branches of charly, the umbrella, the marketplace and the generator. They are cloned into a
+# directory of their own, which is removed at the end.
 set -euo pipefail
 
-work=$(mkdir -p "$1" && cd "$1" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/docs-sources.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 site=$(git rev-parse --show-toplevel)
 org=https://github.com/opencharly
 

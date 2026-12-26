@@ -10,7 +10,7 @@ if [[ -n "$changes" ]]; then
   printf '%s\n' "$changes"
   printf '%s\n' \
     'DRIFT: a committed generated page is not what the generator writes from the newest sources.' \
-    'Run .github/docs-corpus/regenerate.sh and commit all it writes, or leave the generated pages as they are.'
+    'Run bash .github/docs-corpus/regenerate.sh and commit all it writes, or leave the generated pages as they are.'
   exit 1
 fi
 printf '%s\n' 'content: committed tree matches the newest sources (regeneration is a no-op).'

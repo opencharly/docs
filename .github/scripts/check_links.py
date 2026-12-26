@@ -10,6 +10,7 @@ components alike. A target is a page, an anchor on a page, or a file. Links to o
 
 from html.parser import HTMLParser
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from urllib.parse import unquote, urldefrag
@@ -18,7 +19,7 @@ from urllib.parse import unquote, urldefrag
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids = {"_top"}
+        self.ids = set()
         self.links = []  # [address, whether a screen reader has something to say]
         self.open = None
 
@@ -99,8 +100,10 @@ def self_test():
             for name, text in site.items() if html else ():
                 (root / name).parent.mkdir(exist_ok=True)
                 (root / name).write_text(text)
-            _, _, problems = check(root)
-        ok = not problems if expected is None else len(problems) == 1 and expected in problems[0]
+            run = subprocess.run([sys.executable, __file__, temp], capture_output=True, text=True)
+        *problems, count = run.stdout.splitlines()
+        good_end = run.returncode == 0 and count.endswith(" 0 problems")
+        ok = good_end if expected is None else run.returncode == 1 and len(problems) == 1 and expected in problems[0]
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {what}: {'; '.join(problems) or 'accepted'}")
     return failed
