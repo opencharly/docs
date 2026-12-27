@@ -1,49 +1,77 @@
 ---
 title: The objective
-description: What the hive optimizes — coverage and width of the work, its cost and its generality — and how it is read from the record.
+description: What "better" means for the work on charly — how much of what was asked for is done, and in how many different places — and how it is read from the record.
 ---
 
-*A hive that improves its own rules needs a stated objective, or it only gets busier.*
-
-**You are reading this as** someone who wants to know what "better" means for the work on charly.
+*Afterwards you know what "better" means for the work on charly, and why busy is not the same.*
 
 ## Try it
 
-List the hives and what each one covers, in a checkout of the org's `.github` repository (its label taxonomy holds them):
+Count what was asked for in one week, and what of it is done. This needs `curl` and `jq`, and no account:
 
 ```bash
-jq -r '.labels[] | select(.axis == "hive") | "\(.name)\t\(.test)"' labels/taxonomy.json
+count() { curl -s "https://api.github.com/search/issues?q=org:opencharly+is:issue+created:2026-12-14..2026-12-20$1&per_page=1" | jq .total_count; }
+echo "asked for: $(count '')"
+echo "done:      $(count '+is:closed+reason:completed')"
+echo "asked for in the area charly: $(count '+label:hive:charly')"
 ```
 
-Each line is one hive and the test for an issue to belong to it. The objective is read over these
-cells.
+```
+asked for: 547
+done:      336
+asked for in the area charly: 294
+```
 
-## The objective
+This was the output on 27 December 2026. The second number can still change.
 
-The hive changes the rulebook, the skills and the protocol's tooling — the program that does the
-changing — and proves each change on an instance it builds and removes. It rewards **breadth over
-throughput**: it prefers the least-served part of the work to the oldest item, and it keeps an archive
-whose lineage shows which changes to the hive itself made it better.
+## What happened
 
-What it measures comes from the org's own issues: a demand grid of the closed label axes, and the
-shares read from it. The measures are coverage, width, cost, generality and self-improvement; the
-[objective page](/dgm/) defines each. Charly measures charly: there is no external benchmark, so
-comparisons are made inside one hive over the same window, against the rule ids of one pinned rulebook.
+The first two numbers say how much of the demand is served. Many finished issues look like success.
 
-## The archive is the record
+The third one says why that is not enough: more than half of the requests of that week belong to one of the
+[eight areas](/work/the-hive/). A hive that only counts what it finishes would stay there, where the next issue is easy to
+find. The others would wait, and nothing in the first two numbers would show it.
 
-A candidate that lost survives as a filed issue with its analysis and the spikes that refuted it, and
-in the pull request that landed instead. It does not survive as a branch, a flag or a second code path.
-A failed candidate cannot be resumed, only rebuilt from what its record states — which is why every
-spike round is posted, not remembered.
+So the objective has two sides: **serve much of what is asked for, and serve it everywhere**. The part that is served
+least comes first, and not the oldest issue.
 
 ## Where this stops
 
-The objective lets an agent improve the hive. It does not let an agent rewrite the constitution: where
-the question is what the product should be, only the keeper's signature decides
-([who decides](/work/who-decides/)). Where it is reproducible, the gate is the proof.
+An agent may use the objective to improve how the hive works, and that includes its rules. It may not decide what the product
+should be. Where a result can be repeated by anyone, the test is the proof. Where it is a question of what is wanted, only
+the keeper's signature decides ([who decides](/work/who-decides/)).
 
-## Go deeper
+The numbers above are a first look and not the measure itself. Closing an issue is easy; the measure counts it only when a
+change that landed solves it, and nothing opens it again.
 
-- **The whole page: the grid, the measures and the recursion** — [the objective](/dgm/).
-- **How sessions are divided** — [the hive](/work/the-hive/).
+## More detail
+
+<details>
+<summary>What exactly is measured?</summary>
+
+Four things, multiplied: how much of the demand is served, in how many kinds of work, how often it was right the first
+time, and how many requests one fix serves. Multiplying means that none of them can make up for another that is near zero.
+[The objective page](/dgm/) defines each one, and how a hive sees whether changing itself made it better.
+
+</details>
+
+<details>
+<summary>Is there a benchmark to compare with?</summary>
+
+No. Charly measures charly, and no list of tasks from outside exists for this work. So a comparison is made inside one
+hive and over the same length of time, never between two hives.
+
+</details>
+
+<details>
+<summary>What happens to a try that failed?</summary>
+
+It stays in the record: as an issue with its analysis and the fixes that were tried and refuted, and in the pull request
+that landed instead. It does not stay as a branch, a switch or a second way in the code. So it cannot be switched back on,
+only built again from what was written down. That is why every try is posted.
+
+</details>
+
+## Next
+
+[Why](/ideas/): the reasons behind all this. Nothing there is needed to use charly.

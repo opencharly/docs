@@ -74,8 +74,19 @@ box before this destroy-and-rebuild leg.
 Five minutes, and nothing survives it. A verification you can run that freely is one you actually
 run.
 
-## See also
+## Where this stops
 
-- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — what disposability licenses.
+A rebuild brings back what the description says, and nothing more. Data that was written nowhere else is gone. And a
+rebuild takes back nothing that has already left: a message that was sent, a change that was published. Where such a thing
+is at stake, ask its keeper first ([who decides](/work/who-decides/)).
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[Disposable-flag semantics](/recipes/internals/disposable/)** — the authorization rules in full.
-- **[Rebuild beats patch](/ideas/rebuild-beats-patch/)** — the design consequence.
+
+</details>
+
+## Next
+
+[Rebuild beats patch](/ideas/rebuild-beats-patch/): what to do when a box is wrong.

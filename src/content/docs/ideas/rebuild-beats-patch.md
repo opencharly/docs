@@ -58,8 +58,19 @@ The scaffolded candy will not pass the gate until it declares what it does and h
 even the quick fix arrives documented and verifiable. That is
 [the schema gate](/ideas/the-schema-comes-first/) doing its job.
 
-## See also
+## Where this stops
 
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why the rebuild is cheap.
+A rebuild is only cheap for what the description contains. Data is in no description: it needs a backup, and not a better
+candy. And where other people rely on something that is running, a rebuild interrupts them, however little it costs you. Its
+keeper decides when ([who decides](/work/who-decides/)).
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[Authoring a candy](/build/authoring-a-candy/)** — the scaffold-to-composed walkthrough.
-- **[One description, any chamber](/ideas/one-description-any-chamber/)** — what you are editing.
+
+</details>
+
+## Next
+
+[Reproducible, not merely successful](/ideas/reproducible-not-merely-successful/): why the second run counts.

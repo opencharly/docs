@@ -71,8 +71,20 @@ PASS (steps=13)
 That `check-live-rebuild` line is the tenet made mechanical. A box that passes the first
 `check-live` and fails the second was never reproducible — it was lucky.
 
-## See also
+## Where this stops
+
+A description that names a package without a version gets the one that its distribution has that day. So the same description
+can bring newer packages next month. Rebuilding often is what finds that early, while the difference is still small.
+
+<details>
+<summary>Where are the details?</summary>
 
 - **[Reconcile](/recipes/build/reconcile/)** — aligning cross-repo version pins.
 - **[Capabilities and OCI labels](/recipes/internals/capabilities/)** — where the derived version lives.
 - **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the full sequence.
+
+</details>
+
+## Next
+
+[One description, any chamber](/ideas/one-description-any-chamber/): how one list reaches every place.

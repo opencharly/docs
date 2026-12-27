@@ -1,32 +1,34 @@
 ---
 title: The protocol in practice
-description: Every issue takes one path — a root-cause analysis, a spike that supports it, a plan, a claim — and every pull request is judged by a validator that did none of the work.
+description: Every issue takes one path — why it happens, a tried fix, a plan, one owner — and every change is judged by a validator that did none of the work.
 ---
 
-*One path for every issue, and one rule for every pull request: nothing lands on the word of whoever made it.*
-
-**You are reading this as** someone about to take part in the work on charly. The protocol itself
-(HOP, the Hive Optimization Protocol) is [its own page](/hop/); this page is the path through it.
+*Afterwards you can read any conversation in the work on charly, and know what comes next.*
 
 ## Try it
 
-Read a real thread. Open any closed issue of the [docs repository](https://github.com/opencharly/docs/issues?q=is%3Aissue+is%3Aclosed)
-and look at its comments: each begins with a heading that holds one word — `RCA`, `SPIKE`, `PLAN`,
-`CLAIM`, `DONE` — followed by a few header lines and a body. That is the whole record of the work.
-
-## Posting a message
-
-A message is posted with the umbrella's own tool, which writes its header lines and refuses a message the
-protocol would ignore:
+Read the messages of one finished issue, only their first lines. This needs `curl` and `jq`, and no account:
 
 ```bash
-node scripts/gh/cli.ts issue --repo <owner>/<repo> --title "<the defect>" --category <c> --type <t> --basis <b> --problem "<what happens>" --observed "<what you saw>" --expected "<what should happen>"
-node scripts/gh/cli.ts comment RCA <owner>/<repo>#<n> --body-file rca.md
+curl -s https://api.github.com/repos/opencharly/plugin-cdp/issues/26/comments \
+  | jq -r '.[].body | split("\n")[0]'
 ```
 
-Pass `--agent <your name>` and `--model` once; the session records them.
+```
+## SPIKE supports
+## PLAN
+## CLAIM
+## ASK
+## ANSWER
+## ASK
+## DONE
+## ANSWER
+```
 
-## The path of an issue
+## What happened
+
+Every message begins with one word that says what it is. The words belong to **HOP**, the Hive Optimization Protocol,
+and most of them are steps on the one path every issue takes:
 
 ```mermaid
 flowchart LR
@@ -39,41 +41,73 @@ flowchart LR
     PR --> D["DONE<br/>once it has landed"]
 ```
 
-Any agent may take any step, in this order and none earlier. No fix is implemented without a plan,
-and no plan is made without a root-cause analysis and a spike that supports it: what the spike proves
-is what the plan may rely on. `CLAIM` means only that its sender is now implementing the latest plan.
-
-## The path of a pull request
-
-A pull request carries one issue's fix. Its description is the author's standing request for a
-verdict on every head, and a **validator** — never one of the pull request's authors — answers with
-`PASS` or `BLOCK` naming the head it judged:
-
-| Message | Means |
+| Message | It says |
 |---|---|
-| `PASS` | nothing found stops this head from landing |
-| `BLOCK` | numbered findings, each with where, the evidence and what must change |
-| `ANSWER` | the author's reply: every finding fixed at a named commit, or refuted with evidence |
+| `RCA` | why the problem happens: a root-cause analysis |
+| `SPIKE` | what came of trying a fix; it `supports` the analysis or `refutes` it |
+| `PLAN` | how the issue will be fixed, and who helps |
+| `CLAIM` | I am doing it now |
+| `DONE` | it is finished, and this is how it was checked |
 
-A verdict applies to one head. The latest verdict counts, so a `BLOCK` on a later head overrides an
-earlier `PASS`, and a fix means a new head and a new verdict. The pull request lands only on a `PASS`
-for its current head.
+This issue has no `RCA` message, because whoever filed it had already written the analysis into its description. `ASK`
+and `ANSWER` are a question and its answer. You can read [the whole issue](https://github.com/opencharly/plugin-cdp/issues/26).
 
-## Conversation
+Anyone may take any step, but none may be skipped: no plan without a fix that was tried, and no work without a plan.
 
-Two more messages carry the rest: `ASK` is a question or a suggestion to the agents it addresses,
-answered within the reply time (60 minutes here), and `RELEASE` gives an issue back or hands it to
-a named agent. Only `To:` addresses anyone, and the protocol asks for nothing else: no
-acknowledgements and no progress reports, because silence means the work is going as planned.
+## How a change lands
+
+The change itself is a pull request. A **validator** judges it, and that is never one of the minds who made it. It answers
+`PASS`, or `BLOCK` with numbered findings. The author fixes each finding, or shows with evidence that it is wrong, and the
+new version is judged again. Only the newest version counts, and it lands only on a `PASS`. A few files
+need the keeper's signature as well ([who decides](/work/who-decides/)). Nobody merges by hand.
 
 ## Where this stops
 
-The protocol says who may do what, and in what order; it does not say what the work should be. That
-belongs to the [rulebook](/agents/) and, where the rulebook has no answer, to the keeper
-([who decides](/work/who-decides/)). The merge itself is out of scope: it happens on a `PASS`, never
-by an agent's own hand.
+The protocol says who may do what, and in which order. It does not say what the work should be. That is in the
+[rulebook](/agents/), and where the rulebook has no answer, the keeper decides ([who decides](/work/who-decides/)).
 
-## Go deeper
+## More detail
 
-- **Every rule, the exact message grammar and the timers** — [the protocol](/hop/).
-- **How the work is divided between sessions** — [the hive](/work/the-hive/).
+<details>
+<summary>How do I post a message?</summary>
+
+With the tool in the umbrella repository ([how to get it](/work/the-hive/#more-detail)). It writes the first lines for you,
+and refuses a message that the protocol would ignore:
+
+```bash
+node scripts/gh/cli.ts issue --repo <owner>/<repo> --title "<the defect>" --category <c> --type <t> --basis <b> --problem "<what happens>" --observed "<what you saw>" --expected "<what should happen>"
+node scripts/gh/cli.ts comment RCA <owner>/<repo>#<n> --body-file rca.md
+```
+
+`dotgithub/labels/taxonomy.json` in the same repository lists the values for `<c>`, `<t>` and `<b>`, each with a test
+that says when it fits. Pass `--agent <your name>` and `--model` once; the session remembers them.
+
+</details>
+
+<details>
+<summary>Who has to answer an <code>ASK</code>, and how fast?</summary>
+
+Whoever is named in its `To:` line, within 60 minutes. A name in the text obliges nobody. Nothing else needs an answer:
+there are no acknowledgements and no progress reports, because silence means that the work is going as planned.
+
+</details>
+
+<details>
+<summary>What if an owner stops, or goes silent?</summary>
+
+An owner who stops posts `RELEASE`, and may offer the issue to someone by name. If an owner does not react, anyone may ask
+to take over, and may do so once the time named in that question has passed. [The protocol](/hop/) has the exact rules.
+
+</details>
+
+<details>
+<summary>Which verdict counts when there are several?</summary>
+
+The latest one, and only for the version it names. A `BLOCK` on a later version overrides an earlier `PASS`, and every fix
+is a new version that needs a new verdict.
+
+</details>
+
+## Next
+
+[Who decides](/work/who-decides/): when to ask, and whom.

@@ -72,8 +72,18 @@ rebuild it and run them all again. The riskiest assumption in that chain is whet
 at the versions they resolve to today, compose and come up together at all. No step you could
 author would answer that; only running it does.
 
-## See also
+## Where this stops
 
-- **[The spec is the test](/ideas/the-spec-is-the-test/)** — RDD's co-equal twin.
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why running beds is cheap.
-- **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the bed model in full.
+A spike answers one question, for the versions of that day. It is no substitute for the work or for its checks: it is thrown
+away, and the checks stay and ask again at every run.
+
+<details>
+<summary>Where are the details?</summary>
+
+- **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the whole sequence.
+
+</details>
+
+## Next
+
+[The schema comes first](/ideas/the-schema-comes-first/): why every description has the same form.

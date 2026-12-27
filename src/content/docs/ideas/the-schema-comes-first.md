@@ -62,8 +62,19 @@ charly migrate
 There is no migration ladder to walk and no ordering to get right — it is a single chain to the
 current schema version, and running it twice changes nothing.
 
-## See also
+## Where this stops
+
+The schema knows the form and not the sense. A valid description can still install the wrong thing. That is what
+[checks](/ideas/the-spec-is-the-test/) are for.
+
+<details>
+<summary>Where are the details?</summary>
 
 - **[The migrate command](/recipes/build/migrate/)** — the schema floor and the migration table.
 - **[Validate](/recipes/build/validate/)** — the gate's rules in detail.
-- **[Reproducible, not merely successful](/ideas/reproducible-not-merely-successful/)** — versions and pins.
+
+</details>
+
+## Next
+
+[Every find gets its dance](/ideas/every-find-gets-its-dance/): where the lists on this site come from.

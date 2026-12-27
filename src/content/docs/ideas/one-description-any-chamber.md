@@ -107,9 +107,20 @@ candies: the AI coding CLIs, the Go/Rust/Node/Python runtimes, the DevOps and co
 VS Code and Chrome, applied to a CachyOS host. Same recipe format as the small box.
 :::
 
-## See also
+## Where this stops
+
+The same description runs only where what it needs exists: packages for that operating system, a graphics card, a program
+that starts services. One description saves you from writing it twice, and not from trying it in each place.
+
+<details>
+<summary>Where are the details?</summary>
 
 - **[The words](/build/the-words/)** — candy, box, candybox, plus polymorphism and nesting.
-- **[Candy reference](/recipes/coder/sshd/)** — every defined candy, with its acceptance plan.
+- **[Candy reference](/recipes/coder/sshd/)** — every defined candy, with its checks.
 - **[Box reference](/reference/box/fedora/tutorial-shell/)** — every defined box and what it composes.
-- **[The spec is the test](/ideas/the-spec-is-the-test/)** — what those `check:` steps are.
+
+</details>
+
+## Next
+
+[The spec is the test](/ideas/the-spec-is-the-test/): how a candy says what it should do.
