@@ -7,11 +7,11 @@ import Charly from './Charly.astro';
 
 interface Props { id: string }
 const stage = stages.find((s) => s.id === Astro.props.id);
-if (!stage) throw new Error(`CombHub: no stage '${Astro.props.id}' in src/hive.mjs`);
+if (!stage) throw new Error(`StageOverview: no stage '${Astro.props.id}' in src/hive.mjs`);
 
-const cells = await Promise.all(pagesOf(stage).map(async ({ id, label }) => {
+const pages = await Promise.all(pagesOf(stage).map(async ({ id, label }) => {
   const entry = (await getEntry('docs', id)) ?? (await getEntry('docs', `${id}/index`));
-  if (!entry) throw new Error(`CombHub: stage '${stage.id}' names page '${id}', which does not exist`);
+  if (!entry) throw new Error(`StageOverview: stage '${stage.id}' names page '${id}', which does not exist`);
   return { href: `/${id}/`, title: label ?? entry.data.title, description: entry.data.description };
 }));
 const ordered = ['start', 'build', 'work'].includes(stage.id);
@@ -25,11 +25,11 @@ const List = ordered ? 'ol' : 'ul';
       <p class="oc-stage__can"><strong>Afterwards you can</strong> {stage.can}</p>
     </div>
   </div>
-  <List class="oc-cells" role="list">
-    {cells.map((cell, i) => (
-      <li><a href={cell.href}>
-        {ordered && <span class="oc-cells__n" aria-hidden="true">{i + 1}</span>}
-        <span><strong>{cell.title}</strong>{cell.description && <span class="oc-cells__d" set:text={cell.description.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')} />}</span>
+  <List class="oc-pages" role="list">
+    {pages.map((page, i) => (
+      <li><a href={page.href}>
+        {ordered && <span class="oc-pages__n" aria-hidden="true">{i + 1}</span>}
+        <span><strong>{page.title}</strong>{page.description && <span class="oc-pages__d" set:text={page.description.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')} />}</span>
       </a></li>
     ))}
   </List>
@@ -39,10 +39,10 @@ const List = ordered ? 'ol' : 'ul';
   .oc-stage__head > div { flex: 1 1 16rem; }
   .oc-stage__lead { margin: 0; font-size: var(--sl-text-lg); line-height: 1.5; }
   .oc-stage__can { margin: 0.75rem 0 0; }
-  .oc-cells { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-  .oc-cells a { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); color: var(--sl-color-text); text-decoration: none; }
-  .oc-cells a:hover { border-color: var(--oc-outline); }
-  .oc-cells strong { display: block; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
-  .oc-cells__n { font-family: var(--sl-font-mono); font-weight: 600; color: var(--sl-color-text-accent); }
-  .oc-cells__d { display: block; margin-top: 0.2rem; color: var(--sl-color-gray-3); }
+  .oc-pages { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .oc-pages a { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); color: var(--sl-color-text); text-decoration: none; }
+  .oc-pages a:hover { border-color: var(--oc-outline); }
+  .oc-pages strong { display: block; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
+  .oc-pages__n { font-family: var(--sl-font-mono); font-weight: 600; color: var(--sl-color-text-accent); }
+  .oc-pages__d { display: block; margin-top: 0.2rem; color: var(--sl-color-gray-3); }
 </style>

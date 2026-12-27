@@ -42,9 +42,8 @@ Rules for all of them:
 
 - Every command has been run with the released `charly` program and nothing else. An output is pasted, never
   invented; `…` stands for lines left out.
-- A page explains a product word when it first needs it, in GUIDANCE.md's wording, and brings in few at once.
-  *Quickstart*: box, candybox. *Your first candy*: candy, layer. *Your first plugin*: plugin, provider.
-  *Who decides*: keeper.
+- A page explains a product word where a reader first needs it, and brings in few at once. Which words the product
+  has, and which it does not use, is DESIGN.md's table of terms.
 - Removing a detail from the open part of a page means moving it into a closed section or to the page that
   owns it. Nothing gets lost.
 

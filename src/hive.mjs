@@ -1,7 +1,7 @@
 // hive.mjs — the ONE manifest of the site's structure. See STYLE.md, "The path".
 //
 // The site is one path in five stages, and a reader can stop after any of them. The menu
-// (astro.config.mjs), the label above a title (PageTitle), a stage's overview (CombHub) and the home
+// (astro.config.mjs), the label above a title (PageTitle), a stage's overview (StageOverview) and the home
 // page (Hero) all read this file. A page is named by its full path, so it can move to another stage
 // without changing its address. Plain JavaScript, because astro.config.mjs imports it before Vite runs.
 
@@ -36,7 +36,7 @@ export const stages = [
   {
     id: 'work', name: 'Work together', art: 'comb',
     can: 'share the work with others and with your agents.',
-    lead: 'How several minds work on one list of tasks without getting in each other’s way.',
+    lead: 'How several minds share the open work without getting in each other’s way.',
     pages: ['work/you-and-your-agents', 'work/the-hive', 'work/hop-in-practice', 'work/who-decides', 'work/the-objective'],
   },
   {
