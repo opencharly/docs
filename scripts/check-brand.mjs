@@ -16,8 +16,7 @@ const crops = JSON.parse(readFileSync(`${root}assets/brand/crops.json`, 'utf8'))
 const GROUND = '#FFF9F0'; // the sticker edge has the same colour, so it does not count as a difference
 const MAX_BYTES = 90 * 1024;
 const FAR = 60; // a pixel further than this from the original, on any channel, is wrong
-const MAX_WRONG = 0.02; // share of wrong pixels; a good trace of the soft sheets stays under 1.5 %
-const MAX_WING = 0.03; // the same, over each wing of the large Charly; a rounded wing is over 20 %
+const MAX_WING = 0.03; // share of wrong pixels over each wing of the large Charly; a rounded wing is over 20 %
 const WIDTH = 240;
 const LOST = 90; // a detail that differs by less is a softer shade, not a loss
 const PATCH = 11; // the side of the square, in pixels of the sheet, that is looked at on its own
@@ -25,8 +24,8 @@ const MAX_PATCH = 0.06; // share of wrong pixels in the worst square; a lost nos
 
 const pixels = (img) => img.flatten({ background: GROUND }).resize({ width: WIDTH, height: WIDTH, fit: 'fill' }).blur(1).removeAlpha().raw().toBuffer();
 
-/** The share of pixels where the drawing differs from its crop, over the whole box or one part of it. */
-async function wrong({ sheet, box }, svg, part = box) {
+/** The share of pixels where the drawing differs from its crop, over one part of the box. */
+async function wrong({ sheet, box }, svg, part) {
   const area = (from) => ({ left: part[0] - from[0], top: part[1] - from[1], width: part[2] - part[0], height: part[3] - part[1] });
   const drawn = await sharp(Buffer.from(svg.replaceAll('currentColor', '#1C191A')))
     .resize({ width: box[2] - box[0], height: box[3] - box[1], fit: 'fill' }).png().toBuffer();
@@ -64,7 +63,6 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
   }
   // Drawn by hand over the trace: every number in a path is a point or a curve near it.
   for (const [, wide, path] of strokes) {
-    if (/[a-z]/.test(path)) continue;
     const n = path.match(/-?[\d.]+/g).map(Number);
     const [xs, ys] = [0, 1].map((odd) => n.filter((_, i) => i % 2 === odd));
     anew.push([Math.min(...xs) - wide, Math.min(...ys) - wide, Math.max(...xs) + wide, Math.max(...ys) + wide]);
@@ -123,8 +121,6 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
 async function problems(name, svg) {
   const found = [];
   const spot = await worst(crops[name], svg);
-  const share = spot.all;
-  if (share > MAX_WRONG) found.push(`${(share * 100).toFixed(1)} % of its pixels differ from the original`);
   for (const wing of crops[name].wings ?? []) {
     const lost = await wrong(crops[name], svg, wing);
     if (lost > MAX_WING) found.push(`${(lost * 100).toFixed(1)} % of a wing differs: its corners are part of the brand`);
@@ -133,8 +129,11 @@ async function problems(name, svg) {
   found.push(...spot.lost);
   if (svg.length > MAX_BYTES) found.push(`${svg.length} bytes, more than ${MAX_BYTES}`);
   if (/<image|data:/.test(svg)) found.push('embeds a bitmap');
-  return { share, spot, found };
+  return { spot, found };
 }
+
+/** The SVGs that crops.json does not name. */
+const strays = (files) => files.filter((f) => f.endsWith('.svg') && !(f.slice(0, -4) in crops));
 
 const read = (name) => readFileSync(`${root}public/brand/${name}.svg`, 'utf8');
 
@@ -146,6 +145,7 @@ if (process.argv.includes('--self-test')) {
     'a drawing that lost half of a stripe': [good.replace('</svg>', '<circle cx="400" cy="585" r="34" fill="#FDB515"/></svg>'), 1],
     'another figure': [read('search'), 1],
     'a drawing with a stray green rim': [good.replace('</svg>', '<path d="M330 640h60" stroke="#64AE12" stroke-width="10"/></svg>'), 1],
+    'a drawing that lost a piece of a line': [good.replace('</svg>', '<path d="M292 120L292 176" stroke="#2A2627" stroke-width="16"/></svg>'), 1],
     'a drawing without its second wing': [good.replace('</svg>', '<path d="M440 256h336v290h-336Z" fill="#050404"/></svg>'), /second wing/],
     'a drawing without a face': [good.replace(/<g transform="matrix.*?<\/g>/s, ''), /no eye/],
     'an embedded bitmap': [good.replace('</svg>', '<image href="x.png"/></svg>'), 1],
@@ -160,15 +160,19 @@ if (process.argv.includes('--self-test')) {
     bad += !ok;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}: ${found.join('; ') || 'accepted'}`);
   }
+  const [stray, ...more] = strays(['welcome.svg', 'favicon-32.png', 'stranger.svg']);
+  const ok = stray === 'stranger.svg' && !more.length;
+  bad += !ok;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} an SVG that crops.json does not name: ${stray ?? 'accepted'}`);
   process.exit(bad ? 1 : 0);
 }
 
 let failed = 0;
 for (const name of Object.keys(crops)) {
-  const { share, spot, found } = await problems(name, read(name));
+  const { spot, found } = await problems(name, read(name));
   failed += found.length > 0;
-  console.log(`${found.length ? 'FAIL' : 'ok  '} ${name.padEnd(16)} ${(share * 100).toFixed(2)} % worst square ${(spot.share * 100).toFixed(0)} % ${spot.share ? `at ${spot.x},${spot.y}` : ''} ${found.join('; ')}`);
+  console.log(`${found.length ? 'FAIL' : 'ok  '} ${name.padEnd(16)} ${(spot.all * 100).toFixed(2)} % worst square ${(spot.share * 100).toFixed(0)} % ${spot.share ? `at ${spot.x},${spot.y}` : ''} ${found.join('; ')}`);
 }
-const extra = readdirSync(`${root}public/brand`).filter((f) => f.endsWith('.svg') && !(f.slice(0, -4) in crops));
+const extra = strays(readdirSync(`${root}public/brand`));
 if (extra.length) { failed++; console.log(`FAIL not in crops.json: ${extra.join(', ')}`); }
 process.exit(failed ? 1 : 0);

@@ -65,7 +65,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://opencharly.ai/brand/social.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'OpenCharly, the hive coding tool: Charly the bee beside the name' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: `OpenCharly – ${tagline}: Charly the bee beside the name` } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://opencharly.ai/brand/social.png' } },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },

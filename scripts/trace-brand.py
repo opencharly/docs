@@ -91,7 +91,7 @@ SMILE = [f'<path d="M72.4 95.4Q74.6 92.6 77.4 93" fill="none" stroke="#050404" s
 
 OPEN = eye((72, 81, 93, 74.8, 90.6), 1) + eye((99.8, 75.4, 117, 71.4, 85.4), 1)
 SHUT = [arc(73.4, 80.4, 91, 76.4, 3.4, 2.3), arc(100.8, 75.6, 115.4, 73.2, 3, 2.3)]
-# One face for every pose, as lists of drawings in the pixels of the pose "confident".
+# One face for every pose, as lists of drawings in pixels of the drawing they were made on (BASE).
 FACES = {
     "calm": BROWS + OPEN + NOSE + SMILE,
     "happy": BROWS + SHUT + NOSE + SMILE,

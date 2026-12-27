@@ -31,8 +31,9 @@ the order of their pages. The menu, the label above a title, each stage's overvi
 
 Rules for all of them:
 
-- Every command has been run with the released `charly` program and nothing else. An output is pasted, never
-  invented; `…` stands for lines left out.
+- Every command has been run as it stands on the page. A page about using charly needs the released program and
+  nothing else; one about working on charly says what it needs. An output is pasted, never invented; `…` stands for
+  lines left out.
 - A page explains a product word where a reader first needs it, and brings in few at once. Which words the product
   has, and which it does not use, is DESIGN.md's table of terms.
 - Removing a detail from the open part of a page means moving it into a closed section or to the page that
@@ -41,8 +42,8 @@ Rules for all of them:
 ## The voice
 
 - Short sentences, common words, no filler. Friendly, never instead of the answer.
-- The name goes with **one** line: "The hive coding tool". The word *hive* appears where it says something, and
-  not twice in one place.
+- The name goes with **one** line: "The hive coding tool". The word *hive* appears where it says something,
+  never as decoration.
 - Bee pictures in words belong on the home page, in the frame of the site and on why-pages. Lessons and
   reference use plain words. No picture renames a product word.
 
@@ -82,9 +83,10 @@ back between the shoulders. What a prop covers stays covered; no wing floats bes
 
 ## Before a change lands
 
-`npm run build`, then `node scripts/check-contrast.mjs`, `node scripts/check-brand.mjs` and
-`node scripts/check-mermaid.mjs`. Look at the changed pages at 390 and 1440 pixels, in both themes, with the
-keyboard only and at 200 % zoom. Give each changed lesson to a reader who has not seen it, and let them do it.
+`npm run build`, then `node scripts/check-structure.mjs`, `node scripts/check-contrast.mjs`,
+`node scripts/check-brand.mjs` and `node scripts/check-mermaid.mjs`. Look at the changed pages at
+390 and 1440 pixels, in both themes, with the keyboard only and at 200 % zoom. Give each changed lesson to a reader
+who has not seen it, and let them do it.
 
 Generated pages (`index.md`, the root documents, `reference/`, `recipes/`) are never edited here: their sources
 own them.

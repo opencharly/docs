@@ -43,6 +43,8 @@ Canonical files:
   not mermaid's engine.
 - `node scripts/check-contrast.mjs` and `node scripts/check-brand.mjs` — the colours of both themes against
   WCAG AA, and every drawing of Charly against its original. Both take `--self-test`.
+- `node scripts/check-structure.mjs` — after a build: the home page, the label above each title and the buttons to the
+  previous and next page follow `src/hive.mjs`. It takes `--self-test`.
 - `python3 .github/scripts/check_dependency_advisories.py` — the
   dependency-advisory gate. It audits the tree the committed lockfile resolves
   (the same tree `npm ci` installs) and FAILS on a known advisory in the

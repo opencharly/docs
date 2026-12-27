@@ -3,7 +3,8 @@
 # THIS WORKFLOW IS THE SOLE OWNER of checking, building and publishing the opencharly.ai site.
 # It builds what the repository holds, on every push to main and every pull request, and then
 #
-#   1. checks every link of the finished site (check_links.py), and
+#   1. checks every link of the finished site (check_links.py), its structure, its colours and its
+#      drawings (scripts/check-*.mjs), and
 #   2. deploys it to Cloudflare Pages.
 #
 # Half of the pages are generated from other opencharly repositories. The site records no commit
@@ -207,6 +208,30 @@ jobs:
       - name: Every mermaid fence is a diagram
         timeout-minutes: 5
         run: node scripts/check-mermaid.mjs
+
+      - name: Prove the structure check rejects a wrong page
+        timeout-minutes: 5
+        run: node scripts/check-structure.mjs --self-test
+
+      - name: The home page, the labels and the buttons follow the stages
+        timeout-minutes: 5
+        run: node scripts/check-structure.mjs
+
+      - name: Prove the contrast check rejects a pale colour
+        timeout-minutes: 5
+        run: node scripts/check-contrast.mjs --self-test
+
+      - name: The colours of both themes are readable
+        timeout-minutes: 5
+        run: node scripts/check-contrast.mjs
+
+      - name: Prove the brand check rejects a wrong drawing
+        timeout-minutes: 5
+        run: node scripts/check-brand.mjs --self-test
+
+      - name: Every drawing of Charly matches its original
+        timeout-minutes: 5
+        run: node scripts/check-brand.mjs
 
       - name: Verify the build produced a site
         timeout-minutes: 5
