@@ -12,7 +12,7 @@ The site is one path in five stages. A reader can stop after any stage and has s
 |---|---|
 | **Start** | build a box, step inside and prove that it works |
 | **Build** | make a box of their own |
-| **Work together** | share the work with others and with agents |
+| **Work together** | share the work with their hive |
 | **Why** | explain to someone else why charly works this way |
 | **Look up** | find any detail |
 
