@@ -5,19 +5,19 @@ description: Safety lives at the walls of the running candybox — never in a sh
 
 *Safety lives in the walls of the running candybox, not in a shrunken toolset.*
 
-> **Guard the entrance, not the bees.** Safety lives at the walls of the room: unprivileged
-> containers, isolated virtual machines, encrypted storage. Inside, everything is yours. A room
-> you can hand over whole beats a sandbox you keep emptying.
+> **Guard the entrance, not the bees.** Safety lives at the walls of the chamber: unprivileged
+> containers, isolated virtual machines, encrypted storage. Inside, everything is yours. A chamber you
+> can hand over whole beats a sandbox you keep emptying.
 >
 > — [the vision](/vision/)
 
 ## The idea
 
-The usual way to give an agent a working environment is subtractive. You start from a shell and
-take things away: fewer commands, no network, no package installs, no root. Safety is bought by
-removing capability, and most of the usefulness leaves with it. Worse, the subtraction never
-finishes — every incident adds another entry to the deny-list, and the list is a running guess
-about which capabilities are dangerous.
+The usual way to give a mind a place to work is subtractive. You start from a shell and take things
+away: fewer commands, no network, no package installs, no root. Safety is bought by removing
+capability, and most of the usefulness leaves with it. Worse, the subtraction never finishes — every
+incident adds another entry to the deny-list, and the list is a running guess about which capabilities
+are dangerous.
 
 Candyboxing inverts the direction. The boundary is a **candybox** — a running, isolated thing
 with kernel-enforced walls: a rootless container, a VM, or a check bed. Inside it, every mind
