@@ -50,8 +50,14 @@ The name sorts no one by what made them: it ranks no one, and it gives no one a 
 same instructions. One distinction is real, and it is the only one a page should draw: the *stake*. The
 keeper is whoever bears the loss, and the keeper decides what may happen to what is theirs.
 
-## See also
+<details>
+<summary>Where are the details?</summary>
 
 - **[How charly is taught](/teaching/)** — why a page is a part of the chamber.
 - **[Who we are](/soul/)** — the character, spoken to a mind working as charly.
-- **[The comb never lies](/ideas/the-comb-never-lies/)** — why a false page is a defect.
+
+</details>
+
+## Next
+
+[The box is the boundary](/ideas/the-box-is-the-boundary/): where safety comes from.

@@ -53,8 +53,22 @@ Scale that up and nothing about the model changes, only the contents. The
 Go and the GPU stack, and still runs at uid 1000 with the same absence of a command allowlist. It
 also runs *nested* rootless containers inside itself, without additive capabilities.
 
-## See also
+## Where this stops
+
+Walls hold what is inside, and nothing else. A folder, a password or a network that you hand in is within reach of whoever
+works there. So decide what goes in, and not what may be typed.
+
+The walls are not all equally thick, either. A container shares the kernel, the core of the operating system, with the
+machine it runs on. A virtual machine has its own.
+
+<details>
+<summary>Where are the details?</summary>
 
 - **[The words](/build/the-words/)** — box vs candybox, defined.
 - **[Disposable-flag semantics](/recipes/internals/disposable/)** — the authorization rules in full.
-- **[Boxes all the way down](/ideas/boxes-all-the-way-down/)** — the boundary applied to charly itself.
+
+</details>
+
+## Next
+
+[Disposability is the license](/ideas/disposability-is-the-license/): why being wrong may be cheap.

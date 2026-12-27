@@ -65,8 +65,19 @@ charly --repo opencharly/distro-fedora check run check-tutorial-shell
 If the documented example ever stops building or stops composing, that bed fails. A reader is not
 the failure detector.
 
-## See also
+## Where this stops
 
-- **[Every find gets its dance](/ideas/every-find-gets-its-dance/)** — what generation covers.
+The comparison finds a page that differs from its source. It cannot find a false sentence on a page written by hand, like this
+one. Only a reader can. If you find one, [tell us](https://github.com/opencharly/docs/issues): a false page is a defect, and it
+gets fixed.
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[The docs command](/recipes/build/docs/)** — the generator itself.
-- **[Prove the risky thing first](/ideas/prove-the-risky-thing-first/)** — where "the bed wins" comes from.
+
+</details>
+
+## Next
+
+[Boxes all the way down](/ideas/boxes-all-the-way-down/): charly inside its own box.

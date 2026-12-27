@@ -54,16 +54,18 @@ sandbox the agent and `charly` run in, the prompt, the plateau count and the wat
 bed's own `plan:` is the scored content. `charly check run` then runs the loop instead of a single
 pass.
 
-## Where next
+## Where this stops
 
-That is the twelve. From here:
+The inner charly lives behind the walls of the outer box. It can use only what the outer box was given: without access to the
+machine's virtualization, for example, it starts containers and no virtual machines.
 
-- **[The vision](/vision/)** — the tenets in their original form, plus where this is heading.
-- **[Quickstart](/start/quickstart/)** — if you have been reading rather than running.
-- **[Recipes](/recipes/)** — the catalog, now that the vocabulary means something.
+<details>
+<summary>Where are the details?</summary>
 
-## See also
-
-- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — where the tour started.
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why nesting is safe to iterate in.
 - **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the `iterate:` harness.
+
+</details>
+
+## Next
+
+[The vision](/vision/): the ideas on one page, and where the hive is going.
