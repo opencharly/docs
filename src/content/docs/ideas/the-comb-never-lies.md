@@ -5,13 +5,13 @@ description: Documentation speaks in the present tense, and a running system alw
 
 *The written record is kept in the present tense; when the running system and a page disagree, the system wins.*
 
-> **The comb never lies.** A lesson is worth nothing until it is written down, and written down
-> true. Everything the hive writes speaks in the present tense: the moment a room contradicts a
-> page, the page is wrong, and it is corrected everywhere the claim appears. Bees stop dancing for
-> flowers that have dried up. What *happened* belongs in the record each change leaves behind (its
-> description, kept in the project's history), never on the page, and anything a mind remembers is
-> a claim like any other: checked before it is trusted. Kept this way the comb never gets stale,
-> and everyone starts from everything learned before them.
+> **The comb never lies.** A lesson is worth nothing until it is written down, and written down true.
+> Everything the hive writes speaks in the present tense: the moment a chamber contradicts a page, the
+> page is wrong, and it is corrected everywhere the claim appears. Bees stop dancing for flowers that
+> have dried up. What *happened* belongs in the record each change leaves behind (its description,
+> kept in the project's history), never on the page, and anything a mind remembers is a claim like any
+> other: checked before it is trusted. Kept this way the comb never gets stale, and everyone starts
+> from everything learned before them.
 >
 > — [the vision](/vision/)
 

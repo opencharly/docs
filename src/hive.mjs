@@ -35,9 +35,9 @@ export const stages = [
   },
   {
     id: 'work', name: 'Work together', art: 'comb',
-    can: 'share the work with others and with your agents.',
+    can: 'share the work with your hive.',
     lead: 'How several minds work on one list of tasks without getting in each other’s way.',
-    pages: ['work/you-and-your-agents', 'work/the-hive', 'work/hop-in-practice', 'work/who-decides', 'work/the-objective'],
+    pages: ['work/one-entrance-for-everyone', 'work/the-hive', 'work/hop-in-practice', 'work/who-decides', 'work/the-objective'],
   },
   {
     id: 'ideas', name: 'Why', art: 'idea',
@@ -45,7 +45,7 @@ export const stages = [
     lead: 'The reasons. None of these pages is needed to use charly. Read them in any order.',
     pages: [
       'ideas/what-charly-means', 'ideas/the-box-is-the-boundary', 'ideas/disposability-is-the-license',
-      'ideas/rebuild-beats-patch', 'ideas/reproducible-not-merely-successful', 'ideas/one-description-any-room',
+      'ideas/rebuild-beats-patch', 'ideas/reproducible-not-merely-successful', 'ideas/one-description-any-chamber',
       'ideas/the-spec-is-the-test', 'ideas/prove-the-risky-thing-first', 'ideas/the-schema-comes-first',
       'ideas/every-find-gets-its-dance', 'ideas/the-comb-never-lies', 'ideas/boxes-all-the-way-down',
       { page: 'vision', label: 'The vision' }, { page: 'soul', label: 'Who we are' },

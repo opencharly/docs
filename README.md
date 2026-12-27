@@ -23,7 +23,7 @@ The site has two halves, and they are maintained very differently.
 ```
 src/content/docs/start/    install, quickstart, look up
 src/content/docs/build/    your own candy, virtual machines, Kubernetes, plugins, the words
-src/content/docs/work/     agents, the hive, who decides, the CLI, troubleshooting
+src/content/docs/work/     the shared tools, the hive, who decides, the CLI, troubleshooting
 src/content/docs/ideas/    why charly works this way
 ```
 

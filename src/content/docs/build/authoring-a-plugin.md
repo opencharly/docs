@@ -5,9 +5,9 @@ description: Every capability charly has is a plugin candy — including ones th
 
 *Every capability charly has is a plugin — and you can build your own.*
 
-> **A small core.** The heart of the tool only reads descriptions, puts rooms together and hands
-> each job to the right plugin, and nothing else. Every other capability is a plugin, an add-on
-> anyone can write, so the hive grows without the core growing.
+> **A small core.** The heart of the tool only reads descriptions, puts chambers together and hands
+> each job to the right plugin, and nothing else. Every other capability is a plugin, an add-on anyone
+> can write, so the hive grows without the core growing.
 >
 > — [the vision: where the hive is going](/vision/)
 

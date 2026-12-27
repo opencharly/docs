@@ -5,18 +5,18 @@ description: When a fresh box costs what a patch costs, patching the wrong desig
 
 *When charly can rebuild a box for the price of a patch, a wrong design starts over.*
 
-> **Free to build new comb.** When a room itself is wrong — the wrong candies, a missing one,
-> pieces that will not fit — the mind builds a fresh room instead of making do. A room is only a
-> description, so building the right one from scratch costs no more than patching the wrong one,
-> and a clean rebuild always beats a workaround.
+> **Free to build new comb.** When a chamber itself is wrong — the wrong candies, a missing one,
+> pieces that will not fit — the mind builds a fresh chamber instead of making do. A chamber is only a
+> description, so building the right one from scratch costs no more than patching the wrong one, and a
+> clean rebuild always beats a workaround.
 >
 > — [the vision](/vision/)
 
 ## The idea
 
-Most workaround culture is an economic response to a real constraint. When rebuilding an
-environment costs an afternoon, patching around a flaw is genuinely the rational choice — and the
-patches accumulate into the thing everyone is afraid to touch.
+Most workaround culture is an economic response to a real constraint. When rebuilding the place you
+work in costs an afternoon, patching around a flaw is genuinely the rational choice — and the patches
+accumulate into the thing everyone is afraid to touch.
 
 Change the cost and the calculus inverts. A box here is a declarative candy list, and a candybox
 is disposable by construction, so building the *right* box costs roughly what patching the wrong
@@ -62,4 +62,4 @@ even the quick fix arrives documented and verifiable. That is
 
 - **[Disposability is the license](/ideas/disposability-is-the-license/)** — why the rebuild is cheap.
 - **[Authoring a candy](/build/authoring-a-candy/)** — the scaffold-to-composed walkthrough.
-- **[One description, any room](/ideas/one-description-any-room/)** — what you are editing.
+- **[One description, any chamber](/ideas/one-description-any-chamber/)** — what you are editing.
