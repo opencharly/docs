@@ -770,7 +770,8 @@ def walk_(t):
     for s, o in (('L', .5), ('R', 0)): u = np.cos(2*np.pi*(t+o)); arm_pose(P, s, (.10, -.92, .30+.25*u), (-1, .1, 0), .55, wrist=(.60, .60-.01*u, .02+.17*u), pole=(1, .0, -1))
     return P
 TWOS = 12                                      # drawings per second: classic animation on twos, every drawing held
-CLIPS = [('idle', idle, 4, 48)]+[(n, fn, round(d*TWOS)/TWOS, round(d*TWOS)) for n, (fn, d, w) in sorted(POSE.items())]+[('rest', lambda t: {'blink': 0}, 1, 1)]
+def rest(t): return {'blink': 0, 'ForearmL': eu(y=-10), 'ForearmR': eu(y=10)}      # arms out, elbows a little bent: IK cannot bend a straight arm
+CLIPS = [('idle', idle, 4, 48)]+[(n, fn, round(d*TWOS)/TWOS, round(d*TWOS)) for n, (fn, d, w) in sorted(POSE.items())]+[('rest', rest, 1, 1)]
 
 # ---------- glTF writer ----------
 def main(OUT):

@@ -9,6 +9,7 @@ pair of parts: hands, forearms, feet, legs, wings, antennae, head, body, props a
 space only at the joint where they are attached: a wing by its root, a limb by its first bone. Exit code 1 on a
 finding."""
 import importlib.util, sys
+sys.dont_write_bytecode = True
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import distance_transform_edt, map_coordinates

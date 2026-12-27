@@ -8,6 +8,7 @@ It imports the rig, adds IK handles for hands and feet, and moves the props to a
 Root has a property IK: 0 plays the animations, 1 gives the hands and feet to the handles. The check compares every
 joint with the generator, on several drawings of every animation. Exit code 1 if one is elsewhere."""
 import importlib.util, math, sys
+sys.dont_write_bytecode = True
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -47,7 +48,6 @@ for k, (a, b, c, _) in CH.items():
         err(x)
 pb['Root']['IK'] = 0.; arm.update_tag()
 if arm.animation_data:
-    for t in arm.animation_data.nla_tracks: t.mute = False
     arm.animation_data.action = act
     arm.animation_data.action_slot = next(x for x in bpy.data.actions['idle'].slots if x.target_id_type in ('OBJECT', 'UNSPECIFIED'))
 pc = arm.data.collections.new('Props'); [pc.assign(arm.data.bones[n.name]) for n in pb if n.name[:4] == 'Prop']; pc.is_visible = False
@@ -56,6 +56,7 @@ for o in [o for o in bpy.data.objects if o.type == 'MESH' and 'Prop'+o.name in p
     for c_ in list(o.users_collection): c_.objects.unlink(o)
     pm.objects.link(o)
 col = arm.data.collections.new('IK handles'); [col.assign(arm.data.bones[n.name]) for n in pb if n.name[:3] == 'IK_' or n.name[:5] == 'Pole_']
+next(o for o in bpy.data.objects if o.type == 'MESH' and o.data.shape_keys).name = 'CharlyFace'
 bpy.ops.object.mode_set(mode='OBJECT'); arm.show_in_front = True; arm.data.display_type = 'OCTAHEDRAL'
 for scr in bpy.data.screens:
     for ar in scr.areas:
@@ -68,7 +69,7 @@ bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
 
 # --- check: the clips in Blender against the generator's own joints
 spec = importlib.util.spec_from_file_location('build', Path(__file__).with_name('build-charly-3d.py')); build = importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
-ad = arm.animation_data; [setattr(t, 'mute', True) for t in ad.nla_tracks]; worst = (0., ''); n = 0
+ad = arm.animation_data; worst = (0., ''); n = 0
 for name, fn, dur, keys in build.CLIPS:
     act = bpy.data.actions[name]; ad.action = act; ad.action_slot = next(x for x in act.slots if x.target_id_type == 'OBJECT')
     for k in {0, keys//3, 2*keys//3}:
