@@ -4,7 +4,8 @@
 // the headings of the closed README; it loads two pictures at once and the others when they are needed. The label
 // above a title names the page's stage, with its number where the stage is numbered; an overview has no label and
 // lists its pages, numbered where the stage is. A button to a stage's overview has the stage's name. In the menu
-// every stage is a group with its overview and its pages, and only the first one is open.
+// every stage is a group with its overview and its pages, and only the first one is open. The old address of a
+// page that moved leads to a page that exists.
 //
 //   node scripts/check-structure.mjs              check the built site
 //   node scripts/check-structure.mjs --self-test  prove the check can fail
@@ -72,6 +73,12 @@ function problems(id, html) {
     found.push(...same('the pictures it loads at once are', eager, ['/brand/head.svg', '/brand/hero.svg']), ...menuProblems(html));
     return found;
   }
+  const moved = html.match(/<meta http-equiv="refresh" content="0;url=\/([^"]*?)\/"/);
+  if (moved) {
+    if (expected.has(id)) found.push('is a redirect, and a stage lists it as a page');
+    if (!ids.includes(moved[1])) found.push(`leads to /${moved[1]}/, which is not built`);
+    return found;
+  }
   if (own) found.push('shows the home page');
   if (readme) found.push('folds its text away');
   if (id === '404') return found;
@@ -92,6 +99,7 @@ if (process.argv.includes('--self-test')) {
   const label = /<p class="oc-place.*?<\/p>/s;
   const [first] = pagesOf(stages[0]);
   const loose = stages.find((s) => !s.numbered);
+  const redirect = (to) => `<meta http-equiv="refresh" content="0;url=/${to}/">`;
   const cases = {
     'another home page': swap('', 'class="oc-home', 'class="hero'),
     'a home page without the tagline': swap('', new RegExp(tagline, 'g'), ''),
@@ -114,6 +122,8 @@ if (process.argv.includes('--self-test')) {
     'a lesson without its number': swap(first.id, /<span[^>]*> · 1 of \d+<\/span>/, ''),
     'a label that leads elsewhere': swap(first.id, /(<p class="oc-place[^>]*><a href=")[^"]*/, '$1/'),
     'a skill with a number': swap('recipes', /(<p class="oc-place.*?<\/a>)/s, '$1 · undefined of 9'),
+    'a redirect to a page that is not there': ['old', redirect('nowhere')],
+    'a lesson that is only a redirect': [first.id, redirect(lookUp.id)],
     'a button that says Overview': swap(first.id, /(rel="prev".*?<span class="link-title[^>]*>)[^<]*/s, '$1Overview'),
   };
   let bad = 0;

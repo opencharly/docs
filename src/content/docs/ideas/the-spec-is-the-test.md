@@ -5,9 +5,9 @@ description: What a candy should do is written as a runnable acceptance plan, ba
 
 *Every candy brings its own acceptance plan, and charly runs it against the live deployment.*
 
-> **Taste the honey.** What a good room is gets written down as a runnable acceptance plan, not
-> left to opinion. Checks a machine can run prove what is measurable; for "is it actually right?",
-> a curious mind tastes the live room against the plan and judges.
+> **Taste the honey.** What a good chamber is gets written down as a runnable acceptance plan, not
+> left to opinion. Checks a machine can run prove what is measurable; for "is it actually right?", a
+> curious mind tastes the live chamber against the plan and judges.
 >
 > — [the vision](/vision/)
 

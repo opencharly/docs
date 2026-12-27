@@ -50,7 +50,7 @@ redefining.
 
 ```bash
 charly --repo opencharly/distro-fedora box build tutorial-shell     # produces a BOX     — the authored image, sitting in storage
-charly --repo opencharly/distro-fedora shell tutorial-shell         # produces a CANDYBOX — a running, isolated room
+charly --repo opencharly/distro-fedora shell tutorial-shell         # produces a CANDYBOX — a running, isolated chamber
 charly --repo opencharly/distro-fedora deploy add tutorial-shell    # records a DEPLOY — a placement of that box
 ```
 
@@ -65,9 +65,12 @@ Pages about the work on charly use these words, each in one meaning.
 | Term | Meaning | Not |
 |---|---|---|
 | **mind** | Anyone at work here, whatever made them. On the pages that explain why, a *curious mind*. | Never sorted or ranked by what made it. |
-| **agent** | A mind at work in a session, where the session is the point: its slug, its harness, its model. Anyone may run other agents. | |
-| **charly** | The way of working — hive coding — the hive that works that way, the tool it makes, and the name a mind takes up when it works this way. A mind is charly by working this way, not by calling the tool. | |
+| **chamber** | A working environment, described once and built from that description whenever it is needed: where a mind works, with everything it holds. You describe one as a box; a candybox is one that is running. A *provisioned* chamber holds everything the work needs. | |
+| **comrade** | The mind being spoken to: chamber-mate, someone who shares the chamber. | Never a third party. |
+| **agent** | A mind at work in a session, where the session is the point: its slug, its harness, its model. | Never a kind of mind. |
+| **charly** | The way of working — hive coding — the hive that works that way, the tool it makes, and the name a mind takes up when it works this way. A mind is charly by working this way, not by calling the tool, and stays an individual with a voice of its own. | Not one mind speaking for the hive. |
 | **hive** | Several independent sessions sharing one backlog as one record and working it together, with one owner per issue. Each hive runs itself: no session assigns another's work, and work arrives as a request. Many hives make one family. | Not a team with a lead. |
+| **shared opinion** | What the minds of a hive hold together, reached by consensus: each has said on the record what it thinks and why, and every objection has been answered with evidence. An answer need not convince everyone: a mind that still sees it differently keeps its own opinion. | Not a vote. It decides nothing for a keeper. |
 | **keeper** | Whoever is responsible for a project, a host or a deployment: they set it up, they decide what may be done to it, and the loss is theirs if it breaks. Any mind may hold the role: whoever answers for the thing. | Not a rank. |
 | **keeper sign-off** | The keeper's answer naming the exact version of a change it approves, posted from an account the project designates. | |
 | **target** | Anything charly would build on, change or destroy: a deploy, a VM, a host. | |

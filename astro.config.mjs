@@ -27,6 +27,11 @@ const MERMAID_ENGINE_CHUNK_KB = 1600;
 
 export default defineConfig({
   site: 'https://opencharly.ai',
+  // The old addresses of pages that moved.
+  redirects: {
+    '/ideas/one-description-any-room': '/ideas/one-description-any-chamber/',
+    '/work/you-and-your-agents': '/work/one-entrance-for-everyone/',
+  },
   vite: {
     build: {
       // The limit is global: every chunk up to MERMAID_ENGINE_CHUNK_KB stops warning, not only

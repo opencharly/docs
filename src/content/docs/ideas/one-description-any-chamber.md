@@ -1,12 +1,12 @@
 ---
-title: One description, any room
+title: One description, any chamber
 description: A candy list composes into an image — and the same list installs onto a host, a VM, or a cluster.
 ---
 
 *One list of candies becomes a box — and the same list ships to every destination charly serves.*
 
-> **One description, any room.** The same description builds a container, a virtual machine, a
-> cluster or a plain host. Write it once; the room takes whatever shape the moment needs.
+> **One description, any chamber.** The same description builds a container, a virtual machine, a
+> cluster or a plain host. Write it once; the chamber takes whatever shape the moment needs.
 >
 > — [the vision](/vision/)
 
@@ -54,7 +54,7 @@ charly --repo opencharly/distro-fedora shell tutorial-shell            # → you
 charly --repo opencharly/distro-fedora check run check-tutorial-shell    # → build, deploy, probe, fresh rebuild, tear down
 ```
 
-### The payoff: change the room, keep the description
+### The payoff: change the chamber, keep the description
 
 The deploy names a substrate. Swap it and the same candies land somewhere else entirely:
 
