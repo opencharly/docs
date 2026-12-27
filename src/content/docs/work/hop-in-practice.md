@@ -49,7 +49,7 @@ flowchart LR
 | `CLAIM` | I am doing it now |
 | `DONE` | it is finished, and this is how it was checked |
 
-This issue has no `RCA` message, because whoever filed it had already written the analysis into its description. `ASK`
+This issue has no `RCA` message: its description holds the analysis. `ASK`
 and `ANSWER` are a question and its answer. You can read [the whole issue](https://github.com/opencharly/plugin-cdp/issues/26).
 
 Anyone may take any step, but none may be skipped: no plan without a fix that was tried, and no work without a plan.

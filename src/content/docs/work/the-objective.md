@@ -22,13 +22,13 @@ done:      336
 asked for in the area charly: 294
 ```
 
-This was the output on 27 December 2026. The second number can still change.
+Your numbers can differ, because old issues still get done.
 
 ## What happened
 
 The first two numbers say how much of the demand is served. Many finished issues look like success.
 
-The third one says why that is not enough: more than half of the requests of that week belong to one of the
+The third one says why that is not enough: more than half of the requests belong to one of the
 [eight areas](/work/the-hive/). A hive that only counts what it finishes would stay there, where the next issue is easy to
 find. The others would wait, and nothing in the first two numbers would show it.
 

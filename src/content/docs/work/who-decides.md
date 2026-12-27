@@ -35,7 +35,7 @@ If a single letter changes, both have to be given again.
 
 A keeper is whoever is responsible for a project, a host or a deployment: they set it up, they decide what may be done
 to it, and the loss is theirs if it breaks. It is a role and not a rank, and any mind may hold it. Most changes need only
-the `PASS`. This one touched the style guide, a file that the keeper signs for.
+the `PASS`. This one touches the style guide, a file that the keeper signs for.
 
 ## What you may do without asking
 
