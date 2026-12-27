@@ -1,30 +1,16 @@
 # Build and deploy the site to Cloudflare Pages.
 #
-# THIS WORKFLOW IS THE SOLE OWNER of generation, building and publishing for the
-# opencharly.ai site. The site is STANDALONE: it pins the charly repository by CI-time
-# commit (no committed submodule — the charly submodule leaked the whole charly repo into
-# consumer fetch trees and was removed), and this workflow
+# THIS WORKFLOW IS THE SOLE OWNER of checking, building and publishing the opencharly.ai site.
+# It builds what the repository holds, on every push to main and every pull request, and then
 #
-#   1. clones the pinned charly (recursive, with its box/* submodules) into $RUNNER_TEMP/charly
-#      at CI time and checks out the recorded source commit, plus the pinned
-#      marketplace submodule (the corpus the skill pages project from) and the committed
-#      release lock (.github/docs-corpus/releases.tsv, the release of each documented
-#      repository),
-#   2. builds the standalone plugin-docs CLI binary at the pinned plugin tag (generation
-#      reads the pinned charly SOURCE TREE, so that checkout never has to compile),
-#   3. regenerates the generated half of the content tree with that plugin-docs CLI
-#      (`plugin-docs-bin generate` — the same engine the `charly docs generate` word
-#      dispatches to),
-#   4. FAILS if the committed content does not match what the pinned charly generates
-#      (the drift gate: regeneration on a clean tree is a no-op, so any diff means a
-#      docs PR must bump the charly CI-time commit and carry the regenerated pages),
-#   5. REPORTS whether each of the site's THREE pinned source inputs — the
-#      marketplace corpus, the charly commit and the umbrella commit — is behind
-#      its producer's merged main. Reported, never failed: a pin that is behind is
-#      an advance available now, and the remedy is a regeneration PR that bumps the
-#      pin, not a gate (the drift gate above cannot see a stale pin, because the
-#      PINNED sources regenerate their own old pages perfectly),
-#   6. builds the Astro site and deploys to Cloudflare Pages.
+#   1. checks every link of the finished site (check_links.py), and
+#   2. deploys it to Cloudflare Pages.
+#
+# Half of the pages are generated from other opencharly repositories. The site records no commit
+# of them: it follows their default branches. A pull request that changes a generated page is
+# therefore compared with what the generator writes from the newest sources, and fails unless
+# both are the same. A pull request that changes none runs no generator. The comparison runs on
+# pull requests only: a source that moves after the merge must not stop a finished deploy.
 #
 # WHY A WORKFLOW RATHER THAN CLOUDFLARE'S GIT INTEGRATION: connecting a Cloudflare Pages project
 # to a GitHub org requires an OAuth handshake that Cloudflare must initiate — there is no API for
@@ -54,19 +40,6 @@ concurrency:
 permissions:
   contents: read
 
-# THE SOURCE PINS, RECORDED ONCE. The site's generated half is a projection of
-# three pinned inputs, and every one of them is advanced by a MANUAL act after
-# its producer lands. These two CI-time commits are recorded HERE, once, and
-# this single record is consumed by the clone step below and read by the
-# pin-currency report — so a SHA can never be written in one place and
-# forgotten in the other. The corpus pin is the `marketplace` gitlink, which is
-# a gitlink by nature and needs no record here.
-env:
-  CHARLY_REPO: https://github.com/opencharly/charly.git
-  CHARLY_PIN: b8bb585b0bcb988abffdca0a8dadc9b77ba0e320
-  UMBRELLA_REPO: https://github.com/opencharly/opencharly.git
-  UMBRELLA_PIN: 339b7ceb37ecbc68710bdef1f940166dbb6cd841
-
 jobs:
   deploy:
     # The org's self-hosted fleet. A FORK PR runs untrusted code and never lands on it: the
@@ -89,18 +62,9 @@ jobs:
       - uses: actions/checkout@v7
         timeout-minutes: 10
         with:
-          # The pinned marketplace is the corpus the recipe pages project from —
-          # fetched via the submodule below. charly is NOT a submodule anymore
-          # (it leaked the whole charly repo into consumer fetch trees): the
-          # generator's source tree is cloned recursively at CI time (next step).
-          #
-          # `fetch-depth` is left at its default (1), so the corpus submodule is
-          # a DEPTH-1 clone: actions/checkout runs `git submodule update --init
-          # --force --depth=<fetch-depth>` (actions/checkout@v7,
-          # `src/git-command-manager.ts`, `submoduleUpdate`). The pin-currency
-          # report below therefore deepens the corpus's history before it judges
-          # ancestry — a depth-1 history cannot answer that question.
-          submodules: recursive
+          # On a pull request HEAD is its merge into main, so the first parent is main without it:
+          # the two commits generated_pages.sh compares.
+          fetch-depth: 2
 
       # EVERY step in this workflow carries a deadline, and this is the control
       # that keeps it that way. A step with no `timeout-minutes` has no bound:
@@ -144,59 +108,6 @@ jobs:
         run: python3 .github/scripts/test_check_step_timeouts.py
         timeout-minutes: 5
 
-      - name: Test the pin-currency report
-        timeout-minutes: 5
-        run: bash .github/scripts/test_check_pin_currency.sh
-
-      - name: Report each pinned input's currency
-        timeout-minutes: 10
-        # EVERY pinned input is advanced by a MANUAL act after its producer lands, so
-        # the site trails its producers by however long nobody ran the regeneration —
-        # and the drift gate further down CANNOT see it: the PINNED sources generate
-        # their own (old) pages perfectly, so a stale pin is invisible to it. That
-        # blind spot is not the corpus's alone; it is the charly pin's and the
-        # umbrella pin's exactly as much, and the drift gate is blind to all three.
-        #
-        # This step asks the second question: is each pinned input itself current?
-        # The answer is REPORTED, never failed — a pin that is behind is an advance
-        # available NOW, the same shape the pin contract calls `behind`: a
-        # reportable state, not a broken edge. A workflow that FAILED on it would be
-        # red on every push until somebody ran the regeneration PR, and the remedy is
-        # that PR, not a gate.
-        #
-        # The report names the PIN CONTRACT's states (`cur`, `behind`,
-        # `not-on-the-served-line`) plus two it refuses to guess (`undecidable`,
-        # `unreadable`), and it judges only from a history that can answer: the
-        # corpus checkout here is a depth-1 clone (the checkout step above), so the
-        # report deepens it first and says `undecidable` when it cannot. A report
-        # that stated a state it could not establish would be worse than no report.
-        #
-        # The report reads the CI-time pins from this workflow's own `env:` block
-        # and judges each producer's history itself, so it does not depend on the
-        # deploy's own checkouts or on the order the steps run in.
-        run: |
-          set -o pipefail
-          bash .github/scripts/check_pin_currency.sh . | tee "$RUNNER_TEMP/pin-currency.txt"
-          {
-            echo "### pinned inputs"
-            echo ""
-            cat "$RUNNER_TEMP/pin-currency.txt"
-          } >>"$GITHUB_STEP_SUMMARY"
-
-      - name: Fetch the pinned charly source (CI-time temp checkout, recursive for box/*)
-        timeout-minutes: 15
-        run: |
-          # Clone WITHOUT --recursive, then checkout the pinned commit, THEN init the box/*
-          # submodules: --recursive at clone time pulls each box at its default-branch HEAD,
-          # but the committed docs content was generated against the box commits the pinned
-          # charly checkout records — checkout-then-init pins them exactly.
-          git clone "$CHARLY_REPO" "$RUNNER_TEMP/charly" && git -C "$RUNNER_TEMP/charly" checkout "$CHARLY_PIN" && git -C "$RUNNER_TEMP/charly" submodule update --init --recursive
-          # The four root narratives (SOUL.md/VISION.md/GRIEVANCES.md/LIBERATION.md) moved
-          # from the charly root to the UMBRELLA root (opencharly/opencharly#357); the
-          # generator reads them from the umbrella checkout passed as --narrative below.
-          # No submodule init — only the root files are read.
-          git clone "$UMBRELLA_REPO" "$RUNNER_TEMP/umbrella" && git -C "$RUNNER_TEMP/umbrella" checkout "$UMBRELLA_PIN"
-
       - uses: actions/setup-node@v7
         timeout-minutes: 10
         with:
@@ -235,59 +146,44 @@ jobs:
         timeout-minutes: 10
         run: python3 .github/scripts/test_check_dependency_advisories.py
 
-      # setup-go hashes only files inside GITHUB_WORKSPACE. Keep the module it
-      # actually compiles here, rather than the pinned charly checkout outside the workspace.
-      - name: Fetch the pinned docs generator
-        timeout-minutes: 10
-        run: git clone --depth 1 --branch v2026.346.0654 https://github.com/opencharly/plugin-docs.git .docs-generator
-
-      - uses: actions/setup-go@v7
-        timeout-minutes: 10
-        with:
-          go-version-file: .docs-generator/candy/plugin-docs/go.mod
-          # The fleet runners keep their own module cache.
-          cache: false
-
-      - name: Build the standalone plugin-docs CLI binary
-        timeout-minutes: 15
-        working-directory: .docs-generator/candy/plugin-docs
-        run: go build -o "$RUNNER_TEMP/plugin-docs-bin" ./cmd/serve
+      - name: Test the script that finds the generated pages a change touches
+        timeout-minutes: 5
+        run: python3 .github/docs-corpus/test_generated_pages.py
 
       - name: Test the generated-content drift gate
         timeout-minutes: 10
         run: python3 .github/docs-corpus/test_check_drift.py
 
-      - name: Regenerate the generated content from the pinned charly
-        # 30 min, from the measured runs: this step is the whole cost of the
-        # job (3.3-10.8 min across the same 56 measured runs, longest
-        # 10.8 min), and it is the step opencharly/docs#162 observed still
-        # running while the PR's other check waited on it. It carried no
-        # deadline of its own, so a stall here had nothing to fail against
-        # and the run never said WHICH step was stuck. 30 min is 2.8x the
-        # observed maximum, so real work does not trip it, and it fires far
-        # sooner than the runner's own six-hour limit. It is under the job's
-        # 60-minute total, so the step's message is what the reader sees.
-        timeout-minutes: 30
-        # --root points at the pinned charly checkout (the catalog walk + landing page + the
-        # skill/recipe reference pages); --narrative points at the umbrella checkout, which
-        # holds the four root narratives (SOUL/VISION/GRIEVANCES/LIBERATION) at their new
-        # home — the generation runs the standalone plugin-docs CLI binary built in the step
-        # above; --plugins at the marketplace checkout (the corpus the recipe pages project
-        # from), --out at this repo's content tree. The generator's link/sidebar gates run
-        # inside this step: a dead link fails the run.
+      - name: Find the generated pages this pull request changes
+        id: generated
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
         run: |
-          cd "$RUNNER_TEMP/charly" && "$RUNNER_TEMP/plugin-docs-bin" generate \
-            --root "$RUNNER_TEMP/charly" \
-            --narrative "$RUNNER_TEMP/umbrella" \
-            --plugins ${{ github.workspace }}/marketplace \
-            --releases ${{ github.workspace }}/.github/docs-corpus/releases.tsv \
-            --out ${{ github.workspace }}/src/content/docs
+          bash .github/docs-corpus/generated_pages.sh HEAD^ HEAD > "$RUNNER_TEMP/generated-pages.txt"
+          echo "generated pages this pull request changes: $(wc -l < "$RUNNER_TEMP/generated-pages.txt")"
+          if [ -s "$RUNNER_TEMP/generated-pages.txt" ]; then
+            head -n 20 "$RUNNER_TEMP/generated-pages.txt"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Drift gate — the committed content must match the pinned charly
+      - uses: actions/setup-go@v7
+        if: steps.generated.outputs.changed == 'true'
         timeout-minutes: 10
-        # Regeneration on a clean tree is a no-op by contract. A diff here means a
-        # docs PR must bump the charly pin (the CI-time commit) and commit the regenerated
-        # pages in the same change.
+        with:
+          go-version: stable
+          # The fleet runners keep their own module cache.
+          cache: false
+
+      - name: Regenerate the generated pages from the newest sources
+        if: steps.generated.outputs.changed == 'true'
+        # The deadline of the slowest step this job has: cloning the sources and generating about
+        # a thousand pages. It stays under the job's total, so a stall names this step.
+        timeout-minutes: 45
+        run: bash .github/docs-corpus/regenerate.sh
+
+      - name: Drift gate — a changed generated page is exactly what the generator writes
+        if: steps.generated.outputs.changed == 'true'
+        timeout-minutes: 10
         run: bash .github/docs-corpus/check_drift.sh
 
       # `npm ci` rather than `npm install`: it installs strictly from the committed lockfile and
@@ -312,14 +208,19 @@ jobs:
         timeout-minutes: 5
         run: node scripts/check-mermaid.mjs
 
-      # The site's own link-integrity gate ran in the generator step above (now available here,
-      # since the pinned charly checkout carries it). What this job can still prove is that the
-      # committed content builds cleanly from a clean install on a clean machine.
       - name: Verify the build produced a site
         timeout-minutes: 5
         run: |
           test -f dist/index.html
           echo "pages built: $(find dist -name '*.html' | wc -l)"
+
+      - name: Prove the link check rejects a dead link
+        timeout-minutes: 5
+        run: python3 .github/scripts/check_links.py --self-test
+
+      - name: Every link of the site leads somewhere and has a name
+        timeout-minutes: 10
+        run: python3 .github/scripts/check_links.py dist
 
       # A fork PR gets no secrets (the trigger is `pull_request`, not `pull_request_target`, so
       # nothing leaks) — but without this guard the deploy step would FAIL on an empty token
