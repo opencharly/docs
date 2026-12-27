@@ -1,4 +1,4 @@
-// check-contrast.mjs — WCAG AA contrast for the theme's text and UI pairs, in both shifts.
+// check-contrast.mjs — WCAG AA contrast for the theme's text and UI pairs, in both themes.
 //
 // The tokens are READ from src/styles/opencharly.css (the one copy of the palette), resolved
 // through var() references, and every pair below is checked against its WCAG 2.x threshold:
@@ -22,7 +22,7 @@ function block(selector) {
 }
 
 const root = block(':root');
-const themes = { night: { ...root, ...block(":root[data-theme='dark']") }, day: { ...root, ...block(":root[data-theme='light']") } };
+const themes = { cream: { ...root, ...block(":root[data-theme='light']") }, charcoal: { ...root, ...block(":root[data-theme='dark']") } };
 
 function resolve(vars, value, depth = 0) {
   if (depth > 10) throw new Error(`var() cycle at ${value}`);
@@ -43,47 +43,33 @@ export const ratio = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sor
 
 const BODY = 4.5, UI = 3;
 // [foreground, background, threshold, what it is]
-const pairs = {
-  night: [
-    ['--sl-color-text', '--sl-color-bg', BODY, 'body text on canvas'],
-    ['--sl-color-text', '--sl-color-bg-sidebar', BODY, 'sidebar text'],
-    ['--sl-color-text-accent', '--sl-color-bg', BODY, 'links on canvas'],
-    ['--sl-color-text-accent', '--oc-panel', BODY, 'links on panels'],
-    ['--sl-color-gray-2', '--sl-color-bg', BODY, 'secondary text'],
-    ['--sl-color-gray-3', '--oc-panel', BODY, 'card descriptions, HUD labels'],
-    ['--sl-color-gray-3', '--sl-color-bg', BODY, 'feed header'],
-    ['--oc-graphite-950', '--oc-accent', BODY, 'primary button label'],
-    ['--oc-status', '--sl-color-bg', UI, 'status LED / info mark'],
-    ['--oc-ok', '--sl-color-bg', UI, 'OK mark'],
-    ['--oc-halt', '--sl-color-bg', UI, 'HALT mark'],
-    ['--oc-accent', '--sl-color-bg', UI, 'focus ring'],
-  ],
-  day: [
-    ['--sl-color-text', '--sl-color-bg', BODY, 'body text on canvas'],
-    ['--sl-color-text', '--sl-color-bg-sidebar', BODY, 'sidebar text'],
-    ['--sl-color-text-accent', '--sl-color-bg', BODY, 'links on canvas'],
-    ['--sl-color-text-accent', '--oc-panel', BODY, 'links on panels'],
-    ['--sl-color-gray-2', '--sl-color-bg', BODY, 'secondary text'],
-    ['--sl-color-gray-3', '--oc-panel', BODY, 'card descriptions, HUD labels'],
-    ['--sl-color-gray-3', '--sl-color-bg', BODY, 'feed header'],
-    ['#ffffff', '--oc-accent', BODY, 'primary button label'],
-    ['--oc-status', '--sl-color-bg', UI, 'status LED / info mark'],
-    ['--oc-ok', '--sl-color-bg', UI, 'OK mark'],
-    ['--oc-halt', '--sl-color-bg', UI, 'HALT mark'],
-    ['--oc-accent', '--sl-color-bg', UI, 'focus ring'],
-  ],
-};
+const text = [
+  ['--sl-color-text', '--sl-color-bg', BODY, 'body text'],
+  ['--sl-color-text', '--oc-panel', BODY, 'text on panels'],
+  ['--sl-color-white', '--sl-color-bg', BODY, 'headings'],
+  ['--sl-color-text-accent', '--sl-color-bg', BODY, 'links'],
+  ['--sl-color-text-accent', '--oc-panel', BODY, 'links on panels'],
+  ['--sl-color-gray-2', '--sl-color-bg', BODY, 'menu entries'],
+  ['--sl-color-gray-3', '--sl-color-bg', BODY, 'secondary text'],
+  ['--sl-color-gray-3', '--oc-panel', BODY, 'secondary text on panels'],
+  ['--oc-charcoal', '--oc-honey', BODY, 'main button, the current page, the next link'],
+  ['--oc-charcoal', '--oc-amber', BODY, 'main button under the pointer'],
+  ['--oc-ok', '--oc-panel', UI, 'edge of a tip'],
+  ['--oc-halt', '--oc-panel', UI, 'edge of a danger note'],
+  ['--oc-outline', '--sl-color-bg', UI, 'outline of a card under the pointer'],
+];
+const pairs = { cream: text, charcoal: text };
 
 function run() {
   let failed = 0;
-  for (const [shift, list] of Object.entries(pairs)) {
+  for (const [theme, list] of Object.entries(pairs)) {
     for (const [fg, bg, min, what] of list) {
-      const f = fg.startsWith('--') ? resolve(themes[shift], `var(${fg})`) : fg;
-      const b = bg.startsWith('--') ? resolve(themes[shift], `var(${bg})`) : bg;
+      const f = fg.startsWith('--') ? resolve(themes[theme], `var(${fg})`) : fg;
+      const b = bg.startsWith('--') ? resolve(themes[theme], `var(${bg})`) : bg;
       const r = ratio(f, b);
       const ok = r >= min;
       if (!ok) failed++;
-      console.log(`${ok ? 'PASS' : 'FAIL'} ${shift.padEnd(5)} ${r.toFixed(2).padStart(5)}:1 (min ${min}) ${what}: ${fg} ${f} on ${bg} ${b}`);
+      console.log(`${ok ? 'PASS' : 'FAIL'} ${theme.padEnd(8)} ${r.toFixed(2).padStart(5)}:1 (min ${min}) ${what}: ${fg} ${f} on ${bg} ${b}`);
     }
   }
   return failed;

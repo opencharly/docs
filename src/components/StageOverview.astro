@@ -1,0 +1,45 @@
+---
+// A stage's overview: what the reader can do afterwards, and its pages in reading order. Titles and
+// descriptions come from the pages themselves, so nothing here is typed twice.
+import { getEntry } from 'astro:content';
+import { pagesOf, stages } from '../hive.mjs';
+import Charly from './Charly.astro';
+
+interface Props { id: string }
+const stage = stages.find((s) => s.id === Astro.props.id);
+
+const pages = await Promise.all(pagesOf(stage).map(async ({ id, label }) => {
+  const entry = await getEntry('docs', id);
+  return { href: `/${id}/`, title: label ?? entry.data.title, description: entry.data.description };
+}));
+const List = stage.numbered ? 'ol' : 'ul';
+---
+<div class="oc-stage not-content">
+  <div class="oc-stage__head">
+    <Charly pose={stage.art} size={150} eager />
+    <div>
+      <p class="oc-stage__lead">{stage.lead}</p>
+      <p class="oc-stage__can"><strong>Afterwards you can</strong> {stage.can}</p>
+    </div>
+  </div>
+  <List class="oc-pages" role="list">
+    {pages.map((page, i) => (
+      <li><a href={page.href}>
+        {stage.numbered && <span class="oc-pages__n" aria-hidden="true">{i + 1}</span>}
+        <span><strong>{page.title}</strong><span class="oc-pages__d">{page.description}</span></span>
+      </a></li>
+    ))}
+  </List>
+</div>
+<style>
+  .oc-stage__head { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-block: 0.5rem 1.75rem; }
+  .oc-stage__head > div { flex: 1 1 16rem; }
+  .oc-stage__lead { margin: 0; font-size: var(--sl-text-lg); line-height: 1.5; }
+  .oc-stage__can { margin: 0.75rem 0 0; }
+  .oc-pages { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .oc-pages a { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); color: var(--sl-color-text); text-decoration: none; }
+  .oc-pages a:hover { border-color: var(--oc-outline); }
+  .oc-pages strong { display: block; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
+  .oc-pages__n { font-family: var(--sl-font-mono); font-weight: 600; color: var(--sl-color-text-accent); }
+  .oc-pages__d { display: block; margin-top: 0.2rem; color: var(--sl-color-gray-3); }
+</style>
