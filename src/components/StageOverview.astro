@@ -7,11 +7,9 @@ import Charly from './Charly.astro';
 
 interface Props { id: string }
 const stage = stages.find((s) => s.id === Astro.props.id);
-if (!stage) throw new Error(`StageOverview: no stage '${Astro.props.id}' in src/hive.mjs`);
 
 const pages = await Promise.all(pagesOf(stage).map(async ({ id, label }) => {
-  const entry = (await getEntry('docs', id)) ?? (await getEntry('docs', `${id}/index`));
-  if (!entry) throw new Error(`StageOverview: stage '${stage.id}' names page '${id}', which does not exist`);
+  const entry = await getEntry('docs', id);
   return { href: `/${id}/`, title: label ?? entry.data.title, description: entry.data.description };
 }));
 const List = stage.numbered ? 'ol' : 'ul';
@@ -28,7 +26,7 @@ const List = stage.numbered ? 'ol' : 'ul';
     {pages.map((page, i) => (
       <li><a href={page.href}>
         {stage.numbered && <span class="oc-pages__n" aria-hidden="true">{i + 1}</span>}
-        <span><strong>{page.title}</strong>{page.description && <span class="oc-pages__d" set:text={page.description.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')} />}</span>
+        <span><strong>{page.title}</strong><span class="oc-pages__d">{page.description}</span></span>
       </a></li>
     ))}
   </List>

@@ -15,7 +15,7 @@ const stageGroup = (stage, extra = []) => ({
   collapsed: stage.id !== 'start',
   items: [
     { slug: stage.id, label: 'Overview' },
-    ...pagesOf(stage).map(({ id, label }) => ({ slug: id, ...(label && { label }) })),
+    ...pagesOf(stage).map(({ id, label }) => ({ slug: id, label })),
     ...extra,
   ],
 });

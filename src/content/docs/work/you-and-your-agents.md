@@ -1,6 +1,6 @@
 ---
 title: You and your agents
-description: One command surface, reachable from a shell or over RPC ([remote procedure call](/build/the-words/#the-abbreviations)) — with no second-class channel.
+description: One command surface, reachable from a shell or over RPC (remote procedure call) — with no second-class channel.
 ---
 
 *There is one set of tools, and you and your agents share it.*
