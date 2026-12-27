@@ -67,13 +67,15 @@ sudo pacman -Sy charly
 
 ### Variants
 
-Each repository carries three packages:
+Each repository carries three packages. All hold the same program — every command and every
+built-in plugin is in every package — and they differ only in the packages of the system they bring
+along:
 
-| Package | What it bakes in |
+| Package | Packages of the system it brings along |
 |---|---|
-| `charly` | the everyday set: secrets, feature, vm, doctor, clean, settings, candy, mcp, review, pipeline |
-| `charly-full` | the everyday set plus GPU udev rules and the preemption arbiter |
-| `charly-minimal` | doctor, clean, settings |
+| `charly` | those for containers, clusters and VMs |
+| `charly-full` | those for containers, clusters and VMs, and also those for GPU udev rules and the preemption arbiter |
+| `charly-minimal` | only those for containers |
 
 ### Check the install
 
