@@ -72,7 +72,7 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
   if (wing) {
     const [, x1, y1, x2, y2] = face;
     const tall = Math.hypot(x2 - x1, y2 - y1) / 46;
-    const [sx, sy] = [(x1 + x2) / 2 + Math.sign(x2 - x1) * 17.5 * tall, (y1 + y2) / 2 + 45 * tall];
+    const [, sx = (x1 + x2) / 2 + Math.sign(x2 - x1) * 17.5 * tall, sy = (y1 + y2) / 2 + 45 * tall] = wing;
     added = (x, y) => Math.hypot(x * k - sx, y * k - sy) < 58 * tall + 4;
   }
   // A pixel is wrong if its colour is nowhere within 2 pixels of its place in the other picture: a
@@ -147,6 +147,8 @@ if (process.argv.includes('--self-test')) {
     'a drawing with a stray green rim': [good.replace('</svg>', '<path d="M330 640h60" stroke="#64AE12" stroke-width="10"/></svg>'), 1],
     'a drawing that lost a piece of a line': [good.replace('</svg>', '<path d="M292 120L292 176" stroke="#2A2627" stroke-width="16"/></svg>'), 1],
     'a drawing without its second wing': [good.replace('</svg>', '<path d="M440 256h336v290h-336Z" fill="#050404"/></svg>'), /second wing/],
+    'the flying Charly': [read('fly'), 0, 'fly'],
+    'the flying Charly without the far wing': [read('fly').replace('</svg>', '<circle cx="390" cy="190" r="190" fill="#050404"/></svg>'), /second wing/, 'fly'],
     'a drawing without a face': [good.replace(/<g transform="matrix.*?<\/g>/s, ''), /no eye/],
     'an embedded bitmap': [good.replace('</svg>', '<image href="x.png"/></svg>'), 1],
     'a file that is too large': [good + ' '.repeat(MAX_BYTES), 1],
