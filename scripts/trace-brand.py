@@ -89,36 +89,17 @@ SMILE = [f'<path d="M72.4 95.4Q74.6 92.6 77.4 93" fill="none" stroke="#050404" s
          f'<path d="M75 94.4C80.6 107.6 103.6 110.4 110.4 95.8C105.6 105.4 86.6 105.8 75 94.4Z" {INK.replace('".7"', '"1.3"')}/>']
 
 
-def laugh(low, tongue):
-    """An open mouth that hangs from a smile, down to low."""
-    d = low - 97
-    return [f'<path d="M74.4 97.2Q77.2 95.4 78.6 92.6M109.6 91.8Q111.8 93.6 114.6 93.6" fill="none" stroke="#050404" stroke-width="1.9" stroke-linecap="round"/>',
-            f'<path d="M77.6 95.6C88 100 102 99.4 111.6 93.2C112.8 {97 + d * .72:.1f} 104 {low} 96.4 {low}C87.6 {low} 79.6 {97 + d * .6:.1f} 77.6 95.6Z" fill="#050404" stroke="#050404" stroke-width="1.6" stroke-linejoin="round"/>',
-            f'<path d="M86 {97 + d * .74:.1f}Q91.4 {97 + d * (.74 - tongue):.1f} 96.4 {97 + d * .66:.1f}Q101.6 {97 + d * (.7 - tongue):.1f} 105.8 {97 + d * .7:.1f}Q102 {low - .8} 96.4 {low - .8}Q90 {low - .8} 86 {97 + d * .74:.1f}Z" fill="#F0483E"/>']
-
-
 OPEN = eye((72, 81, 93, 74.8, 90.6), 1) + eye((99.8, 75.4, 117, 71.4, 85.4), 1)
 SHUT = [arc(73.4, 80.4, 91, 76.4, 3.4, 2.3), arc(100.8, 75.6, 115.4, 73.2, 3, 2.3)]
-TEARS = [f'<path d="M{x} {y}q-3 4.4 0 5.4q3 -1 0 -5.4Z" fill="#7CC4F8" stroke="#050404" stroke-width=".8" stroke-linejoin="round"/>' for x, y in ((70.2, 85), (118.6, 80))]
 # One face for every pose, as lists of drawings in the pixels of the pose "confident".
 FACES = {
     "calm": BROWS + OPEN + NOSE + SMILE,
     "happy": BROWS + SHUT + NOSE + SMILE,
-    "rest": BROWS + [arc(73, 77.4, 91, 74.6, -2.4, 2.3), arc(100.8, 73.4, 115.6, 71.4, -2.2, 2.3)] + NOSE + SMILE,
-    "hello": BROWS + OPEN + NOSE + laugh(108, .1),
-    "grin": BROWS + SHUT + NOSE + laugh(108, .1),
-    "laugh": BROWS + SHUT + NOSE + laugh(115, .12),
-    "chuckle": BROWS + OPEN + NOSE + laugh(114, .12) + TEARS,
-    "cool": BROWS + ['<g transform="translate(2.5 4.5)">', *NOSE, '</g><g transform="translate(20 21.5) scale(.86)">', *SMILE, "</g>"],
-    "peek": BROWS + eye((72, 81, 93, 74.8, 90.6), 1),
     "eyes": OPEN,
 }
 # What the sheet has there is taken out first, inside these outlines.
 WHOLE = [(66, 71), (68, 58), (80, 53.6), (107, 54), (116, 62), (123, 74), (123, 88), (116, 100), (106, 112), (94, 117), (82, 111), (70, 98), (66, 86)]
-WIDE = WHOLE[:7] + [(120, 103), (111, 117), (95, 122), (78, 115), (67, 104)] + WHOLE[12:]
 CLEAR = {
-    **dict.fromkeys(("hello", "grin", "laugh", "chuckle"), [WIDE]),
-    "peek": [[(66, 71), (68, 58), (80, 53.6), (107, 54), (112, 64), (111, 74), (109, 88), (95, 93), (84, 95), (68, 90)]],
     "eyes": [[(69, 85), (71, 77), (94, 71), (96, 82), (93, 92), (84, 94), (75, 91)], [(97.5, 77), (99, 72), (118.5, 68.5), (120, 80), (114, 88), (104, 86)]],
 }
 BASE = (72, 81, 117, 71.4)  # where the lids begin and end in that pose
@@ -141,13 +122,12 @@ WING = [(0, -5), (20, -27), (33, -27), (48, -11), (42, 13), (24, 19), (0, 7)]
 def winged(rgb, alpha, spec, scale):
     """Add the wing the sheet left out: the first one mirrored, on the same back, behind everything that is
     there. Where it is joined follows from the face, so it cannot float beside him, and what a prop covers
-    stays covered. "wing" is how far it is raised, in degrees, and for a Charly who lies in the air also where
-    it is joined; there it is the far wing, behind the first."""
+    stays covered. "wing" is how far it is raised, in degrees."""
     _, x1, y1, x2, y2 = spec["face"]
-    raised, *joint = spec["wing"]
+    raised, = spec["wing"]
     tall = math.hypot(x2 - x1, y2 - y1) / 46
-    side = (1 if x2 > x1 else -1) * (-1 if joint else 1)
-    x, y = joint or ((x1 + x2) / 2 + side * 17.5 * tall, (y1 + y2) / 2 + 45 * tall)
+    side = 1 if x2 > x1 else -1
+    x, y = (x1 + x2) / 2 + side * 17.5 * tall, (y1 + y2) / 2 + 45 * tall
     turn = tall * complex(math.cos(math.radians(raised)), -math.sin(math.radians(raised)))
     img = Image.new("L", alpha.shape[::-1])
     ImageDraw.Draw(img).polygon([((x + side * p.real) * scale, (y + p.imag) * scale) for p in (complex(*q) * turn for q in WING)], fill=255)
@@ -295,9 +275,6 @@ def trace(name, spec):
     limb = nd.binary_opening(dark & ~lines, disc(scale * 1.4))
     lab, n = nd.label(limb)
     limb = np.isin(lab, 1 + np.flatnonzero(nd.mean(light, lab, range(1, n + 1)) > 17)) if n else limb
-    lines = dark & ~limb
-    for x0, y0, x1, y1 in spec.get("black", []):
-        limb[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = False
     lines = dark & ~limb
     img[limb] = BRAND[2]
     img[dark & ~cleaned(dark & ~lines, ISLAND * scale * scale) & ~lines] = OUTLINE

@@ -74,7 +74,7 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
   if (wing) {
     const [, x1, y1, x2, y2] = face;
     const tall = Math.hypot(x2 - x1, y2 - y1) / 46;
-    const [, sx = (x1 + x2) / 2 + Math.sign(x2 - x1) * 17.5 * tall, sy = (y1 + y2) / 2 + 45 * tall] = wing;
+    const [sx, sy] = [(x1 + x2) / 2 + Math.sign(x2 - x1) * 17.5 * tall, (y1 + y2) / 2 + 45 * tall];
     added = (x, y) => Math.hypot(x * k - sx, y * k - sy) < 58 * tall + 4;
   }
   // A pixel is wrong if its colour is nowhere within 2 pixels of its place in the other picture: a

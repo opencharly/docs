@@ -70,8 +70,8 @@ back between the shoulders. What a prop covers stays covered; no wing floats bes
 - `scripts/trace-brand.py` traces those figures to `public/brand/*.svg` and adds a cream edge, so that Charly's
   outline stays visible on a dark page. `scripts/build-brand.mjs` makes the favicons and the social card.
 - `scripts/check-brand.mjs` compares every figure with its original, and looks for the face and the second wing.
-- Every pose of the collection is there to use. The site uses one per stage. On a lesson, *Try it* and *Where this
-  stops* have a small one. Everywhere else, no picture is better than one that says nothing.
+- The site uses one pose per stage. On a lesson, *Try it* and *Where this stops* have a small one. Everywhere else,
+  no picture is better than one that says nothing.
 - The logo is the supplied lettering with its honey underline. It takes the text colour of the theme.
 - Of the hive icons, only the eight without another project's logo are used.
 
