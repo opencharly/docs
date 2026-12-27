@@ -1,7 +1,7 @@
 # opencharly/docs
 
 The documentation site for [OpenCharly](https://github.com/opencharly/charly) — the hive
-coding tool for you and your agents. Published at **[opencharly.ai](https://opencharly.ai)**.
+coding tool. Published at **[opencharly.ai](https://opencharly.ai)**.
 
 Built with [Starlight](https://starlight.astro.build/) on Astro, deployed by Cloudflare Pages on
 every push to `main`.
@@ -16,11 +16,14 @@ The site has two halves, and they are maintained very differently.
 **Hand-written** — the pages a website needs and a repository does not have:
 
 ```
-src/content/docs/start/    install, quickstart
+src/content/docs/start/    install, quickstart, look up
 src/content/docs/build/    your own candy, virtual machines, Kubernetes, plugins, the words
 src/content/docs/work/     agents, the hive, who decides, the CLI, troubleshooting
 src/content/docs/ideas/    why charly works this way
 ```
+
+[`src/hive.mjs`](src/hive.mjs) puts them in reading order, and [`STYLE.md`](STYLE.md) is the standard for
+how a page teaches and how the site looks. The brand originals are in [`assets/brand/`](assets/brand/).
 
 **Generated** — everything that already exists in another opencharly repository, projected rather than
 copied, because a copy drifts:
@@ -56,5 +59,5 @@ regeneration overwrites the whole tree.
 A change to a source reaches the site only this way. A pull request that changes only hand-written pages
 runs no generator and needs no regeneration.
 
-The home page is one of the generated ones — it is projected from charly's `README.md`. To
-change the front page, change the README.
+The home page has two parts: [`src/components/Hero.astro`](src/components/Hero.astro), written here, and
+below it the text of charly's `README.md`, generated.

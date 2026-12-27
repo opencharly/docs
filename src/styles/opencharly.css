@@ -1,251 +1,126 @@
-/* OpenCharly — the hive. See /STYLE.md.
- *
- * Graphite chrome, hairlines, mono labels and honey-amber marks; the only warm light on the page
- * is the original artwork, shown on a black plate. Every page is a cell, and cells sit in combs.
- * Never redraw the logo or the artwork here — frame it.
- */
+/* OpenCharly: cream paper, charcoal ink, honey. See STYLE.md. */
 
-/* ── Tokens ─────────────────────────────────────────────────────────────────────────────── */
 :root {
-  --oc-graphite-950: #0a0c0f;
-  --oc-graphite-900: #0f1216;
-  --oc-graphite-800: #161a20;
-  --oc-graphite-700: #1d222a;
-  --oc-steel-600: #2a313b;
-  --oc-steel-500: #3a4350;
-  --oc-steel-400: #8a94a3;
-  --oc-steel-200: #c5ccd6;
-  --oc-text-night: #e6e9ee;
-  --oc-amber: #ffb020;
-  --oc-cyan: #22d3ee;
-  --oc-ok: #34d399;
-  --oc-halt: #f87171;
-  --oc-gold: #d4af37;
-  /* The nine family colours — marks and indices only, never page backgrounds. */
-  --oc-family-forge: #f97316;
-  --oc-family-proof: #10b981;
-  --oc-family-agents: #ab50f6;
-  --oc-family-runtime: #3b82f6;
-  --oc-family-network: #06b6d4;
-  --oc-family-security: #f4a308;
-  --oc-family-tooling: #64748b;
-  --oc-family-media: #ec4899;
-  --oc-family-packaging: #8b5cf6;
-  --oc-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --oc-font-hud: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --oc-honey: #fdb515;
+  --oc-amber: #f79400;
+  --oc-charcoal: #2a2627;
+  --oc-cream: #f9ebd7;
+  --oc-radius: 14px;
   --sl-font: 'Inter', system-ui, sans-serif;
-  --sl-font-mono: var(--oc-font-hud);
-  --oc-radius: 6px;
-  color-scheme: dark light;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light dark;
 }
 
-/* Night shift — the default. */
-:root[data-theme='dark'] {
-  --oc-accent: var(--oc-amber);
-  --oc-status: var(--oc-cyan);
-  --oc-warn: var(--oc-amber);
-  --oc-canvas: var(--oc-graphite-950);
-  --oc-panel: var(--oc-graphite-800);
-  --oc-hairline: var(--oc-steel-600);
-  --oc-grid: rgb(138 148 163 / 0.055);
-  --oc-glow: rgb(255 236 200 / 0.075);
-  --sl-color-bg: var(--oc-graphite-950);
-  --sl-color-bg-nav: var(--oc-graphite-900);
-  --sl-color-bg-sidebar: var(--oc-graphite-900);
-  --sl-color-bg-inline-code: var(--oc-graphite-700);
-  --sl-color-hairline: var(--oc-steel-600);
-  --sl-color-hairline-light: #222831;
-  --sl-color-hairline-shade: #050608;
-  --sl-color-text: var(--oc-text-night);
-  --sl-color-text-accent: var(--oc-amber);
-  --sl-color-accent: var(--oc-amber);
-  --sl-color-accent-low: #3a2a07;
-  --sl-color-accent-high: #ffe2a8;
-  --sl-color-white: #ffffff;
-  --sl-color-black: var(--oc-graphite-950);
-  --sl-color-gray-1: #edf0f4;
-  --sl-color-gray-2: var(--oc-steel-200);
-  --sl-color-gray-3: var(--oc-steel-400);
-  --sl-color-gray-4: #5b6573;
-  --sl-color-gray-5: var(--oc-steel-600);
-  --sl-color-gray-6: var(--oc-graphite-700);
-  --sl-color-gray-7: var(--oc-graphite-900);
-}
-
-/* Day shift. */
+/* Cream: the brand's own look. */
 :root[data-theme='light'] {
-  --oc-accent: #8f5400;
-  --oc-status: #0e7490;
-  --oc-warn: #8f5400;
-  --oc-ok: #047857;
-  --oc-halt: #b91c1c;
-  --oc-canvas: #f4f6f8;
-  --oc-panel: #ffffff;
-  --oc-hairline: #c9d1db;
-  --oc-grid: rgb(14 116 144 / 0.07);
-  --oc-glow: rgb(255 176 32 / 0.09);
-  --sl-color-bg: #f4f6f8;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #eef1f4;
-  --sl-color-bg-inline-code: #e4e9ef;
-  --sl-color-hairline: #c9d1db;
-  --sl-color-hairline-light: #dde3ea;
-  --sl-color-text: #11151b;
-  --sl-color-text-accent: #8f5400;
-  --sl-color-accent: #8f5400;
-  --sl-color-accent-low: #fde9c2;
-  --sl-color-accent-high: #5a3500;
-  --sl-color-white: #0a0c0f;
-  --sl-color-black: #ffffff;
-  --sl-color-gray-1: #161a20;
-  --sl-color-gray-2: #2a313b;
-  --sl-color-gray-3: #4a5461;
-  --sl-color-gray-4: #7b8694;
-  --sl-color-gray-5: #c9d1db;
-  --sl-color-gray-6: #e4e9ef;
-  --sl-color-gray-7: #f4f6f8;
+  --oc-panel: #f9ebd7;
+  --oc-outline: #2a2627;
+  --oc-ok: #2f6b1e;
+  --oc-halt: #a3211b;
+  --sl-color-bg: #fff9f0;
+  --sl-color-bg-nav: #fff9f0;
+  --sl-color-bg-sidebar: #fff9f0;
+  --sl-color-bg-inline-code: #f9ebd7;
+  --sl-color-hairline: #e0ccb0;
+  --sl-color-hairline-light: #ecdcc4;
+  --sl-color-hairline-shade: #e0ccb0;
+  --sl-color-text: #2a2627;
+  --sl-color-text-accent: #8a4b00;
+  --sl-color-accent: #8a4b00;
+  --sl-color-accent-low: #fde3a4;
+  --sl-color-accent-high: #5c3200;
+  --sl-color-white: #1c191a;
+  --sl-color-black: #fff9f0;
+  --sl-color-gray-1: #2a2627;
+  --sl-color-gray-2: #3f393a;
+  --sl-color-gray-3: #5f5650;
+  --sl-color-gray-4: #85796f;
+  --sl-color-gray-5: #cdb99c;
+  --sl-color-gray-6: #f1e1ca;
+  --sl-color-gray-7: #f9ebd7;
 }
 
-/* ── Canvas: graphite with a faint grid; a lighter grid by day ──────────────────────────── */
-body {
-  font-family: var(--sl-font);
-  background-color: var(--oc-canvas);
-  background-image:
-    linear-gradient(var(--oc-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--oc-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-attachment: fixed;
+/* Charcoal: the same brand after dark. */
+:root[data-theme='dark'] {
+  --oc-panel: #2a2627;
+  --oc-outline: #fdb515;
+  --oc-ok: #8fd07a;
+  --oc-halt: #ff9a8f;
+  --sl-color-bg: #1c191a;
+  --sl-color-bg-nav: #1c191a;
+  --sl-color-bg-sidebar: #1c191a;
+  --sl-color-bg-inline-code: #3a3435;
+  --sl-color-hairline: #4a4243;
+  --sl-color-hairline-light: #3a3435;
+  --sl-color-hairline-shade: #100e0f;
+  --sl-color-text: #f9ebd7;
+  --sl-color-text-accent: #fdb515;
+  --sl-color-accent: #fdb515;
+  --sl-color-accent-low: #4a3508;
+  --sl-color-accent-high: #ffe0a0;
+  --sl-color-white: #fff9f0;
+  --sl-color-black: #1c191a;
+  --sl-color-gray-1: #f9ebd7;
+  --sl-color-gray-2: #e6d6bf;
+  --sl-color-gray-3: #c9bba8;
+  --sl-color-gray-4: #8d8075;
+  --sl-color-gray-5: #4a4243;
+  --sl-color-gray-6: #3a3435;
+  --sl-color-gray-7: #2a2627;
 }
 
-h1, h2, h3, h4, .hero .tagline, .site-title { font-family: var(--oc-font-display); letter-spacing: -0.02em; }
-.sl-markdown-content h2 { margin-top: 2.5rem; }
-.sl-markdown-content a:not(.sl-link-button) { text-underline-offset: 0.2em; }
+/* The home page has no outline beside it, so its text may use that room. */
+:root:has(.oc-home) { --sl-content-width: 62rem; }
 
-/* ── Header: a thin amber dash under the nav ────────────────────────────────────────────── */
-.header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px 0;
-  height: 2px;
-  background: repeating-linear-gradient(135deg, var(--oc-accent) 0 10px, transparent 10px 20px);
-  opacity: 0.55;
-  pointer-events: none;
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+
+/* ── Header and menu ── */
+header.header { border-bottom: 2px solid var(--oc-honey); }
+#starlight__sidebar .group-label { font-weight: 700; }
+#starlight__sidebar a[aria-current='page'] { background: var(--oc-honey); color: var(--oc-charcoal); font-weight: 600; border-radius: 8px; }
+
+/* ── Text ── */
+.sl-markdown-content h2 { margin-top: 2.75rem; }
+.sl-markdown-content a { text-underline-offset: 0.2em; }
+.sl-markdown-content :not(pre) > code { border-radius: 5px; }
+.sl-markdown-content blockquote { margin-inline: 0; padding: 0.9rem 1.2rem; border-inline-start: 5px solid var(--oc-honey); border-radius: 0 var(--oc-radius) var(--oc-radius) 0; background: var(--oc-panel); }
+
+/* Charly marks the two headings every lesson has: where to try it and where the promise ends. */
+.sl-heading-wrapper:has(> #try-it), .sl-heading-wrapper:has(> #where-this-stops) { position: relative; padding-inline-start: 3.4rem; }
+.sl-heading-wrapper:has(> #try-it)::before, .sl-heading-wrapper:has(> #where-this-stops)::before {
+  content: ''; position: absolute; inset: 50% auto auto 0; width: 2.9rem; height: 2.9rem; transform: translateY(-50%);
+  background: center / contain no-repeat url('/brand/code.svg');
 }
+.sl-heading-wrapper:has(> #where-this-stops)::before { background-image: url('/brand/hardhat.svg'); }
 
-/* ── Sidebar: combs as groups, the active page on an amber rail ─────────────────────────── */
-#starlight__sidebar .group-label .large,
-#starlight__sidebar summary .group-label {
-  font-family: var(--oc-font-hud);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-#starlight__sidebar a[aria-current='page'] {
-  background: var(--sl-color-accent-low);
-  color: var(--sl-color-text);
-  box-shadow: inset 3px 0 0 var(--oc-accent);
-  font-weight: 600;
-}
+/* "More detail": closed until asked for. */
+.sl-markdown-content details { margin-top: 0.75rem; padding: 0.8rem 1.1rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); }
+.sl-markdown-content details:hover { border-color: var(--sl-color-gray-4); }
+.sl-markdown-content summary { cursor: pointer; font-weight: 600; color: var(--sl-color-white); }
+.sl-markdown-content summary::marker { color: var(--sl-color-text-accent); }
 
-/* ── Code ───────────────────────────────────────────────────────────────────────────────── */
-.sl-markdown-content :not(pre) > code { border-radius: 4px; }
-.expressive-code .frame { border-radius: var(--oc-radius); }
-.expressive-code pre { border-color: var(--oc-hairline) !important; }
-.sl-markdown-content pre { border: 1px solid var(--oc-hairline); }
+/* ── Notes ── */
+.starlight-aside { border: 2px solid var(--oc-aside); border-inline-start-width: 7px; border-radius: var(--oc-radius); background: var(--oc-panel); color: var(--sl-color-text); }
+.starlight-aside__title { color: var(--sl-color-white); }
+.starlight-aside--note { --oc-aside: var(--oc-honey); }
+.starlight-aside--tip { --oc-aside: var(--oc-ok); }
+.starlight-aside--caution { --oc-aside: var(--oc-amber); }
+.starlight-aside--danger { --oc-aside: var(--oc-halt); }
 
-/* ── Asides: note · tip · caution · danger ──────────────────────────────────────────────── */
-.starlight-aside { border-radius: var(--oc-radius); border-inline-start-width: 3px; }
-.starlight-aside__title { font-family: var(--oc-font-hud); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.starlight-aside--note { --sl-color-asides-text-accent: var(--oc-status); --sl-color-asides-border: var(--oc-status); }
-.starlight-aside--tip { --sl-color-asides-text-accent: var(--oc-ok); --sl-color-asides-border: var(--oc-ok); }
-.starlight-aside--caution {
-  --sl-color-asides-text-accent: var(--oc-warn);
-  --sl-color-asides-border: var(--oc-warn);
-  border-image: repeating-linear-gradient(180deg, var(--oc-warn) 0 8px, transparent 8px 14px) 1;
-}
-.starlight-aside--danger { --sl-color-asides-text-accent: var(--oc-halt); --sl-color-asides-border: var(--oc-halt); }
+/* ── Links that look like buttons or cards ── */
+.sl-link-button { border-radius: var(--oc-radius); }
+.sl-link-button.primary { background: var(--oc-honey); border-color: var(--oc-charcoal); color: var(--oc-charcoal); }
+.pagination-links a { border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); box-shadow: none; }
+.pagination-links a[rel='next'] { border-color: var(--oc-charcoal); background: var(--oc-honey); color: var(--oc-charcoal); }
+.pagination-links a[rel='next'] .link-title { color: var(--oc-charcoal); }
+.pagination-links a:hover { border-color: var(--oc-outline); }
 
-/* ── Tables and blockquotes ─────────────────────────────────────────────────────────────── */
-.sl-markdown-content table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.sl-markdown-content th {
-  font-family: var(--oc-font-hud);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.sl-markdown-content blockquote { border-inline-start: 3px solid var(--oc-accent); background: var(--oc-panel); padding: 0.75rem 1rem; border-radius: 0 var(--oc-radius) var(--oc-radius) 0; }
+:is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 3px; border-radius: 4px; }
 
-/* ── Cards ──────────────────────────────────────────────────────────────────────────────── */
-.card, .sl-link-card { border-radius: var(--oc-radius) !important; }
-.sl-link-card:hover { box-shadow: inset 0 0 0 1px var(--oc-accent); }
-
-/* ── Buttons: amber primary ─────────────────────────────────────────────────────────────── */
-.sl-link-button.primary { background: var(--oc-accent); border-color: var(--oc-accent); color: var(--oc-graphite-950); border-radius: var(--oc-radius); }
-:root[data-theme='light'] .sl-link-button.primary { color: #ffffff; }
-.sl-link-button.secondary, .sl-link-button.minimal { border-radius: var(--oc-radius); }
-
-/* ── Focus ──────────────────────────────────────────────────────────────────────────────── */
-:is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--oc-accent); outline-offset: 3px; }
-
-/* ── Vocabulary shared by every component ───────────────────────────────────────────────── */
-.oc-hud {
-  font-family: var(--oc-font-hud);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-/* A hexagon: the mark of a cell. */
-.oc-hex {
-  display: inline-block;
-  width: 0.62rem;
-  height: 0.55rem;
-  background: var(--led, var(--oc-accent));
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  vertical-align: 0.05em;
-}
-
-/* The plate: the black frame every original artwork is shown in. The pixels inside stay untouched. */
-.oc-plate {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  margin: 0;
-  background: #000;
-  border: 1px solid var(--oc-steel-500);
-  border-radius: var(--oc-radius);
-  box-shadow: 0 0 0 4px var(--oc-graphite-800), 0 10px 30px rgb(0 0 0 / 0.45);
-  color: #e6e9ee;
-}
-:root[data-theme='light'] .oc-plate { box-shadow: 0 0 0 4px #dde3ea, 0 8px 24px rgb(15 18 22 / 0.18); }
-.oc-plate > img { display: block; width: 100%; height: auto; }
-.oc-plate__caption {
-  position: absolute;
-  left: 0.85rem;
-  bottom: 0.85rem;
-  padding: 0.2rem 0.45rem;
-  background: rgb(0 0 0 / 0.72);
-  border: 1px solid rgb(230 233 238 / 0.18);
-  border-radius: 3px;
-}
-
-/* The soft light behind a page's title block; everything else stays dark. */
-.oc-cell-head { position: relative; }
-.oc-cell-head::before {
-  content: '';
-  position: absolute;
-  inset: -3rem -20% -1rem;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 55% 75% at 30% 0%, var(--oc-glow), transparent 70%);
-}
-
-/* ── Motion and print ───────────────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
   body { background: #fff; }
-  .header::after, .oc-plate__caption, .oc-combs, .oc-comblabel { display: none !important; }
+  .oc-charly { display: none; }
 }

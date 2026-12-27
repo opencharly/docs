@@ -1,0 +1,22 @@
+---
+// The eight area hives (HIVE.md in the umbrella owns what belongs to each).
+import Charly from './Charly.astro';
+const hives = [
+  ['hive-charly', 'charly', 'the program itself, its docs and how we work'],
+  ['hive-verify', 'verify', 'the tools that test things'],
+  ['hive-platform', 'platform', 'operating systems and packages'],
+  ['hive-deploy', 'deploy', 'where things run: containers, VMs, clusters'],
+  ['hive-services', 'services', 'databases, secrets, networking'],
+  ['hive-desktop', 'desktop', 'desktops, browsers, streaming'],
+  ['hive-ai', 'ai', 'models, GPUs and agents'],
+  ['hive-devtools', 'devtools', 'the developer’s own tools'],
+];
+---
+<ul class="oc-hives not-content" role="list">
+  {hives.map(([pose, name, what]) => <li><Charly pose={pose} size={84} /><strong>{name}</strong><span>{what}</span></li>)}
+</ul>
+<style>
+  .oc-hives { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.25rem 1rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+  .oc-hives li { display: grid; justify-items: center; align-content: start; gap: 0.2rem; text-align: center; font-size: var(--sl-text-sm); line-height: 1.4; }
+  .oc-hives strong { font-family: var(--sl-font-mono); font-size: var(--sl-text-base); color: var(--sl-color-white); }
+</style>

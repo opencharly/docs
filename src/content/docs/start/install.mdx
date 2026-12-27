@@ -1,0 +1,175 @@
+---
+title: Install
+description: Put charly on your machine and check that it works.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+*Afterwards you can type `charly` in any folder.*
+
+charly is one program. It builds containers and virtual machines from a description and runs them. It needs Linux
+on an `amd64` or `arm64` processor.
+
+## Try it
+
+Choose your system. On an `arm64` machine, write `arm64` where an address below says `amd64`. Where none says it, change
+nothing.
+
+<Tabs syncKey="distro">
+<TabItem label="Fedora">
+
+Create the file `/etc/yum.repos.d/charly.repo` with this content:
+
+```ini
+[charly]
+name=charly
+baseurl=https://opencharly.github.io/charly-fedora/amd64
+enabled=1
+gpgcheck=1
+gpgkey=https://opencharly.github.io/charly-fedora/RPM-GPG-KEY-charly
+```
+
+Then install:
+
+```bash
+sudo dnf install charly
+```
+
+</TabItem>
+<TabItem label="Debian">
+
+```bash
+curl -fsSL https://opencharly.github.io/charly-debian/charly.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/charly.gpg
+echo "deb [signed-by=/etc/apt/keyrings/charly.gpg] https://opencharly.github.io/charly-debian/ stable main" | sudo tee /etc/apt/sources.list.d/charly.list
+sudo apt update
+sudo apt install charly
+```
+
+</TabItem>
+<TabItem label="Ubuntu">
+
+```bash
+curl -fsSL https://opencharly.github.io/charly-ubuntu/charly.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/charly.gpg
+echo "deb [signed-by=/etc/apt/keyrings/charly.gpg] https://opencharly.github.io/charly-ubuntu/ stable main" | sudo tee /etc/apt/sources.list.d/charly.list
+sudo apt update
+sudo apt install charly
+```
+
+</TabItem>
+<TabItem label="Arch and CachyOS">
+
+```bash
+curl -fsSL -o /tmp/charly.gpg https://opencharly.github.io/charly-arch/charly.gpg
+sudo pacman-key --add /tmp/charly.gpg
+sudo pacman-key --lsign-key 978DFF11A951A830F7ADA2D4062B073E9D1BAE2E
+```
+
+Add this to the end of `/etc/pacman.conf`:
+
+```ini
+[charly]
+Server = https://opencharly.github.io/charly-arch/amd64
+SigLevel = Required
+```
+
+Then install. This updates the rest of your system too, because Arch does not support updating only a part:
+
+```bash
+sudo pacman -Syu charly
+```
+
+</TabItem>
+<TabItem label="mise">
+
+[mise](https://mise.jdx.dev) installs developer tools of any kind. Use this if your system has no package above:
+
+```bash
+mise use -g github:opencharly/charly@2026.351.0857
+```
+
+</TabItem>
+</Tabs>
+
+Now ask charly for its version:
+
+```bash
+charly version
+```
+
+```
+2026.351.0857
+```
+
+Your number can be another one. It is the year, the day of that year and the time when your charly was built.
+
+## What happened
+
+Your package manager checked the signature of charly and installed it, together with what charly needs to run
+containers and virtual machines. It updates charly together with the rest of your system.
+
+If you used mise, the next section is for you.
+
+## Where this stops
+
+**With mise you install more yourself.** mise brings the program and nothing else. The next page also needs `podman`, the
+program that runs the containers: install it with your package manager. The packages for Fedora, Debian, Ubuntu and
+Arch bring it along.
+
+**The newest release is not for you yet.** It is a rebuilt charly without the command `box`, which builds a container on
+the next page. The packages hold earlier versions that have it, and the line for mise names one of them.
+
+## More detail
+
+<details>
+<summary>Three packages: which one?</summary>
+
+Take `charly` if you are not sure. All three hold the same program with every built-in plugin. They differ in the system
+packages they bring along. For another one, write its name instead of `charly` in the install command:
+
+| Package | System packages for |
+|---|---|
+| `charly` | containers, clusters and virtual machines |
+| `charly-full` | the same, plus the GPU device rules and the arbiter that shares one GPU between several users |
+| `charly-minimal` | containers only |
+
+</details>
+
+<details>
+<summary>mise: only for one folder, or without shell setup</summary>
+
+```bash
+mise use github:opencharly/charly@2026.351.0857                 # only for this folder; noted in its mise.toml
+mise x github:opencharly/charly@2026.351.0857 -- charly version   # without setting mise up in your shell
+```
+
+Write `github:opencharly/charly` in full: mise does not know the short name `charly`.
+
+</details>
+
+<details>
+<summary>You have a project from an older charly</summary>
+
+`charly migrate` brings its files to the current form in one pass. Running it twice changes nothing more.
+
+</details>
+
+<details>
+<summary>You want to change charly itself</summary>
+
+That is the only case in which you need the source code. One repository fetches all the others,
+[opencharly/opencharly](https://github.com/opencharly/opencharly):
+
+```bash
+git clone --recurse-submodules https://github.com/opencharly/opencharly.git
+cd opencharly
+./charly/scripts/bootstrap-charly.sh   # builds ./charly/bin/charly and installs nothing
+```
+
+Then read [Contributing](/contributing/). If something behaves strangely while you work on it, build again
+first and compare `charly version`: an old build in `bin/` causes failures that look like real bugs.
+
+</details>
+
+## Next
+
+[Quickstart](/start/quickstart/): read one description, build it, step inside.

@@ -1,197 +1,90 @@
 # OpenCharly website style guide
 
-> This document governs the Astro/Starlight site at https://opencharly.ai: how it looks, how it is
-> structured, and how it speaks. Canonical artwork: the supplied OpenCharly assetboard.
+> The standard for the site at https://opencharly.ai: the path a reader takes, the shape of a page,
+> and the look. What to teach and which words to use is [GUIDANCE.md](https://github.com/opencharly/opencharly/blob/main/GUIDANCE.md);
+> why it is taught in this order is [TEACHING.md](https://github.com/opencharly/opencharly/blob/main/TEACHING.md).
 
-## Design identity
+## The path
 
-OpenCharly is **the hive coding tool for you and your agents.** The website is that hive's
-front door. A hive is several independent sessions sharing one backlog as one record, with one
-owner per work item; each hive runs itself, and many hives make one family (GUIDANCE.md, *hive*
-and *The hive image*). The site is built the same way: **every
-page is a cell, and cells sit in combs.** A comb is a group of pages that do the same thing for the
-reader.
+The site is one path in five stages: **Start**, **Build**, **Work together**, **Why** and **Look up**. A reader can
+stop after any stage and has something useful. `src/hive.mjs` holds the stages, what a reader can do after each, and
+the order of their pages. The menu, the label above a title, each stage's overview and the home page read it. Rules:
 
-The visual language is **graphite and honey**: a dark, quiet floor, hairlines, mono labels,
-hexagons as the mark of a cell, and honey-amber for what you can act on. The only warm light on the
-page is the original artwork, shown on a black plate.
+- A new hand-written page goes into one stage, in the place where a reader needs it.
+- A page keeps its address when it moves to another stage.
+- The home page shows Charly, four steps and the five stages. The generated README stays closed below them.
+- Only *Start* is open in the menu.
 
-The metaphor lives in the chrome, the why-pages and the pages generated from the READMEs (the
-home page among them), and only the pictures GUIDANCE.md's *The hive image* lists, each paired
-with the product word it stands for. The how-pages — the reference, the recipes — keep the plain
-words. The words of the product are exactly the words the guidance page defines
-(candy, box, candybox, plan, check bed, target, keeper): no page renames a product word to fit the
-hive. The tone is friendly, curious and warm: a bee pun now and then is welcome, and may play on a
-product word (beekeepers really do feed their bees candy), but never renames one. No page uses the
-words GUIDANCE.md's tone rules exclude, *queen* among them, or reaches for an assimilating
-collective, even to deny it.
+## The shape of a page
 
-## The hive
+**A lesson** (Start, Build, Work together) has these parts, in this order:
 
-The site's structure is written down once, in `src/hive.mjs`: the sidebar, the comb header, the
-comb overview pages and the home page's honeycomb all read it.
+1. One italic line that begins with "Afterwards": what the reader will be able to do or will know.
+2. `## Try it`: the smallest command that works, with its real output.
+3. `## What happened`: an explanation of just that, and nothing more.
+4. `## Where this stops`: the limit, on the same page as the promise.
+5. `## More detail`: closed `<details>` sections, each titled with the reader's question or situation.
+6. `## Next`: one link.
 
-A comb has a **depth**, the three depths of GUIDANCE.md (*Which page teaches what*):
+**A why-page** argues: *The idea*, *In practice*, where it stops, one next link.
+**A reference page** is complete and dry.
 
-| Depth | The reader | Combs |
-| --- | --- | --- |
-| **Do first** (the door) | does something that works before reading why it is safe | Start here |
-| **Why** | learns the reasons and the idea | Who we are, the vision, how charly is taught, what it is reacting to; Why it works this way |
-| **How** | needs the rules and the measured configuration | The hive at work; Build and ship; the rulebook and architecture; the host references; the reference |
+Rules for all of them:
 
-| Surface | What it is | Where it lives |
-| --- | --- | --- |
-| **Home** | the main plate, the welcome, the honeycomb of the four hand-written combs, the counts | `src/components/Hero.astro` (body generated from `charly/README.md`) |
-| **Comb** | one hand-written group of pages: Start here, Why it works this way, The hive at work, Build and ship | one entry in `src/hive.mjs`, one sidebar group, one content directory |
-| **Overview** | a comb's first page: what the comb is for and its cells in reading order | `src/content/docs/<comb>/index.mdx` + `src/components/CombHub.astro` |
-| **Cell** | one page of a comb | `src/content/docs/<comb>/<page>.md`, listed in the comb's `pages` |
-| **Documents** | every `*.md` at the umbrella root, one generated page each | the generated half of the content tree |
-| **Reference** | the CLI, candies, boxes, plugins, the provider index and the recipe cards | `reference/**`, `recipes/**` (generated) |
+- Every command has been run with the released `charly` program and nothing else. An output is pasted, never
+  invented; `…` stands for lines left out.
+- A page explains a product word where a reader first needs it, and brings in few at once. Which words the product
+  has, and which it does not use, is DESIGN.md's table of terms.
+- Removing a detail from the open part of a page means moving it into a closed section or to the page that
+  owns it. Nothing gets lost.
 
-Rules:
+## The voice
 
-- **A new hand-written page is a cell of the comb that fits its depth**, listed in that comb's
-  `pages`. A new comb is a new entry in `src/hive.mjs` with an illustration.
-- **A page teaches at one depth.** A door page does something and explains each word on first use;
-  a why page argues and does not walk through commands; a how page states rules and does not
-  argue. Where a page needs another depth it points to it.
-- Sidebar entries for hand-written pages are `slug:` items (Starlight fails the build on a slug with
-  no page). Entries for generated documents are literal `link:` targets, which the generator's
-  sidebar gate resolves against the pages it emits.
-- A page that moves takes a new address; every in-site link is updated in the same change and the
-  generator's link gate fails on one left behind. No redirect is kept.
+- Short sentences, common words, no filler. Friendly, never instead of the answer.
+- The name goes with **one** line: "The hive coding tool". The word *hive* appears where it says something, and
+  not twice in one place.
+- Bee pictures in words belong on the home page, in the frame of the site and on why-pages. Lessons and
+  reference use plain words. No picture renames a product word.
 
-## Logo, mascot and illustrations
+## Charly
 
-Use the original gold crown with coloured droplets and the original OpenCharly wordmark. **Never
-redraw the logo as flat SVG geometry.** The supplied Charly illustrations are the canonical
-mascot (cream armour, copper mechanisms, black faceplate, amber eyes), so keep their proportions
-and materials.
+Charly is a flat cartoon bee: honey yellow, dark outline, relaxed eyes, quite sure of itself. The face is the same
+in every pose: open eyes with large pupils, drawn as soft ovals and never as perfect circles. The wings are
+**nearly hexagons**: a nod to the most efficient shape there is, drawn by hand and not constructed. Keep their
+corners; never round them off and never make them regular. There are two of them, of one size, and both grow out of the
+back between the shoulders. What a prop covers stays covered; no wing floats beside the body to be seen.
 
-Artwork is **framed, never altered**:
+- `assets/brand/` keeps all supplied sheets, used or not. They are the originals. Never edit them.
+- `assets/brand/crops.json` names each figure, where it is on its sheet, and what is drawn anew because the sheet
+  has it wrong: the face, a second wing, some props.
+- `scripts/trace-brand.py` traces those figures to `public/brand/*.svg` and adds a cream edge, so that Charly's
+  outline stays visible on a dark page. `scripts/build-brand.mjs` makes the favicons and the social card.
+- `scripts/check-brand.mjs` compares every figure with its original, and looks for the face and the second wing.
+- The site uses one pose per stage. On a lesson, *Try it* and *Where this stops* have a small one. Everywhere else,
+  no picture is better than one that says nothing.
+- The logo is the supplied lettering with its honey underline. It takes the text colour of the theme.
+- Of the hive icons, only the eight without another project's logo are used.
 
-- The crown and wordmark sit on a black plaque with an amber corner tick (`SiteTitle`), black inside
-  in both shifts because the crops carry a black ground.
-- The hero scene is the home page's main plate; the waving mascot sits beside the welcome.
-- Each of the nine family illustrations belongs to one comb or home cell. It is shown at its native
-  size on a black plate (hexagon-clipped on the home page), because these crops are small
-  reference-board pixels and are never enlarged.
-- "A kinder internet" stays as the signature on the main plate.
+## The look
 
-## Palette
+| | Cream | Charcoal |
+|---|---|---|
+| Page, panel | `#FFF9F0`, `#F9EBD7` | `#1C191A`, `#2A2627` |
+| Text | `#2A2627` | `#F9EBD7` |
+| Links, focus | `#8A4B00` | `#FDB515` |
+| Main button | `#FDB515` with `#2A2627` text | the same |
 
-| Token | Night shift (default) | Day shift | Purpose |
-| --- | --- | --- | --- |
-| Canvas | `#0A0C0F` + faint 32px grid | `#F4F6F8` + light grid | page background |
-| Nav / sidebar | `#0F1216` | `#FFFFFF` / `#EEF1F4` | chrome |
-| Panel | `#161A20` | `#FFFFFF` | cards, counts |
-| Hairline | `#2A313B` | `#C9D1DB` | borders |
-| Text | `#E6E9EE` | `#11151B` | body |
-| Honey amber | `#FFB020` | `#8F5400` | links, focus, primary button, hexagons |
-| Info cyan | `#22D3EE` | `#0E7490` | note asides |
-| OK / Danger | `#34D399` / `#F87171` | `#047857` / `#B91C1C` | tip and danger asides |
-| Crown gold | `#D4AF37` | same | only next to the logo |
+- The theme follows the reader's system; the picker overrides it.
+- Honey `#FDB515` and amber `#F79400` are fills. On cream they are too light for text.
+- **Inter** for text, **JetBrains Mono** for code and small labels.
+- Round corners, one thin outline, honey underlines. No gradients, glows or shadows.
+- Motion is small and decorative, and stops when the reader's system asks for reduced motion.
 
-The nine family colours are kept exactly (`--oc-family-*`). They mark and index; they are never
-page backgrounds. Derived colours are implementation choices, not new brand swatches. Every text
-and UI pair meets WCAG AA (4.5:1 for body text, 3:1 for large text and UI), and
-`scripts/check-contrast.mjs` proves it.
+## Before a change lands
 
-## Typography
+`npm run build`, then `node scripts/check-contrast.mjs`, `node scripts/check-brand.mjs` and
+`node scripts/check-mermaid.mjs`. Look at the changed pages at 390 and 1440 pixels, in both themes, with the
+keyboard only and at 200 % zoom. Give each changed lesson to a reader who has not seen it, and let them do it.
 
-**Space Grotesk** for headings and the hero, **Inter** for body text and UI, and **JetBrains
-Mono** for code, labels, eyebrows and table headers. All three load through Starlight's `head`
-entries. Mono labels are uppercase with wide tracking. No serif anywhere.
-
-## Interface vocabulary
-
-| Element | Use |
-| --- | --- |
-| **Plate** (`.oc-plate`) | the black frame around every artwork |
-| **Comb label** (`PageTitle`) | above every title: `⬢ BUILD AND SHIP › HOW` (Reference or Document outside the combs) |
-| **Cell** (`.oc-cell`, `.oc-cells`) | the cards on the home page and on comb overviews |
-| **Hexagon** (`.oc-hex`) | the mark of a cell, in the comb label and the eyebrows |
-| **Glow** (`.oc-cell-head`) | a soft light behind the title block; everything else stays dark |
-| **Dash** | the thin amber dash under the header |
-| **Asides** | note = cyan, tip = green, caution = amber with a hazard edge, danger = red |
-| **Counts** | the numbers on the home page. **A displayed number is always computed from the content collection at build time, never typed.** |
-
-## Voice
-
-- **Say what charly is, and why, in the words GUIDANCE.md defines.** A page uses one word for one
-  thing: *keeper* for whoever answers for a project, a host or a deployment (never operator or
-  maintainer), *agent* for a mind made by training and *person* for a mind that was born (never
-  model or human), *charly* in lower case.
-- **Do first, explain after; say the limit with the promise.** "Break it safely" is true of a
-  target marked `disposable: true` and false of a production host; a page says both halves in the
-  same place.
-- **Warm, direct, a little cheeky** when the moment allows it, never instead of the answer. Candy
-  nouns are product words and stay. Imagery from kitchens and confectionery is not used in prose.
-- **Quotes stay quotes.** The tenet blockquotes on idea pages quote VISION.md verbatim. A quote is
-  changed only by changing its source.
-- Each hand-written page opens with one italic line that says what the page is for.
-- No page ranks a person against an agent, or gives one of them a lesser version of the same
-  instructions.
-
-## Motion and accessibility
-
-- Motion is CSS-only, slow and decorative; every decorative layer is `aria-hidden` or a
-  pseudo-element.
-- `prefers-reduced-motion` stops all of it. Print hides the decorative layers.
-- **Night shift is the default.** An unset preference renders dark regardless of the OS scheme
-  (`ThemeProvider`/`ThemeSelect` overrides). A choice made in the picker (Default · Night · Day)
-  is stored and wins.
-
-## Website rules
-
-- Keep navigation, search, code blocks and generated reference pages intact.
-- Do not edit a generated page by hand: `index.md`, the documents of the umbrella root, `reference/**`
-  and `recipes/**` carry a `DO-NOT-EDIT` header. The home body comes from `charly/README.md`.
-- Avoid neon gradients, glassmorphism, stock robot icons and generic SaaS blobs.
-- Use responsive raster formats for illustrations. SVG is only for authentic source vectors or
-  simple functional UI symbols, never for a redraw of the official logo.
-
-## Implementation and source limits
-
-`src/styles/opencharly.css` defines the tokens, the Starlight colour mapping, the canvas, the
-interface vocabulary, focus, reduced motion and print. The component overrides are `Hero`,
-`SiteTitle`, `PageTitle`, `ThemeProvider` and `ThemeSelect`; `CombHub` is a site component.
-Starlight retains its navigation, search, sidebar, pagination, code controls and the generated
-documents.
-
-The keeper approved extraction from the flattened **1774 × 887 RGB assetboard**.
-`assets/brand/assetboard.png` is the sole source copy. The dimensions printed inside the board
-describe unavailable originals; they are not the dimensions or transparency of these supplied
-pixels. All extracted assets preserve the black background. Do not remove it with colour keying,
-redraw the logo, or enlarge the source and imply added detail.
-
-Run `node scripts/extract-brand.mjs` after `npm ci` to reproduce `public/brand/`. The script is the
-canonical crop manifest, with pixel coordinates excluding printed filenames, family labels and
-swatches. It exports:
-
-- Crown (216 × 178), wordmark (462 × 88), the main-plate hero (826 × 300) and the waving mascot
-  (305 × 291) as WebP.
-- Nine family illustrations (190 × 152; packaging 184 × 152) as WebP, with HTML labels supplied
-  separately for accessibility.
-- Smaller 400px and 640px hero variants, without upscaling.
-- Opaque 16px, 32px, 48px and 180px PNG favicons from the crown. Padding accommodates the crown's
-  original aspect ratio.
-- A 1200 × 630 PNG social card composed from native-size crops on black, without enlarging their
-  pixels.
-
-The hero is capped at its source width, the mascot at 190 CSS pixels, family artwork at its native
-width, and the header wordmark below its native dimensions. These are intentionally compact web
-assets from a reference board. Future higher-resolution source art should replace the canonical
-board and the crop manifest together.
-
-## Quality bar
-
-The site includes plain English labels (search, theme picker) and a custom recovery page built with
-StarlightPage. The recovery route owns the 404 output, links home and to installation, and is
-excluded from search indexing.
-
-Check WCAG AA contrast (`node scripts/check-contrast.mjs`), keyboard and focus states, both shifts,
-mobile layouts, 200% zoom, reduced motion, reproducible asset extraction and
-`npm ci && npm run build`. Verify the favicon and social metadata in the built HTML. Generated
-content stays owned by its generation workflow, and the repository's PR-only validation policy is
-kept.
+Generated pages (`index.md`, the root documents, `reference/`, `recipes/`) are never edited here: their sources
+own them.
