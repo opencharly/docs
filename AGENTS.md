@@ -1,23 +1,17 @@
 # AGENTS.md — opencharly/docs
 
 The standalone documentation site for OpenCharly, published at **opencharly.ai**.
-Starlight on Astro, deployed by Cloudflare Pages; the repo's generation workflow
-is the SOLE owner of generation, build and publish. The repo pins the
-[opencharly/charly](https://github.com/opencharly/charly) source by a CI-time
-commit and the
-[opencharly/marketplace](https://github.com/opencharly/marketplace) corpus as a
-submodule.
+Starlight on Astro, deployed by Cloudflare Pages; the repo's deploy workflow is the SOLE owner of
+check, build and publish. Half of the pages are generated from other opencharly repositories. This
+repo records no commit of them: it follows their default branches.
 
 Canonical files:
 
-- the repo's generation workflow (`.github/workflows/`) — the SOLE owner of
-  generation, the drift gate and the Cloudflare Pages deploy; the pinned charly
-  and umbrella commits live there, in its own `env:` block.
-- `astro.config.mjs` — the Starlight config; its sidebar `link:` targets are
-  resolved against the emitted routes by generation (a dead one fails the run).
-- `.github/docs-corpus/releases.tsv` — the release lock: the release of each documented
-  repository, one `<repository path><TAB><tag>` row each. A regeneration reads it and
-  resolves no tag from the network; it is rewritten only by the refresh act below.
+- the repo's deploy workflow (`.github/workflows/`) — the link check, the comparison of changed
+  generated pages and the Cloudflare Pages deploy.
+- `astro.config.mjs` — the Starlight config.
+- `.github/docs-corpus/regenerate.sh` — writes the generated pages from the newest state of their
+  sources; the workflow and a person run the same script.
 - `package.json` — the Astro/Starlight toolchain and the `astro build` script.
 - `src/hive.mjs` — the one manifest of the site's structure (the combs and their pages);
   `STYLE.md` is its guide.
@@ -48,40 +42,27 @@ Canonical files:
 - `python3 .github/scripts/check_dependency_advisories.py` — the
   dependency-advisory gate. It audits the tree the committed lockfile resolves
   (the same tree `npm ci` installs) and FAILS on a known advisory in the
-  **production** tree or the **dev** tree. The generation workflow runs it, its
+  **production** tree or the **dev** tree. The deploy workflow runs it, its
   self-test, and the mutation harness that proves the self-test can fail.
 - The merge gate is the **org-wide** `charly/pr-validator` (required check
   `validate / validate`, defined in `opencharly/.github`); this repo carries no
   per-repo candy gate.
-- The repo's generation workflow runs the full pipeline on every push to `main`
-  and every PR: clone the pinned charly, build the binary, regenerate the
-  generated half, FAIL on any drift, build Astro, deploy. A drift failure means a
-  regeneration must land.
-- The workflow also **REPORTS each pinned input's currency** — whether the
-  pinned `marketplace` commit, the pinned `charly` commit and the pinned
-  umbrella commit are behind their producers' merged mains. It is reported,
-  never failed: a pin that is behind is an advance available now, and the
-  remedy is a regeneration PR that bumps the pin, not a gate. The drift gate
-  cannot see this on its own — the PINNED sources regenerate their own (old)
-  pages perfectly, so a stale pin is invisible to it. The two CI-time commits
-  are recorded once, in the workflow's own `env:` block, which both the clone
-  step and the report read (`.github/scripts/check_pin_currency.sh`); the
-  report's own fixtures are `.github/scripts/test_check_pin_currency.sh`.
+- `python3 .github/scripts/check_links.py dist` — after a build: fails on a link of the finished site
+  that leads to no page, file or anchor, or that has no name. It takes `--self-test`.
+- The deploy workflow runs on every push to `main` and every PR: the checks above, the Astro build,
+  the deploy. On a PR that changes a generated page it also runs `regenerate.sh` and FAILS unless the
+  committed pages are exactly what the generator writes (`check_drift.sh`). A PR that changes no
+  generated page runs no generator.
 
 ## Modify this repo
 
 - Hand-authored pages (`start/`, `ideas/`, `work/`, `build/`) are edited here directly, and a
   page's depth (door, why, how) decides its comb (`STYLE.md`).
-- A refresh of the release lock is a regeneration PR: run the generator with
-  `--releases .github/docs-corpus/releases.tsv --refresh-releases` (it resolves the newest
-  release of each documented repository, rewrites the lock with exactly the repositories the
-  run needed, and writes the pages those releases change), and commit both.
-- Generated pages are never edited here: `index.md` projects the charly
-  `README.md`; every other root-level page projects one `*.md` at the umbrella root; `reference/**` projects the pinned charly checkout; `recipes/**`
-  projects the marketplace corpus. Edit the source, then land a regeneration PR
-  here that bumps the pinned charly commit — the pinned umbrella commit, for a
-  narrative change, and the pinned `marketplace` commit, for a corpus change —
-  and carries the regenerated pages.
+- Generated pages are never edited here: `index.md` projects the charly `README.md`; every other
+  root-level page projects one `*.md` at the umbrella root; `reference/**` projects the charly
+  repository; `recipes/**` projects the marketplace corpus. Edit the source. Once it has merged, run
+  `bash .github/docs-corpus/regenerate.sh` and land everything it writes in one PR:
+  when a source moves before that PR merges, run it again.
 - The home page is one of the generated ones — to change the front page, change
   the charly `README.md`.
 

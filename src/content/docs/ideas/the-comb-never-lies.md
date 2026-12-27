@@ -37,18 +37,19 @@ you happened to find, and leaving three paraphrases of it elsewhere, converts a 
 an invisible one. The sweep is keyed to the claim, in every wording it appears in.
 
 The structural answer to all three is the one this site is built on: **do not write down what can
-be projected.** A copy drifts; a projection cannot. The reference and recipe halves of this site
-are generated from the sources they describe, so the largest surface of the corpus is incapable of
-going stale.
+be projected.** A copy has to be corrected by hand. A projection is written again from its source. The
+reference and recipe halves of this site are generated from the sources they describe, so one run of
+the generator brings the largest part of it up to date.
 
 ## In practice
 
-The mechanism is a regeneration step and a drift gate. In *this* site's repository the
-`deploy.yml` workflow is the sole owner: it checks out the pinned charly checkout, re-emits every
-generated page from its source (`charly docs generate`), and fails if the committed tree differs —
-regeneration on a clean tree must be a no-op. If someone edits a generated page by hand, or changes
-a candy's `description:` without regenerating, the drift gate fails. Staleness becomes a build
-failure rather than a discovery someone makes months later. The commands are named here because
+The mechanism is a generator and a comparison. A change to this site that touches a generated page is
+checked by its `deploy.yml` workflow: it fetches the newest state of every source, writes the generated
+pages again (`charly docs generate`), and fails if the result differs from what was committed. So a
+generated page that someone edited by hand cannot land.
+
+The comparison has a limit: it does not notice by itself that a source has moved on. If someone changes a
+candy's `description:`, its page follows with the next regeneration. The commands are named here because
 the tenet is about how this site stays honest, not because you run them: `charly docs` is an
 out-of-process plugin supplied by the charly project itself, so it is not part of an installed
 `charly`.

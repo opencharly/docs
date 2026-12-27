@@ -6,13 +6,8 @@ coding tool for you and your agents. Published at **[opencharly.ai](https://open
 Built with [Starlight](https://starlight.astro.build/) on Astro, deployed by Cloudflare Pages on
 every push to `main`.
 
-**This repo is standalone.** It is not a submodule of any other repository — `.gitmodules` pins
-only the [marketplace](https://github.com/opencharly/marketplace) corpus, and the
-[charly](https://github.com/opencharly/charly) repository is pinned by a CI-time commit in
-[`deploy.yml`](.github/workflows/deploy.yml), which is the SOLE owner of generation, building and
-publishing: it clones the pinned charly at CI time, builds the charly binary, regenerates the
-generated half of the site with `charly docs generate`, fails if the committed content does not
-match the pinned charly (the drift gate), builds the Astro site and deploys to Cloudflare Pages.
+The site follows its sources: [`deploy.yml`](.github/workflows/deploy.yml) checks and builds what this
+repo holds and publishes it. No other repository's commit is recorded here.
 
 ## Half of this repo is generated
 
@@ -21,19 +16,18 @@ The site has two halves, and they are maintained very differently.
 **Hand-written** — the pages a website needs and a repository does not have:
 
 ```
-src/content/docs/start/            install, quickstart
-src/content/docs/concepts/         candies & boxes, candyboxing, lifecycle, RDD/ADE, schema
-src/content/docs/guides/           authoring a candy, authoring a plugin, the CLI, troubleshooting, virtual machines, Kubernetes, agents
+src/content/docs/start/    install, quickstart
+src/content/docs/build/    your own candy, virtual machines, Kubernetes, plugins, the words
+src/content/docs/work/     agents, the hive, who decides, the CLI, troubleshooting
+src/content/docs/ideas/    why charly works this way
 ```
 
-**Generated** — everything that already exists in the pinned charly checkout, projected rather
-than copied, because a copy drifts and a projection cannot:
+**Generated** — everything that already exists in another opencharly repository, projected rather than
+copied, because a copy drifts:
 
 ```
 src/content/docs/index.md               charly's README.md (the home page)
-src/content/docs/grievances.md          charly's GRIEVANCES.md, verbatim
-src/content/docs/vision.md              charly's VISION.md, verbatim
-src/content/docs/liberation.md          charly's LIBERATION.md, verbatim
+src/content/docs/<name>.md              one page per root document of opencharly/opencharly (VISION.md: vision.md)
 src/content/docs/reference/cli/         one page per command word
 src/content/docs/reference/candy/       every defined candy
 src/content/docs/reference/box/         every defined box
@@ -47,27 +41,20 @@ regeneration overwrites the whole tree.
 
 ## Regenerating
 
-The generated half is produced by `charly docs generate` (served by charly's
-`candy/plugin-docs` runtime plugin) **from the charly commit this repo pins at CI time in
-`deploy.yml`**.
-The deploy workflow runs the regeneration on every main push and every PR, and **fails when the
-committed content does not match the pinned charly** — regeneration on a clean tree is a no-op,
-so a diff means the tree needs a regeneration landing:
-
-1. edit the source in the [charly repo](https://github.com/opencharly/charly) (a candy's
-   `description:`, a skill's prose, the README), which lands through charly's own PR flow;
-2. open a PR here that **bumps the CI-time charly commit in `deploy.yml`** to the merged charly
-   commit and **commits the regenerated pages** — run the generator locally against a charly
-   checkout:
+1. Change the source (a candy's `description:`, a skill, a root document, charly's README) in its own
+   repository and let that change merge.
+2. Here, run the generator. It clones the default branches of all sources and writes the pages. You
+   can run it again at any time:
 
    ```bash
-   cd charly && ../bin/charly docs generate --root . --out ../src/content/docs
+   bash .github/docs-corpus/regenerate.sh
    ```
 
-   (or simply push the pin bump and let this workflow's drift gate list exactly what changed).
+3. Open a pull request with everything it wrote. Because it changes generated pages, the deploy
+   workflow runs the same script for it and fails unless the result is the same.
 
-Hand-written pages (`start/`, `concepts/`, `guides/`) are edited directly in this repo; the
-drift gate keeps proving the generated half still matches the pinned charly.
+A change to a source reaches the site only this way. A pull request that changes only hand-written pages
+runs no generator and needs no regeneration.
 
 The home page is one of the generated ones — it is projected from charly's `README.md`. To
 change the front page, change the README.
