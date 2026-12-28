@@ -39,11 +39,25 @@ async function wrong({ sheet, box }, svg, part) {
   return far / (a.length / 3);
 }
 
+/** Paint over what reaches into the crop from the figures beside this one: it is not part of the drawing. */
+function without_neighbours(a, there, W, H) {
+  const seen = new Uint8Array(W * H), todo = [];
+  const visit = (x, y) => { const i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && !seen[i] && there[i] > 100) { seen[i] = 1; todo.push(i); } };
+  for (let x = 0; x < W; x++) { visit(x, 0); visit(x, H - 1); }
+  for (let y = 0; y < H; y++) { visit(0, y); visit(W - 1, y); }
+  for (const i of todo) { const [x, y] = [i % W, Math.floor(i / W)]; visit(x - 1, y); visit(x + 1, y); visit(x, y - 1); visit(x, y + 1); }
+  const ground = Buffer.from(GROUND.slice(1), 'hex');
+  for (const i of todo) for (let v = -3; v <= 3; v++) for (let u = -3; u <= 3; u++) {
+    const [x, y] = [i % W + u, Math.floor(i / W) + v];
+    if (x >= 0 && y >= 0 && x < W && y < H) ground.copy(a, (y * W + x) * 3);
+  }
+}
+
 /**
  * The worst square of the drawing. An average over the whole figure hides a lost nose. What crops.json
  * says is drawn anew (the shared face, the second wing, some props) is meant to differ and is left out.
  */
-async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] }, svg) {
+async function worst({ sheet, box, face, wing, behind = [], alone, flaw, plain = [], strokes = [] }, svg) {
   const [w, h] = [box[2] - box[0], box[3] - box[1]];
   const k = Math.max(1, Math.round(w / 200)); // the large Charly is looked at in the size of the others
   const [W, H] = [Math.round(w / k), Math.round(h / k)];
@@ -67,14 +81,17 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
     const [xs, ys] = [0, 1].map((odd) => n.filter((_, i) => i % 2 === odd));
     anew.push([Math.min(...xs) - wide, Math.min(...ys) - wide, Math.max(...xs) + wide, Math.max(...ys) + wide]);
   }
-  // The second wing grows out of the back, at the place winged() in trace-brand.py works out.
-  let added = () => false;
+  if (alone) without_neighbours(a, there, W, H);
+  // A wing the sheet leaves out grows out of the back: where "behind" says, or at the place winged() in
+  // trace-brand.py works out.
+  const joints = behind.map(([, sx, sy, tall]) => [sx, sy, tall]);
   if (wing) {
     const [, x1, y1, x2, y2] = face;
     const tall = Math.hypot(x2 - x1, y2 - y1) / 46;
     const [, sx = (x1 + x2) / 2 + Math.sign(x2 - x1) * 17.5 * tall, sy = (y1 + y2) / 2 + 45 * tall] = wing;
-    added = (x, y) => Math.hypot(x * k - sx, y * k - sy) < 58 * tall + 4;
+    joints.push([sx, sy, tall]);
   }
+  const added = (x, y) => joints.some(([sx, sy, tall]) => Math.hypot(x * k - sx, y * k - sy) < 58 * tall + 4);
   // A pixel is wrong if its colour is nowhere within 2 pixels of its place in the other picture: a
   // soft edge that lies a little aside is no fault, a lost line and a stray rim are.
   const missing = (from, to, x, y) => {
@@ -94,7 +111,7 @@ async function worst({ sheet, box, face, wing, flaw, plain = [], strokes = [] },
     for (let v = -3; v <= 3; v++) for (let u = -3; u <= 3; u++) ink ||= Math.max(...at(Math.round(ex / k) + u, Math.round(ey / k) + v)) < 90;
     if (!ink) lost.push(`no eye at ${ex},${ey}`);
   }
-  if (wing) {
+  if (joints.length) {
     let cream = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const c = at(x, y);
@@ -153,6 +170,8 @@ if (process.argv.includes('--self-test')) {
     'an embedded bitmap': [good.replace('</svg>', '<image href="x.png"/></svg>'), 1],
     'a file that is too large': [good + ' '.repeat(MAX_BYTES), 1],
     'the large Charly': [read('hero'), 0, 'hero'],
+    'an expression with a scrap of its neighbour': [read('mood-cool').replace('</svg>', '<ellipse cx="600" cy="1050" rx="50" ry="24" fill="#2A2627"/></svg>'), /differs/, 'mood-cool'],
+    'an expression without its second wing': [read('mood-doubt').replace('</svg>', '<path d="M590 590h238v361h-238Z" fill="#050404"/></svg>'), /second wing/, 'mood-doubt'],
     'the large Charly with one round wing': [read('hero').replace('</svg>', '<ellipse cx="150" cy="650" rx="135" ry="145" fill="#F9EBD7" stroke="#2A2627" stroke-width="14"/></svg>'), 2, 'hero'],
   };
   let bad = 0;

@@ -7,6 +7,9 @@ with the page cream: the sticker edge that keeps Charly's dark lines visible on 
     python3 -m venv /tmp/v && /tmp/v/bin/pip install vtracer==1.1.0 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0
     /tmp/v/bin/python scripts/trace-brand.py [name ...]
 
+"alone" leaves out what reaches into a crop from the figures beside it, and "behind" adds a wing the sheet
+leaves out of a figure whose own face stays.
+
 scripts/check-brand.mjs compares every result with its crop.
 """
 import json, math, re, sys
@@ -148,6 +151,10 @@ def winged(rgb, alpha, spec, scale):
     tall = math.hypot(x2 - x1, y2 - y1) / 46
     side = (1 if x2 > x1 else -1) * (-1 if joint else 1)
     x, y = joint or ((x1 + x2) / 2 + side * 17.5 * tall, (y1 + y2) / 2 + 45 * tall)
+    return add_wing(rgb, alpha, scale, raised, x, y, tall, side)
+
+
+def add_wing(rgb, alpha, scale, raised, x, y, tall, side):
     turn = tall * complex(math.cos(math.radians(raised)), -math.sin(math.radians(raised)))
     img = Image.new("L", alpha.shape[::-1])
     ImageDraw.Draw(img).polygon([((x + side * p.real) * scale, (y + p.imag) * scale) for p in (complex(*q) * turn for q in WING)], fill=255)
@@ -187,11 +194,14 @@ def trace(name, spec):
     lab, n = nd.label(alpha)
     if n:  # specks the sheet's own cut-out left behind
         area = nd.sum(alpha, lab, range(1, n + 1))
-        alpha = np.isin(lab, [i + 1 for i, s in enumerate(area) if s >= 12 * scale * scale])
+        cut = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])) if spec.get("alone") else []  # a neighbour on the sheet
+        alpha = np.isin(lab, [i + 1 for i, s in enumerate(area) if s >= 12 * scale * scale and i + 1 not in cut])
 
     drawn = alpha
     if "wing" in spec:
         alpha = winged(rgb, alpha, spec, scale)
+    for one in spec.get("behind", []):
+        alpha = add_wing(rgb, alpha, scale, *one)
 
     smooth = np.dstack([nd.gaussian_filter(rgb[..., c], scale * 0.5) for c in range(3)])
     grad = sum(nd.gaussian_gradient_magnitude(rgb[..., c], scale * 0.5) for c in range(3))
@@ -269,7 +279,7 @@ def trace(name, spec):
             pal, found = np.vstack([pal, rgb_of(colour)]), [len(pal)]
         here = np.s_[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)]
         part = smooth[here]
-        pale = part.min(-1) > 195
+        pale = part.min(-1) > spec.get("pale", 195)
         same = pale if min(rgb_of(colour)) > 195 else ~pale & (part[..., 0] > 130)
         index[here][same & drawn[here]] = found[0]
     # The shared face replaces the drawn one: take that out first, and keep the thick outline.
@@ -295,7 +305,9 @@ def trace(name, spec):
     limb = nd.binary_opening(dark & ~lines, disc(scale * 1.4))
     lab, n = nd.label(limb)
     limb = np.isin(lab, 1 + np.flatnonzero(nd.mean(light, lab, range(1, n + 1)) > 17)) if n else limb
-    for x0, y0, x1, y1 in spec.get("black", []):  # an area that is all outline colour, such as glasses
+    limb = cleaned(limb, spec.get("limb", 0) * scale * scale)  # where two outlines meet is no limb
+    lines = dark & ~limb
+    for x0, y0, x1, y1 in spec.get("black", []):
         limb[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = False
     lines = dark & ~limb
     img[limb] = BRAND[2]
