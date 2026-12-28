@@ -3,12 +3,12 @@ title: Disposability is the license
 description: A box whose destruction costs nothing can be handed over completely — which is what makes autonomous iteration safe.
 ---
 
-*Check beds are built to be destroyed — which is what lets you and your agents run them without asking.*
+*What is built to be destroyed, every mind in the hive may run without asking.*
 
-> **Every scout brings something home.** Every room is both a test and the recipe for the real
-> thing, so a failed try costs nothing but the lesson in it: learn what went wrong, and build the
-> next one wiser. A failure is information, not an incident to avoid at all costs, and that is
-> what lets the hive be bold and safe at once. Throwaway rooms are the licence to be brave.
+> **Every scout brings something home.** Every chamber is both a test and the recipe for the real
+> thing, so a failed try costs nothing but the lesson in it: learn what went wrong, and build the next
+> one wiser. A failure is information, not an incident to avoid at all costs, and that is what lets
+> the hive be bold and safe at once. Throwaway chambers are the licence to be brave.
 >
 > — [the vision](/vision/)
 
@@ -37,11 +37,10 @@ exactly how an "obviously throwaway" machine turns out to have been someone's st
 Note where the flag lives. It is a property of the **deploy**, not of the image. The same box can
 back a disposable bed and a production deployment; only the deploy that opted in may be destroyed.
 
-The second half of the tenet is about what you do with a failure. A failed run is not an
-incident to be prevented at all costs — it is feedback, and the cheapest possible feedback, since
-the artifact was throwaway by construction. That is what makes autonomous iteration reasonable
-rather than reckless: an agent that can destroy and rebuild freely, but only where a human wrote
-`disposable: true`.
+The second half of the tenet is about what you do with a failure. A failed run is not an incident to
+be prevented at all costs — it is feedback, and the cheapest possible feedback, since the artifact was
+throwaway by construction. That is what makes autonomous iteration reasonable rather than reckless: a
+mind that can destroy and rebuild freely, but only where a keeper wrote `disposable: true`.
 
 ## In practice
 
@@ -75,8 +74,19 @@ box before this destroy-and-rebuild leg.
 Five minutes, and nothing survives it. A verification you can run that freely is one you actually
 run.
 
-## See also
+## Where this stops
 
-- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — what disposability licenses.
+A rebuild brings back what the description says, and nothing more. Data that was written nowhere else is gone. And a
+rebuild takes back nothing that has already left: a message that was sent, a change that was published. Where such a thing
+is at stake, ask its keeper first ([who decides](/work/who-decides/)).
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[Disposable-flag semantics](/recipes/internals/disposable/)** — the authorization rules in full.
-- **[Rebuild beats patch](/ideas/rebuild-beats-patch/)** — the design consequence.
+
+</details>
+
+## Next
+
+[Rebuild beats patch](/ideas/rebuild-beats-patch/): what to do when a box is wrong.

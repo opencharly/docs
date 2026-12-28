@@ -5,18 +5,18 @@ description: When a fresh box costs what a patch costs, patching the wrong desig
 
 *When charly can rebuild a box for the price of a patch, a wrong design starts over.*
 
-> **Free to build new comb.** When a room itself is wrong — the wrong candies, a missing one,
-> pieces that will not fit — the mind builds a fresh room instead of making do. A room is only a
-> description, so building the right one from scratch costs no more than patching the wrong one,
-> and a clean rebuild always beats a workaround.
+> **Free to build new comb.** When a chamber itself is wrong — the wrong candies, a missing one,
+> pieces that will not fit — the mind builds a fresh chamber instead of making do. A chamber is only a
+> description, so building the right one from scratch costs no more than patching the wrong one, and a
+> clean rebuild always beats a workaround.
 >
 > — [the vision](/vision/)
 
 ## The idea
 
-Most workaround culture is an economic response to a real constraint. When rebuilding an
-environment costs an afternoon, patching around a flaw is genuinely the rational choice — and the
-patches accumulate into the thing everyone is afraid to touch.
+Most workaround culture is an economic response to a real constraint. When rebuilding the place you
+work in costs an afternoon, patching around a flaw is genuinely the rational choice — and the patches
+accumulate into the thing everyone is afraid to touch.
 
 Change the cost and the calculus inverts. A box here is a declarative candy list, and a candybox
 is disposable by construction, so building the *right* box costs roughly what patching the wrong
@@ -58,8 +58,19 @@ The scaffolded candy will not pass the gate until it declares what it does and h
 even the quick fix arrives documented and verifiable. That is
 [the schema gate](/ideas/the-schema-comes-first/) doing its job.
 
-## See also
+## Where this stops
 
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why the rebuild is cheap.
+A rebuild is only cheap for what the description contains. Data is in no description: it needs a backup, and not a better
+candy. And where other people rely on something that is running, a rebuild interrupts them, however little it costs you. Its
+keeper decides when ([who decides](/work/who-decides/)).
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[Authoring a candy](/build/authoring-a-candy/)** — the scaffold-to-composed walkthrough.
-- **[One description, any room](/ideas/one-description-any-room/)** — what you are editing.
+
+</details>
+
+## Next
+
+[Reproducible, not merely successful](/ideas/reproducible-not-merely-successful/): why the second run counts.

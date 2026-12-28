@@ -1,35 +1,19 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Charly from '../components/Charly.astro';
 ---
-
 <StarlightPage
   frontmatter={{
-    title: 'Nothing in this cell',
-    description: 'This page is not in the OpenCharly hive.',
+    title: 'This page is not here',
+    description: 'The address leads nowhere.',
     template: 'splash',
     editUrl: false,
     pagefind: false,
     hero: {
-      tagline: "This page isn't in the hive. Let's get you back to a cell that is.",
-      actions: [
-        { text: 'The hive', link: '/', icon: 'right-arrow' },
-        { text: 'Start here', link: '/start/install/', variant: 'minimal' },
-      ],
+      tagline: 'Charly looked. Search finds commands, boxes and words, or go back to the beginning.',
+      actions: [{ text: 'Home', link: '/', icon: 'right-arrow' }],
     },
   }}
 >
-  <div class="oc-plate oc-empty" aria-hidden="true"></div>
-  <p>Use <strong>Search</strong> above to find a command, a recipe card or a guide.</p>
+  <p style="text-align:center"><Charly pose="search" size={220} eager /></p>
 </StarlightPage>
-
-<style>
-  .oc-empty {
-    aspect-ratio: 16 / 6;
-    max-width: 40rem;
-    margin-inline: auto;
-    background:
-      radial-gradient(circle at 20% 30%, #2a313b 0 6px, transparent 7px),
-      radial-gradient(circle at 70% 65%, #3a4350 0 9px, transparent 10px),
-      linear-gradient(90deg, #0a0c0f, #161a20 30%, #0a0c0f 55%, #1d222a 80%, #0a0c0f);
-  }
-</style>

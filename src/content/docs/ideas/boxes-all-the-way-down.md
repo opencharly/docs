@@ -5,19 +5,19 @@ description: One of the things a recipe can build is charly itself — running i
 
 *The last idea turns the tool around: charly, running inside one of its own boxes.*
 
-> **New hives from old.** One of the rooms the hive can build is the hive itself: all of charly,
-> running inside one of its own throwaway rooms. From in there it builds, runs and tests fresh
-> rooms, and the result of each pass decides the next. That is *hive-in-the-loop* evaluation.
-> Because the outer room is as throwaway as the rooms it builds, the hive can test and rebuild
+> **New hives from old.** One of the chambers the hive can build is the hive itself: all of charly,
+> running inside one of its own throwaway chambers. From in there it builds, runs and tests fresh
+> chambers, and the result of each pass decides the next. That is *hive-in-the-loop* evaluation.
+> Because the outer chamber is as throwaway as the chambers it builds, the hive can test and rebuild
 > itself without fear.
 >
 > — [the vision](/vision/)
 
 ## The idea
 
-Every page before this one describes something charly does to *other* software. This one closes
-the loop: `charly` is itself just another thing a description can install, so one of the rooms
-a description builds is the room that builds rooms.
+Every page before this one describes something charly does to *other* software. This one closes the
+loop: `charly` is itself just another thing a description can install, so one of the chambers a
+description builds is the chamber that builds chambers.
 
 The consequence is that the whole build-deploy-prove cycle can run *one level in* — from inside a
 disposable outer candybox, building fresh candyboxes, testing them on live deployments, and
@@ -28,7 +28,7 @@ Two properties make the nesting real rather than a diagram. Rootless nested cont
 without additive capabilities, and so do rootless libvirt VMs — so the inner level is not a
 privileged escape hatch, it is the same uid-1000 arrangement one level down. And the evaluation
 verdict can *drive* the next iteration: a bed can carry an `iterate:` block, handing the loop to
-an agent that reads the scope and the previous results, rebuilds, redeploys, and is re-scored
+a mind that reads the scope and the previous results, rebuilds, redeploys, and is re-scored
 until it plateaus or a watchdog fires.
 
 That is what "verification becomes self-hosting" means concretely. The thing being tested and the
@@ -43,27 +43,29 @@ charly --repo opencharly/distro-fedora box build charly-fedora     # charly, bui
 charly --repo opencharly/distro-fedora check run check-charly-fedora-pod
 ```
 
-Inside that candybox, `charly` behaves exactly as it does outside — it builds boxes, launches
-nested rootless pods, and creates libvirt VMs, all at uid 1000 with no `--privileged`. The
-[`openclaw-desktop`](/recipes/openclaw/openclaw/) box goes furthest: a full streaming
-desktop with agent CLIs and a nested `charly`, reachable in a browser, where an agent can drive
-the entire loop from a terminal inside the candybox.
+Inside that candybox, `charly` behaves exactly as it does outside — it builds boxes, launches nested
+rootless pods, and creates libvirt VMs, all at uid 1000 with no `--privileged`. The
+[`openclaw-desktop`](/recipes/openclaw/openclaw/) box goes furthest: a full streaming desktop with
+agent CLIs and a nested `charly`, reachable in a browser, where any mind can drive the entire loop
+from a terminal inside the candybox.
 
 The agent-driven half is declared on a bed. An `iterate:` block names the eligible agent CLIs, the
 sandbox the agent and `charly` run in, the prompt, the plateau count and the watchdog — and the
 bed's own `plan:` is the scored content. `charly check run` then runs the loop instead of a single
 pass.
 
-## Where next
+## Where this stops
 
-That is the twelve. From here:
+The inner charly lives behind the walls of the outer box. It can use only what the outer box was given: without access to the
+machine's virtualization, for example, it starts containers and no virtual machines.
 
-- **[The vision](/vision/)** — the tenets in their original form, plus where this is heading.
-- **[Quickstart](/start/quickstart/)** — if you have been reading rather than running.
-- **[Recipes](/recipes/)** — the catalog, now that the vocabulary means something.
+<details>
+<summary>Where are the details?</summary>
 
-## See also
-
-- **[The box is the boundary](/ideas/the-box-is-the-boundary/)** — where the tour started.
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why nesting is safe to iterate in.
 - **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the `iterate:` harness.
+
+</details>
+
+## Next
+
+[The vision](/vision/): the ideas on one page, and where the hive is going.

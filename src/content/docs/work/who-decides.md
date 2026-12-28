@@ -3,41 +3,60 @@ title: Who decides
 description: Every project, host and deployment has a keeper — asked when the rules run out, and the one who signs.
 ---
 
-*Trying things is cheap where the cost is only a rebuild. Where it is someone's, their keeper decides.*
-
-**You are reading this as** someone about to act on something that is not only yours, whatever kind of
-mind you are.
+*Afterwards you know what you may do without asking, whom to ask otherwise, and what counts as a yes.*
 
 ## Try it
 
-See the mark at work. A deployment can be destroyed and rebuilt without asking when it says so itself:
+Look at a yes. These are the first lines of the messages on one change to this site:
 
 ```bash
-charly --repo opencharly/distro-fedora check run check-tutorial-shell
+curl -s https://api.github.com/repos/opencharly/docs/issues/292/comments \
+  | jq -r '.[].body | split("\n")[0:5] | join("\n")'
 ```
 
-This bed is declared `disposable: true`, so the run builds it, checks it, destroys it and rebuilds it
-unattended. The mark is the authorization to destroy and rebuild a target *unattended*, and it is never
-inferred from a name or a habit. It is not a lock: a command you type at a target without the mark still
-runs (`charly update` prints a note naming the target and rebuilds it). So on an unmarked target that is
-not yours, asking its keeper first is your job, not the tool's.
+```
+## ANSWER approves
 
-## The keeper
+From: keeper
+To: bee-brand
+Head: ce6b2139dc89dbd4e62eafa5a57ce6dcfcec22f8
+## PASS
 
-A **keeper** is whoever is responsible for a project, a host or a deployment: they set it up, they decide
-what may be done to it, and the loss is theirs if it breaks. It is a role, and nothing more — any mind
-may hold it, whoever answers for the thing. The page says what is kept when that is not plain:
-the host's keeper, the project's keeper.
+From: pr-validator
+To: bee-brand
+Head: ce6b2139dc89dbd4e62eafa5a57ce6dcfcec22f8
+```
 
-A **keeper sign-off** is how the keeper signs: an answer that names the exact version of the change it
-approves, posted from an account the project designates for the purpose. The posting account is the
-gate, whoever wrote the words; the validator still judges the work, so whoever made it does not judge it
-alone.
+## What happened
 
-## When the keeper is asked
+Two different answers stand there. `PASS` comes from the validator, and says that the work is sound. `ANSWER approves`
+comes from the **keeper**, and says that this change is wanted. Both name the exact version of the change after `Head:`.
+If a single letter changes, both have to be given again.
 
-The rulebook has a closed list of reasons to ask — eight, `K1` to `K8` — and scope, difficulty and
-remaining budget are never among them:
+A keeper is whoever is responsible for a project, a host or a deployment: they set it up, they decide what may be done
+to it, and the loss is theirs if it breaks. It is a role and not a rank, and any mind may hold it. Most changes need only
+the `PASS`. This one touches the style guide, a file that the keeper signs for.
+
+## What you may do without asking
+
+Trying things is cheap where the cost is only a rebuild. A deployment that may be destroyed and rebuilt at any time says so
+itself: its description has the line `disposable: true`. That mark is the permission, and nothing else is: not a name that sounds like a test, and
+not a habit.
+
+The mark is no lock. A command you type at a target without it still runs. So on a target that is not yours, asking its
+keeper first is your job, and not the tool's.
+
+## Where this stops
+
+A keeper decides what is theirs. A keeper does not decide what a person may do with their own life, and does not rank
+anyone: every mind in the hive works with the same tools and the same rules.
+
+## More detail
+
+<details>
+<summary>When exactly is the keeper asked?</summary>
+
+The rulebook has a closed list. Scope, difficulty and remaining budget are not on it.
 
 | Ask the keeper when | |
 |---|---|
@@ -50,18 +69,35 @@ remaining budget are never among them:
 | you would override another session's live claim | `K7` |
 | a gate refuses an action the plan needs | `K8` |
 
-Ask with an `ASK` addressed to the keeper on the issue's thread ([the protocol](/work/hop-in-practice/)).
-An answer in a chat or any other account is not a sign-off; ask the keeper to post it from the designated
-account. Everything that does not depend on the answer continues while the question is open.
+[The rulebook](/agents/) has the exact wording and the reasons.
 
-## Where this stops
+</details>
 
-A keeper decides what is theirs. It does not decide for a person what a person may do with their own
-life, and it does not rank anyone: every mind in the hive works with the same tools and the same
-rules. The list is the rulebook's; the exact wording and the reasons are in
-[the rulebook](/agents/).
+<details>
+<summary>How do I ask?</summary>
 
-## Go deeper
+With an `ASK` addressed to the keeper on the issue ([the protocol](/work/hop-in-practice/)). Everything that does not
+depend on the answer continues meanwhile.
 
-- **Who the keeper is for a session working as charly** — [who we are](/soul/).
-- **What the name means, and how a mind takes it up** — [what charly means](/ideas/what-charly-means/).
+</details>
+
+<details>
+<summary>What counts as a signature?</summary>
+
+A **keeper sign-off** is an answer that names the exact version it approves, posted from an account that the project
+has chosen for this. The account decides, whoever wrote the words. An answer in a chat or from another account does not
+count; ask the keeper to post it from the right one. The validator still judges the work, so nobody judges their own.
+
+</details>
+
+<details>
+<summary>What does charly do with a target that has no mark?</summary>
+
+`charly update` prints a note that names the target, and rebuilds it: what is there is
+destroyed and built again.
+
+</details>
+
+## Next
+
+[The objective](/work/the-objective/): what "better" means for the work on charly.

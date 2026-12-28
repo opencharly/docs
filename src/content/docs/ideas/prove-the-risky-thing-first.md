@@ -5,10 +5,10 @@ description: Documentation and code are hypotheses. When being wrong would inval
 
 *The assumption that could sink the plan is proven first, on a live bed.*
 
-> **Scouts fly first.** Before a swarm moves, scouts inspect the new home. Before the hive commits
-> to a plan, the riskiest question — *do these pieces really fit together the way I think?* — is
-> answered by a **spike**: a small, throwaway try in a room built to be thrown away. Only what it
-> taught is kept. Scouts go first so nobody has to *bee* sorry later.
+> **Scouts fly first.** Before a swarm moves, scouts inspect the new home. Before the hive commits to
+> a plan, the riskiest question — *do these pieces really fit together the way I think?* — is answered
+> by a **spike**: a small, throwaway try in a chamber built to be thrown away. Only what it taught is
+> kept. Scouts go first so nobody has to *bee* sorry later.
 >
 > — [the vision](/vision/)
 
@@ -72,8 +72,18 @@ rebuild it and run them all again. The riskiest assumption in that chain is whet
 at the versions they resolve to today, compose and come up together at all. No step you could
 author would answer that; only running it does.
 
-## See also
+## Where this stops
 
-- **[The spec is the test](/ideas/the-spec-is-the-test/)** — RDD's co-equal twin.
-- **[Disposability is the license](/ideas/disposability-is-the-license/)** — why running beds is cheap.
-- **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the bed model in full.
+A spike answers one question, for the versions of that day. It is no substitute for the work or for its checks: it is thrown
+away, and the checks stay and ask again at every run.
+
+<details>
+<summary>Where are the details?</summary>
+
+- **[Check beds and the acceptance gate](/recipes/check/check/beds-and-r10/)** — the whole sequence.
+
+</details>
+
+## Next
+
+[The schema comes first](/ideas/the-schema-comes-first/): why every description has the same form.

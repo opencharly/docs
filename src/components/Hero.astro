@@ -1,108 +1,73 @@
 ---
-// The hive's home page: the main plate, the welcome (title, tagline and actions stay Starlight's,
-// rendered from the generated index.md whose source is charly/README.md), the honeycomb of combs a
-// reader can enter, and the counts, read from the content collection at build time, never typed.
+// The home page: who Charly is, how it works in four steps, and where to go. The 404 page keeps
+// Starlight's own hero.
 import DefaultHero from '@astrojs/starlight/components/Hero.astro';
-import { getCollection } from 'astro:content';
-import { combs, depths, isRecipeCard } from '../hive.mjs';
+import { stages, tagline } from '../hive.mjs';
+import Charly from './Charly.astro';
+import Wordmark from './Wordmark.astro';
 
-const home = Astro.url.pathname === import.meta.env.BASE_URL;
-
-let counts = [];
-if (home) {
-  const docs = await getCollection('docs');
-  const count = (pred) => docs.filter((e) => pred(e.id)).length;
-  counts = [
-    ['Candies', count((id) => id.startsWith('reference/candy/'))],
-    ['Boxes', count((id) => id.startsWith('reference/box/'))],
-    ['Plugins', count((id) => id.startsWith('reference/plugin/'))],
-    ['CLI words', count((id) => id.startsWith('reference/cli/'))],
-    ['Recipe cards', count(isRecipeCard)],
-  ];
-}
+const home = Astro.locals.starlightRoute.id === '';
+const steps = [
+  ['code', 'Describe', 'Write down once what you need: a tool, a service, a whole desktop.'],
+  ['box', 'Build', 'One command turns it into a container or a virtual machine.'],
+  ['check', 'Prove', 'charly tests it in a throwaway copy, so a mistake costs a rebuild and nothing else.'],
+  ['honey', 'Share', 'What works is written down, and the next one starts from there.'],
+];
 ---
-
 {home ? (
-  <div class="oc-home">
-    <figure class="oc-plate oc-main">
-      <img src="/brand/hero.webp" srcset="/brand/hero-400.webp 400w, /brand/hero-640.webp 640w, /brand/hero.webp 826w" sizes="(max-width: 50rem) 100vw, 826px" width="826" height="300" alt="Charly, a cream-and-copper robot, works a blowtorch over a dish at a copper workstation, mountains at sunset behind the window." fetchpriority="high" decoding="async" />
-      <figcaption class="oc-plate__caption oc-hud">A kinder internet</figcaption>
-    </figure>
+  <div class="oc-home not-content">
+    <section class="oc-hero">
+      <div>
+        <h1 id="_top" data-page-title><span class="sr-only">OpenCharly</span><Wordmark width="24rem" /></h1>
+        <p class="oc-hero__line">{tagline}</p>
+        <p class="oc-hero__say">Describe a chamber, the place you work in, once. charly builds it, runs it and tests it, for you and for your hive.</p>
+        <a class="oc-start" href="/start/install/">Start</a>
+      </div>
+      <Charly pose="hero" size={340} eager alt="Charly, a bee with nearly hexagonal wings, hands on hips and quite sure of itself." />
+    </section>
 
-    <div class="oc-welcome">
-      <div class="oc-intro"><DefaultHero /></div>
-      <figure class="oc-plate oc-mascot">
-        <img src="/brand/mascot.webp" width="305" height="291" alt="Charly, the cream-and-copper robot, waves hello." decoding="async" />
-      </figure>
-    </div>
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="oc-steps" role="list">
+        {steps.map(([pose, name, text]) => (
+          <li><Charly pose={pose} size={110} /><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+      <p class="oc-limit">charly only throws away what is marked <code>disposable: true</code>. Everything else is yours to decide.</p>
+    </section>
 
-    <section class="oc-combs" aria-labelledby="oc-combs-title">
-      <p class="oc-hud oc-eyebrow"><span class="oc-hex" aria-hidden="true"></span> Four ways in</p>
-      <h2 id="oc-combs-title">Start with something that works. The reasons come after.</h2>
-      <ul class="oc-hexgrid">
-        {combs.map((comb) => (
-          <li>
-            <a class="oc-cell" href={`/${comb.id}/`}>
-              <img src={`/brand/${comb.art}.webp`} width="190" height="152" alt="" loading="lazy" decoding="async" />
-              <span class="oc-hud oc-cell__depth">{depths[comb.depth]}</span>
-              <strong>{comb.name}</strong>
-              <span class="oc-cell__lead">{comb.lead}</span>
-            </a>
-          </li>
+    <section aria-labelledby="where">
+      <h2 id="where">Where to go</h2>
+      <ul class="oc-ways" role="list">
+        {stages.map((stage) => (
+          <li><a href={`/${stage.id}/`}><Charly pose={stage.art} size={72} /><span><strong>{stage.name}</strong><span>You can {stage.can}</span></span></a></li>
         ))}
       </ul>
     </section>
-
-    <section class="oc-counts" aria-label="The hive in numbers">
-      <p class="oc-hud oc-eyebrow">In the hive · counted at build time</p>
-      <dl>
-        {counts.map(([label, n]) => (
-          <div><dt class="oc-hud">{label}</dt><dd>{n}</dd></div>
-        ))}
-      </dl>
-    </section>
   </div>
 ) : <DefaultHero />}
-
 <style>
-  .oc-home { margin-block-start: 1rem; }
-  .oc-main { max-width: 826px; margin: 0; }
-  .oc-welcome { display: grid; align-items: center; gap: 1.25rem; margin-block: 1.75rem 2.5rem; }
-  .oc-intro { min-width: 0; }
-  .oc-mascot { width: min(60%, 190px); margin: 0 auto; }
-  .oc-intro :global(.hero) { display: block; padding: 0; }
-  .oc-intro :global(.hero .stack) { text-align: start; gap: 1.4rem; }
-  .oc-intro :global(.hero .copy) { align-items: flex-start; gap: 0.8rem; }
-  .oc-intro :global(.hero h1) { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
-  .oc-intro :global(.hero .tagline) { font-family: var(--sl-font); font-size: 1.15rem; color: var(--sl-color-text); line-height: 1.6; }
-  .oc-intro :global(.hero .actions) { justify-content: flex-start; gap: 0.8rem 1.4rem; }
-  .oc-eyebrow { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; color: var(--oc-accent); }
-  .oc-combs { padding-block: 1.75rem 2.25rem; border-block-start: 1px solid var(--sl-color-hairline); }
-  .oc-combs h2 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; }
-  .oc-hexgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
-  .oc-hexgrid li { margin: 0; }
-  .oc-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    height: 100%;
-    padding: 1rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: var(--oc-radius);
-    background: var(--oc-panel);
-    color: var(--sl-color-text);
-    text-decoration: none;
-    transition: border-color 0.2s;
-  }
-  .oc-cell:hover, .oc-cell:focus-visible { border-color: var(--oc-accent); }
-  .oc-cell > img { align-self: center; width: auto; max-width: 70%; height: auto; padding: 0.4rem 0.9rem; background: #000; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
-  .oc-cell__depth { color: var(--oc-accent); font-size: 0.62rem; }
-  .oc-cell strong { font-family: var(--oc-font-display); font-size: 1.05rem; color: var(--sl-color-white); }
-  .oc-cell__lead { color: var(--sl-color-gray-3); font-size: 0.88rem; line-height: 1.5; }
-  .oc-counts { padding-block: 1.5rem 2rem; border-block: 1px solid var(--sl-color-hairline); }
-  .oc-counts dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.6rem; margin: 0.75rem 0 0; }
-  .oc-counts div { padding: 0.7rem 0.85rem; border: 1px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); }
-  .oc-counts dt { color: var(--sl-color-gray-3); font-size: 0.62rem; }
-  .oc-counts dd { margin: 0.2rem 0 0; font-family: var(--oc-font-hud); font-size: 1.6rem; font-weight: 600; color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
-  @media (min-width: 50rem) { .oc-welcome { grid-template-columns: minmax(0, 1fr) 150px; gap: 1.5rem; } .oc-mascot { width: 150px; } }
+  .oc-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; margin-block: 1rem 2.5rem; }
+  .oc-hero { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; }
+  .oc-hero > div { flex: 1 1 20rem; min-width: 0; }
+  h1 { margin: 0; line-height: 1; }
+  .oc-hero__line { margin: 0.6rem 0 0; font-family: var(--sl-font-mono); font-size: clamp(1.15rem, 3vw, 1.6rem); color: var(--sl-color-white); }
+  .oc-hero__say { max-width: 34rem; margin: 1.25rem 0 1.75rem; font-size: var(--sl-text-lg); line-height: 1.6; }
+  .oc-start { display: inline-block; padding: 0.8rem 2.2rem; border: 2px solid var(--oc-charcoal); border-radius: var(--oc-radius); background: var(--oc-honey); color: var(--oc-charcoal); font-weight: 700; font-size: var(--sl-text-lg); text-decoration: none; }
+  .oc-start:hover { background: var(--oc-amber); }
+  h2 { width: fit-content; margin: 0 0 1.5rem; font-size: var(--sl-text-3xl); line-height: 1.2; color: var(--sl-color-white); }
+  h2::after { content: ''; display: block; height: 0.32rem; margin-top: 0.3rem; border-radius: 50% 50% 0.2rem 0.2rem / 100% 100% 0.2rem 0.2rem; background: var(--oc-honey); }
+  .oc-steps, .oc-ways { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .oc-steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .oc-steps h3 { margin: 0.75rem 0 0.25rem; font-size: var(--sl-text-xl); color: var(--sl-color-white); }
+  .oc-steps p { margin: 0; line-height: 1.5; }
+  .oc-limit { margin: 1.5rem 0 0; color: var(--sl-color-gray-3); }
+  .oc-limit code { font-family: var(--sl-font-mono); }
+  .oc-ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .oc-ways a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1rem; border: 2px solid var(--sl-color-hairline); border-radius: var(--oc-radius); background: var(--oc-panel); color: var(--sl-color-text); text-decoration: none; }
+  .oc-ways a:hover { border-color: var(--oc-outline); }
+  .oc-ways strong { display: block; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
+  .oc-ways :global(.oc-charly) { flex: none; width: 4.75rem; }
+  .oc-hero :global(.oc-charly) { transition: transform 0.4s ease; margin-inline: auto; }
+  .oc-hero :global(.oc-charly:hover) { transform: translateY(-8px) rotate(-2deg); }
 </style>

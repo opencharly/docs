@@ -5,9 +5,9 @@ description: What a candy should do is written as a runnable acceptance plan, ba
 
 *Every candy brings its own acceptance plan, and charly runs it against the live deployment.*
 
-> **Taste the honey.** What a good room is gets written down as a runnable acceptance plan, not
-> left to opinion. Checks a machine can run prove what is measurable; for "is it actually right?",
-> a curious mind tastes the live room against the plan and judges.
+> **Taste the honey.** What a good chamber is gets written down as a runnable acceptance plan, not
+> left to opinion. Checks a machine can run prove what is measurable; for "is it actually right?", a
+> curious mind tastes the live chamber against the plan and judges.
 >
 > — [the vision](/vision/)
 
@@ -74,8 +74,19 @@ remaps:
 charly check live <deployment>
 ```
 
-## See also
+## Where this stops
 
-- **[Prove the risky thing first](/ideas/prove-the-risky-thing-first/)** — the co-equal twin.
+A check proves what it asks, and nothing else. All of them can pass while something is broken that nobody wrote a check for.
+When you find such a thing, the check for it belongs in the candy, so that it is found the next time.
+
+<details>
+<summary>Where are the details?</summary>
+
 - **[The verb catalog](/recipes/check/check/verb-catalog/)** — every deterministic probe.
 - **[Live probe verbs](/recipes/check/check/live-probe-verbs/)** — the browser, Wayland, D-Bus, VNC and cluster probes.
+
+</details>
+
+## Next
+
+[Prove the risky thing first](/ideas/prove-the-risky-thing-first/): what to try before you plan.

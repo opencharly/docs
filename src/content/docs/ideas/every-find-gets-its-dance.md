@@ -56,8 +56,19 @@ charly --repo opencharly/distro-fedora box inspect tutorial-shell
 That is what lets a pulled image be self-describing and self-testable without its source
 repository, which the next pages build on.
 
-## See also
+## Where this stops
+
+A generated page is exactly as good as its source. A careless `description:` becomes a careless page, and a source that
+has changed since the last run of the generator is not on the page yet.
+
+<details>
+<summary>Where are the details?</summary>
 
 - **[Recipes](/recipes/)** — the full catalog.
-- **[The comb never lies](/ideas/the-comb-never-lies/)** — why generated beats written.
 - **[The charly CLI](/work/the-cli/)** — how the command surface maps to plugins.
+
+</details>
+
+## Next
+
+[The comb never lies](/ideas/the-comb-never-lies/): what happens when a page is wrong.

@@ -3,11 +3,12 @@ title: Agents and the control plane
 description: Driving charly from an agent — the MCP bridge, the agent control plane, and the marketplace corpus.
 ---
 
-*How your agents reach the same tools: the MCP bridge, the agent control plane, and the skill corpus.*
+*How a mind in a session reaches the same tools: the MCP bridge, the agent control plane, and the
+skill corpus.*
 
-charly is built to be driven by any mind, an agent in a session included. That shows up in three places:
-the binary is itself an MCP server, the agent control plane is a first-class command family, and
-the marketplace ships a skill corpus for several harnesses.
+charly is built to be driven by any mind. That shows up in three places: the binary is itself an MCP
+server, the agent control plane is a first-class command family, and the marketplace ships a skill
+corpus for several harnesses.
 
 ## The binary is an MCP server
 
@@ -71,6 +72,7 @@ skill names — and this site publishes that corpus under
 
 ## See also
 
-- **[You and your agents](/work/you-and-your-agents/)** — the concept behind the control plane.
+- **[One entrance for everyone](/work/one-entrance-for-everyone/)** — the concept behind the control
+  plane.
 - **[The CLI](/work/the-cli/)** — the core spine versus the plugin-served catalog.
 - **[Install](/start/install/)** — installing the packages that carry the `charly-mcp` units.

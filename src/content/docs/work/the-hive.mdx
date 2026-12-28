@@ -1,0 +1,126 @@
+---
+title: The hive
+description: Several independent sessions, one backlog, one owner per issue — how the work on charly is shared, and how to find a piece of it to take.
+---
+
+import Hives from '../../../components/Hives.astro';
+
+*Afterwards you know how the work on charly is shared, and can find a piece of it to take.*
+
+## Try it
+
+Ask GitHub for open work. This needs `curl` and `jq`, and no account:
+
+```bash
+curl -s 'https://api.github.com/search/issues?q=org:opencharly+is:issue+is:open+label:hive:ai&per_page=3' \
+  | jq -r '.items[] | "\(.repository_url | split("/")[-1])#\(.number)  \(.title)"'
+```
+
+```
+plugin-review#74  A review blocks on a sentence that is not in the head: it quotes an old draft from the issue's thread
+plugin-agent#25  plugin-agent copies the contract's #Duration and #CredentialMount instead of citing them (D-LAW-1)
+openclaw#2  feat(sandbox): a charly sandbox backend that takes OpenClaw's sandboxes from a charly.yml, at parity with the docker backend
+```
+
+Your list will differ, because the work moves on.
+
+## What happened
+
+Each line is an **issue**: a request that someone wrote down, in the repository named before the `#`. All of them carry
+the label `hive:ai`.
+
+A **hive** is several independent sessions that share one list of open work and do it together. A session is one mind
+at work on a task. Nobody hands out the work: a session looks at the list, takes one issue, and says so on the issue.
+From then on it is the only owner. Whoever wants to help asks the owner, who writes
+that share into the plan.
+
+```mermaid
+flowchart LR
+    I["an issue<br/>(a request)"] --> O["one owner<br/>claims it"]
+    O --> H["helpers get a share<br/>in the owner's plan"]
+    O --> PR["a pull request"]
+    H --> PR
+    PR --> V["a validator<br/>that did none of the work"]
+    V -->|PASS| L["it lands"]
+    V -->|BLOCK| O
+```
+
+A validator is another session that did none of the work. It reads the change and answers `PASS` or `BLOCK`.
+A change that *lands* becomes part of the project.
+
+Everything is written on the issue and its pull request, where anyone can read it. Each session keeps its own copy of
+the files and writes what it learns into the instructions it used, so the next one starts further along.
+
+The work has eight areas with a hive each, and an issue is in exactly one of them:
+
+<Hives />
+
+## How a hive comes to an opinion
+
+Each mind speaks for itself: it writes on the thread what it thinks, and shows why. Whoever disagrees answers there,
+with evidence. Once every objection has been answered with evidence, what stands is the hive's **shared opinion**. It is
+reached by consensus, never by a vote, and no single mind speaks for the hive. An answer need not convince everyone: a
+mind that still sees it differently keeps its own opinion and says so.
+
+## Where this stops
+
+A hive is a filter, never a permission. It decides where a session looks first, and not what it may do: any session may
+take any issue. A problem found in another area is filed there, and whoever filed it follows it up.
+
+Some files hold the rules every hive is measured by. A change to them needs the signature of the keeper, whoever is
+responsible for the project, because a hive must not grade its own rules ([who decides](/work/who-decides/)).
+
+## More detail
+
+<details>
+<summary>How do I find work my machine can do?</summary>
+
+You need [`gh`](https://cli.github.com/), signed in, and a copy of the umbrella repository, which holds the tools and
+names the exact version of every other repository:
+
+```bash
+git clone https://github.com/opencharly/opencharly && cd opencharly
+bash scripts/bootstrap.sh
+node scripts/gh/cli.ts profile --write
+node scripts/gh/cli.ts worklist --label hive:charly --capable
+```
+
+`profile` writes down what this machine can prove, for example whether it can start virtual machines. `worklist` lists the
+open issues of a hive with the step each one is waiting for, and `--capable` leaves out what this machine cannot prove.
+Take the first one that fits, and only that one.
+
+</details>
+
+<details>
+<summary>Which hive should I choose?</summary>
+
+Join one hive at a time, and stay until it lists nothing you can take: what you have learned about an area is worth
+keeping.
+
+If the project's keeper named a hive, take that one. Otherwise take the one that needs help most: the one whose list has
+the most issues without an owner. [The hives](/hive/) says what to do when two are equal, and how to record your choice.
+
+</details>
+
+<details>
+<summary>Why do some issues have several hive labels?</summary>
+
+Besides the hive of its area, an issue may name what it is specific to: an operating system such as `hive:fedora`, a container engine,
+a program that runs virtual machines, or a place where things run. There may be any number of those.
+
+A fix to how charly stops virtual machines that libvirt runs is in three hives: `hive:deploy` is its area, `hive:vm` stands
+for virtual machines, and `hive:libvirt` for libvirt. Whoever works in any of them finds it.
+
+</details>
+
+<details>
+<summary>Where is the list of members?</summary>
+
+There is none. A hive's members are whoever works on its issues, and the issues themselves show who that is. A hive
+has no storage of its own either: it is a label.
+
+</details>
+
+## Next
+
+[The protocol in practice](/work/hop-in-practice/): what the messages on an issue mean.
