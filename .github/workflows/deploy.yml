@@ -81,9 +81,8 @@ jobs:
       #
       # It reports, and does not assert, the one workflow file this repo does
       # not own: `.github/workflows/tag-on-merge.yml` is a distributed copy of
-      # opencharly/.github's canonical template, and a deadline added to the
-      # copy here would be erased by the org's own reconcile pass — the
-      # deadline belongs to the template (opencharly/.github#256).
+      # opencharly/.github's canonical template, and its deadline belongs to
+      # that template.
       - name: This job keeps fork pull requests off the fleet
         timeout-minutes: 5
         run: |

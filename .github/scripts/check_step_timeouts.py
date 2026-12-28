@@ -14,11 +14,11 @@ on the workflows this repo OWNS.
 
 One file in `.github/workflows/` is not this repo's to fix: `tag-on-merge.yml`
 is a DISTRIBUTED COPY of opencharly/.github's canonical template, installed
-into every repo by that repo's bootstrap and bound back to the template by its
-reconcile script. A deadline added to the copy here would be erased by that
-reconcile pass, and the deadline belongs to the template. The copy is
-therefore REPORTED by this checker, never silently skipped -- and a path named
-explicitly on the command line is always asserted.
+into every repo by that repo's bootstrap. A deadline belongs to the template;
+one added to the copy here makes the copy differ from it, and the org's report
+of the copies names that as drift. The copy is therefore REPORTED by this
+checker, never silently skipped -- and a path named explicitly on the command
+line is always asserted.
 
 NO YAML PARSER, ON PURPOSE. The docs site carries no YAML dependency
 (package.json: astro, starlight, sharp, wrangler), and a check that needs a
@@ -52,17 +52,16 @@ LABEL_KEYS = ("name", "uses", "run")
 # `.github/workflows/tag-on-merge.yml` is a DISTRIBUTED COPY of opencharly/
 # .github's canonical template (`.github/workflows/tag-on-merge-dispatcher.yml`):
 # that repo's `scripts/bootstrap-repo-main.sh` installs the template into every
-# repo, and its `scripts/reconcile-tag-on-merge-callers.sh` binds the copies
-# back to the template (opencharly/.github#192). A deadline added to the COPY
-# here would be erased by that reconcile pass, and the deadline belongs to the
-# TEMPLATE, which is what the org-wide sweep owns (opencharly/.github#256).
+# repo, and its `scripts/reconcile-tag-on-merge-callers.sh` reports each copy
+# that differs from the template and writes none. A deadline belongs to the
+# TEMPLATE; one added to the COPY here is such a difference.
 # The copy is REPORTED, never silently skipped: a skipped surface that says
 # nothing is a gap nobody can see.
 ORG_DISTRIBUTED = {
     ".github/workflows/tag-on-merge.yml": (
         "a distributed copy of opencharly/.github's tag-on-merge-dispatcher.yml; "
-        "its deadline belongs in that template (opencharly/.github#256), and the "
-        "copy-to-template binding is opencharly/.github#192"
+        "its deadline belongs in that template, and the org's report names a copy "
+        "that differs from it"
     ),
 }
 
@@ -638,13 +637,13 @@ jobs:
     expect("a step bound shorter than its job's is fine",
            check_text(live_step_bound) == [], str(check_text(live_step_bound)))
 
-    # The SCOPE. A workflow file the ORG distributes and reconciles is not this
-    # repo's to bound: the deadline belongs to the canonical template, and a
-    # deadline added to the copy would be erased by the org's own reconcile
-    # pass. The copy is therefore REPORTED by the default scan, and the report
-    # must name the file and its owner -- a skip that says nothing is a gap
-    # nobody can see. An EXPLICIT path is still asserted: a caller that points
-    # at a file wants that file checked.
+    # The SCOPE. A workflow file the ORG distributes is not this repo's to
+    # bound: the deadline belongs to the canonical template, and one added to
+    # the copy makes it differ from that template. The copy is therefore
+    # REPORTED by the default scan, and the report must name the file and its
+    # owner -- a skip that says nothing is a gap nobody can see. An EXPLICIT
+    # path is still asserted: a caller that points at a file wants that file
+    # checked.
     org_caller = ROOT / ".github" / "workflows" / "tag-on-merge.yml"
     asserted, notes = partition([org_caller], explicit=False)
     expect("an org-distributed copy is not asserted by the default scan",
