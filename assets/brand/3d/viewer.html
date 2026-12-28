@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charly in 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;--stage:light-dark(#FFD873,#F79400);--disc:light-dark(#F2C250,#DB8000);--bar:light-dark(#FFF9F0,#1C191A);--ink:light-dark(#2A2627,#F9EBD7);--line:light-dark(#2A2627,#F9EBD7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;background:var(--stage);color:#2A2627}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+h1{position:absolute;left:20px;top:16px;margin:0;font-size:clamp(26px,5vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;pointer-events:none}
+#msg{position:absolute;inset:auto 20px 20px;margin:0;text-align:center}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:12px 16px 14px;border-top:2px solid var(--line)}
+footer div{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;color:inherit;background:none;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:#FDB515;color:#2A2627;border-color:#2A2627}
+select{font:inherit;color:inherit;background:var(--bar);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;min-width:190px}select:focus-visible,button:focus-visible{outline:3px solid #8A4B00;outline-offset:2px}
+:root[data-theme=dark] select{font:inherit;color:inherit;background:var(--bar);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;min-width:190px}select:focus-visible,button:focus-visible{outline-color:#fff}
+@media(max-width:600px){button{padding:0 4px}footer{padding:10px 12px 12px}footer div{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}footer #pick{grid-template-columns:44px 1fr 44px 84px}select{min-width:0}}
+</style></head><body>
+<main id="stage"><h1>Charly in 3D</h1><canvas id="c" aria-label="3D model of Charly the bee. Drag to turn, pinch or scroll to zoom."></canvas><p id="msg" role="status">Loading Charly…</p></main>
+<footer><div id="pick" role="group" aria-label="Pose"><button id="prev" aria-label="Previous pose">‹</button><select id="clips" aria-label="Choose a pose"></select><button id="next" aria-label="Next pose">›</button><button id="all" aria-pressed="false">Play all</button></div>
+<div role="group" aria-label="View"><button id="rig" aria-pressed="false">Skeleton</button><button id="turn" aria-pressed="false">Turn</button><button id="play" aria-pressed="true">Motion</button></div></footer>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $ = i => document.getElementById(i), stage = $('stage'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const r = new T.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(10, 1, 1, 160), ctl = new OrbitControls(cam, r.domElement);
+Object.assign(ctl, {enableDamping: true, enablePan: false, maxPolarAngle: 2.2, autoRotateSpeed: 3});
+const disc = new T.Mesh(new T.CircleGeometry(.62, 64), new T.MeshBasicMaterial()); disc.rotation.x = -Math.PI/2; disc.position.y = -.062; disc.scale.y = .8; scene.add(disc);
+let dist = 7;
+function size() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  r.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix();
+  const d = Math.max(3.3, 2.75/cam.aspect)/2/Math.tan(cam.fov*Math.PI/360)+.5;
+  cam.position.sub(ctl.target).setLength(d).add(ctl.target); ctl.minDistance = d*.35; ctl.maxDistance = d*1.6; dist = d;
+}
+ctl.target.set(0, 1.2, 0); cam.position.set(-4, 3, 17);
+new ResizeObserver(size).observe(stage); size();
+const tint = () => disc.material.color.set(getComputedStyle(disc.probe).color);
+disc.probe = document.createElement('i'); disc.probe.style.color = 'var(--disc)'; stage.append(disc.probe);
+new MutationObserver(tint).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', tint); tint();
+const press = (b, on) => b.setAttribute('aria-pressed', on), on = b => b.getAttribute('aria-pressed') === 'true';
+try {
+  const res = await fetch('charly.glb'); if (!res.ok) throw new Error(res.status);
+  const g = await new GLTFLoader().parseAsync(await res.arrayBuffer(), '');
+  // line boil: the ink is redrawn a little differently a few times a second, as on real cels
+  const boil = {value: 0}, looks = [];
+  g.scene.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const m = o.material; if (!looks.includes(m)) looks.push(m);
+    if (m.name === 'Outline' && !m.userData.boil) { m.userData.boil = 1; m.onBeforeCompile = s => { s.uniforms.boil = boil; s.vertexShader = 'uniform float boil;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += .0055*sin(position.yzx*vec3(13., 11., 12.)+position.zxy*7.+boil*vec3(2.1, 3.7, 5.3));'); }; } });
+  scene.add(g.scene);
+  // skeleton view: one tapered bone from each joint to its child, plus a ball at every joint
+  const bones = []; g.scene.traverse(o => o.isBone && o.name !== 'Root' && !/^(Prop|prev)/.test(o.name) && bones.push(o));
+  const links = bones.filter(b => b.parent.isBone && b.parent.name !== 'Root'), paint = c => new T.MeshBasicMaterial({color: c, depthTest: false, transparent: true});
+  const cone = new T.ConeGeometry(.022, 1, 6).translate(0, .5, 0), rod = new T.InstancedMesh(cone, paint('#1257FF'), links.length), ball = new T.InstancedMesh(new T.SphereGeometry(.02, 12, 8), paint('#062A8C'), bones.length);
+  for (const m of [rod, ball]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 10; scene.add(m); } ball.renderOrder = 11;
+  const p = new T.Vector3(), q = new T.Vector3(), up = new T.Vector3(0, 1, 0), Q = new T.Quaternion(), M = new T.Matrix4(), S = new T.Vector3(), one = new T.Vector3(1, 1, 1), none = new T.Quaternion();
+  const drawRig = () => { links.forEach((b, i) => { b.parent.getWorldPosition(p); b.getWorldPosition(q).sub(p); const l = q.length() || 1e-4; rod.setMatrixAt(i, M.compose(p, Q.setFromUnitVectors(up, q.divideScalar(l)), S.set(1, l, 1))); });
+    bones.forEach((b, i) => ball.setMatrixAt(i, M.compose(b.getWorldPosition(p), none, one))); rod.instanceMatrix.needsUpdate = ball.instanceMatrix.needsUpdate = true; };
+  $('rig').onclick = e => { const v = !on(e.target); press(e.target, v); rod.visible = ball.visible = v;
+    for (const m of looks) { m.transparent = v; m.opacity = v ? .4 : 1; m.needsUpdate = true; } };
+  const mix = new T.AnimationMixer(g.scene); let cur;
+  const show = [], props = {}; g.scene.traverse(o => { if (o.isBone && o.name.startsWith('Prop')) props[o.name.slice(4)] = o; });
+  g.scene.traverse(o => { if (props[o.name]) show.push([o, props[o.name]]); });     // props that are folded away are not drawn
+  const wide = {present: [.55, 1.22], telescope: [.42, 1.22], desk: [.1, 1.1]}, label = n => n[0].toUpperCase()+n.slice(1).replace('-', ': ').replace(': charly', ': Charly').replace(': ai', ': AI');
+  const list = $('clips'); list.innerHTML = g.animations.map(a => `<option value="${a.name}">${label(a.name)}</option>`).join('');
+  let since = 0;
+  const go = n => { const a = mix.clipAction(T.AnimationClip.findByName(g.animations, n)); list.value = n; since = 0; if (a === cur) return;
+    if (cur && on($('play'))) { mix.stopAllAction(); a.reset().play(); } else { mix.stopAllAction(); a.reset().setEffectiveWeight(1).play(); mix.update(.35*a.getClip().duration); }
+    cur = a; const [x, z] = wide[n] || [0, 1], off = cam.position.clone().sub(ctl.target).setLength(dist*z); if (n === 'fly') off.setFromSphericalCoords(dist, 1.45, -.75);
+    ctl.target.x = x; cam.position.copy(ctl.target).add(off); };
+  const step = d => { list.selectedIndex = (list.selectedIndex+d+list.length) % list.length; go(list.value); };
+  list.onchange = () => go(list.value); $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('all').onclick = e => { press(e.target, !on(e.target)); since = 0; if (on(e.target)) press($('play'), true); };
+  $('turn').onclick = e => { const v = !on(e.target); press(e.target, v); };
+  $('play').onclick = e => press(e.target, !on(e.target));
+  if (calm) press($('play'), false);
+  go('wave'); $('msg').textContent = ''; 
+  let held = 0, boilT = 0; const clock = new T.Clock(), root = g.scene.getObjectByName('Root');
+  r.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), .05); if (on($('play'))) { mix.update(dt); since += dt; if (on($('all')) && since > Math.max(2.4, cur.getClip().duration)) step(1); } for (const [o, b] of show) o.visible = b.scale.x > .01; held += dt; if (held > 1/12) { ctl.autoRotate = on($('turn')); ctl.update(held); held = 0; boilT++; if (on($('play')) && !calm && boilT % 2) boil.value = Math.random()*40; } else { ctl.autoRotate = false; ctl.update(dt); }
+    const k = 1-Math.min(root.position.y, .6)*.6; disc.scale.set(k, k*.8, 1); if (rod.visible) { g.scene.updateMatrixWorld(); drawRig(); } r.render(scene, cam); });
+  window.ready = 1;
+} catch (e) { console.error(e); $('msg').textContent = 'Charly could not be loaded here. Reload the page to try again.'; }
+</script></body></html>
