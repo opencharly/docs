@@ -4,7 +4,7 @@
     pip install numpy scipy scikit-image shapely mapbox_earcut svgpathtools
     python3 scripts/build-charly-3d.py [out.glb]
 
-The face comes from assets/brand/3d/face.svg; every other shape is defined here. The same input gives the same
+The face comes from public/brand/head.svg; every other shape is defined here. The same input gives the same
 file, byte for byte. The look: flat paint, uneven brush lines, 12 held drawings a second; no lights, gradients
 or shadows. Units: 1 is about half of Charly's height. Y is up, Charly faces +Z, and R is Charly's own right (-X)."""
 import sys, re, json, struct
@@ -17,7 +17,7 @@ import mapbox_earcut as earcut
 from svgpathtools import parse_path
 from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent/'assets/brand/3d'
-SVG, OUT = HOME/'face.svg', HOME/'charly.glb'
+SVG, OUT = HOME.parent.parent.parent/'public/brand/head.svg', HOME/'charly.glb'
 V = lambda *a: np.array(a, float)
 HONEY, DARK, BLACK, CREAM, WHITE = '#FDB515', '#2A2627', '#050404', '#F9EBD7', '#FFFFFF'
 LINE = .042                                   # outline thickness
@@ -111,7 +111,7 @@ def zfront(x, y):
     return lo
 # ---------- face, from the brand's own paths ----------
 def face():
-    src = open(SVG).read(); src = src[src.index('<g transform'):]
+    src = open(SVG).read(); src = src[src.rindex('<g transform'):]      # the last group is the face, as trace-brand.py writes it
     P = []
     for m in re.finditer(r'<path d="([^"]+)"([^>]*)>', src):
         a = m[2]; path = parse_path(m[1]); pts = []
@@ -123,6 +123,7 @@ def face():
         else:
             g = make_valid(Polygon(pts)).buffer(w/2, quad_segs=8)
         P.append((g, WHITE if '#FFFFFF' in a else BLACK))
+    if len(P) != 11: sys.exit(f'{SVG}: the face has {len(P)} parts, and 11 are known here')
     # 0 browR 1 browL 2 whiteR 3 pupilR 4 lidR 5 whiteL 6 pupilL 7 lidL 8 nose 9 smile corner 10 mouth
     from shapely import affinity as A
     S = .0128
@@ -879,7 +880,7 @@ def main(OUT):
         track(FACE, 'weights', np.array([[f.get('blink', 0)]*2+[f.get(k, 0) for k in SHAPES[2:]] for f in F]).reshape(-1, 1), 'SCALAR', len(SHAPES)); g['animations'].append(A)
     # rest transform of the file = first frame of Idle, so viewers without animation still show Charly standing
     P0 = idle(0)
-    for i, n in enumerate(NAME): g['nodes'][i]['rotation'] = P0.get(n, I).as_quat().tolist(); g['nodes'][i].update(dict(scale=[0, 0, 0]) if n[4:] in PROP else {})
+    for i, n in enumerate(NAME): g['nodes'][i]['rotation'] = P0.get(n, I).as_quat().round(9).tolist(); g['nodes'][i].update(dict(scale=[0, 0, 0]) if n[4:] in PROP else {})
     g['buffers'] = [dict(byteLength=len(buf))]; js = json.dumps(g, separators=(',', ':')).encode(); js += b' '*(-len(js) % 4); buf += b'\0'*(-len(buf) % 4)
     with open(OUT, 'wb') as f:
         f.write(struct.pack('<4sII', b'glTF', 2, 28+len(js)+len(buf))+struct.pack('<I4s', len(js), b'JSON')+js+struct.pack('<I4s', len(buf), b'BIN\0')+buf)

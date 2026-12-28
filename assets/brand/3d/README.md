@@ -10,7 +10,6 @@ lights, gradients or shadows.
 | `charly.blend` | the same model for Blender 5.3 |
 | `poses/<name>.png` | a still of each animation except `rest`, transparent, with a cream edge for dark pages |
 | `viewer.html` | a page that turns the model, plays each animation and shows the skeleton |
-| `face.svg` | Charly's drawn face; the model's face is made from these paths |
 
 None of this is published: the site ships only `public/`.
 
@@ -62,13 +61,16 @@ An animation that belongs in `charly.glb` is a function in `scripts/build-charly
 
 ## Change the model
 
-Scripts write `charly.glb`, `charly.blend` and `poses/`: an edit in one of these is lost. `face.svg`, `viewer.html` and
-this page are edited by hand.
+Scripts write `charly.glb`, `charly.blend` and `poses/`: an edit in one of these is lost. `viewer.html` and this
+page are edited by hand.
 
-- **The face:** edit `face.svg`. Keep its paths in number and order, because the build script finds each part by its
-  place: two brows, the right eye (white, pupil, lid), the left eye (the same three), the nose, the corner of the
-  smile, the smile. A new smile changes `SmileWide` with it. The open mouth of `MouthOpen` is drawn in the build script,
-  so compare the two after a new smile.
+- **The face** is the one of the flat drawings. Draw it in `scripts/trace-brand.py`, where `BROWS`, `OPEN`, `NOSE` and
+  `SMILE` hold its shapes, and run that script as its first lines say, with its own packages. It puts the face on every
+  flat figure, and `scripts/check-brand.mjs` checks them. Then run the four scripts below: the first takes the face from
+  `public/brand/head.svg`. Keep the parts in number and order, because it finds each one by its place: two brows, the
+  right eye (white, pupil, lid), the left eye (the same three), the nose, the corner of the smile, the smile. A new
+  smile changes `SmileWide` with it. The open mouth of `MouthOpen` is drawn in `build-charly-3d.py`, so compare the two
+  after a new smile.
 - **The rest of the model:** edit `scripts/build-charly-3d.py`.
 
 Install once, then run all four from the root of the repository, in this order:
@@ -83,7 +85,8 @@ python3 scripts/build-charly-blend.py     # writes charly.blend and compares its
 CHROME=/usr/bin/google-chrome node scripts/render-charly-poses.mjs      # writes poses/; CHROME is your Chrome
 ```
 
-`charly.glb` and `poses/` come out the same every time. `charly.blend` never does, even without a change.
+`charly.glb` comes out the same every time. `poses/` does too with the same Chrome; another one draws the edges a little
+differently. `charly.blend` never does, even without a change.
 
 The head, the face and the nearly hexagonal wings are what makes this Charly. Change them only when the brand's own
 drawings change.
