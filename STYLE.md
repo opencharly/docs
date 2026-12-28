@@ -58,8 +58,9 @@ back between the shoulders. What a prop covers stays covered; no wing floats bes
 
 - [`opencharly/asset-charly`](https://github.com/opencharly/asset-charly) is the home of the brand: the supplied sheets, every
   pose and expression, the logo, the icons and the 3D model, with the scripts that make and check them. Change a drawing there.
-- `public/brand/` holds copies of the files this site shows, and no others. `node scripts/sync-brand.mjs` brings them up to
-  date, and `node scripts/sync-brand.mjs wave` adds the drawing `wave`.
+- `public/brand/` holds copies of the files this site shows, and no others. `node scripts/sync-brand.mjs` overwrites
+  them with the current originals, and `node scripts/sync-brand.mjs wave` adds the drawing `wave`, for a page to show as
+  `<img src="/brand/wave.svg" alt="">`.
 - `scripts/check-brand.mjs` fails on a copy that was edited here, and on one that no page shows.
 - Every pose and every expression in `asset-charly` is there to use. The site uses one per stage. On a lesson, *Try it* and *Where this
   stops* have a small one. Everywhere else, no picture is better than one that says nothing.
