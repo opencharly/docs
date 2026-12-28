@@ -56,13 +56,12 @@ expressions, the files named `mood-…`, show another one, because that is what 
 corners; never round them off and never make them regular. There are two of them, of one size, and both grow out of the
 back between the shoulders. What a prop covers stays covered; no wing floats beside the body to be seen.
 
-- `assets/brand/` keeps all supplied sheets, used or not. They are the originals. Never edit them.
-- `assets/brand/crops.json` names each figure, where it is on its sheet, and what is drawn anew because the sheet
-  has it wrong: the face, a second wing, some props.
-- `scripts/trace-brand.py` traces those figures to `public/brand/*.svg` and adds a cream edge, so that Charly's
-  outline stays visible on a dark page. `scripts/build-brand.mjs` makes the favicons and the social card.
-- `scripts/check-brand.mjs` compares every figure with its original, and looks for the face and the second wing.
-- Every pose and every expression is there to use. The site uses one per stage. On a lesson, *Try it* and *Where this
+- [`opencharly/asset-charly`](https://github.com/opencharly/asset-charly) is the home of the brand: the supplied sheets, every
+  pose and expression, the logo, the icons and the 3D model, with the scripts that make and check them. Change a drawing there.
+- `public/brand/` holds copies of the files this site shows, and no others. `node scripts/sync-brand.mjs` brings them up to
+  date, and `node scripts/sync-brand.mjs wave` adds the drawing `wave`.
+- `scripts/check-brand.mjs` fails on a copy that was edited here, and on one that no page shows.
+- Every pose and every expression in `asset-charly` is there to use. The site uses one per stage. On a lesson, *Try it* and *Where this
   stops* have a small one. Everywhere else, no picture is better than one that says nothing.
 - The logo is the supplied lettering with its honey underline. It takes the text colour of the theme.
 - Of the hive icons, only the eight without another project's logo are used.
