@@ -23,9 +23,11 @@ src/content/docs/ideas/    why charly works this way
 ```
 
 [`src/hive.mjs`](src/hive.mjs) puts them in reading order, and [`STYLE.md`](STYLE.md) is the standard for
-how a page teaches and how the site looks. The brand originals are in [`assets/brand/`](assets/brand/).
+how a page teaches and how the site looks. The drawings and icons in `public/brand/` are copies from
+[`opencharly/asset-charly`](https://github.com/opencharly/asset-charly), their home; a check fails on one that differs from its
+listed original.
 
-**Generated** — everything that already exists in another opencharly repository, projected rather than
+**Generated** — every page whose text already exists in another opencharly repository, projected rather than
 copied, because a copy drifts:
 
 ```

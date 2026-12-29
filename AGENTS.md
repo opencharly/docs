@@ -17,7 +17,8 @@ Canonical files:
   `STYLE.md` is the standard for the path, the shape of a page and the look.
 - `src/content/docs/{start,ideas,work,build}/` — hand-authored pages. The directory is a page's
   address; its stage is in `src/hive.mjs`.
-- `assets/brand/` — the supplied brand sheets, and `crops.json`, the figures traced from them.
+- `public/brand/` — copies of the drawings and icons the site shows. Their home is `opencharly/asset-charly`;
+  `scripts/sync-brand.mjs` fetches them and lists them in `scripts/brand.json`.
 - `src/content/docs/index.md`, one page per root document of the umbrella (`soul.md`,
   `hive.md`, …), `reference/**`, `recipes/**` — GENERATED pages (each carries a `DO-NOT-EDIT`
   header).
@@ -42,7 +43,8 @@ Canonical files:
   (the `astro-mermaid` integration draws every fence in the browser) and on a large chunk that is
   not mermaid's engine.
 - `node scripts/check-contrast.mjs` and `node scripts/check-brand.mjs` — the colours of both themes against
-  WCAG AA, and every drawing of Charly against its original. Both take `--self-test`.
+  WCAG AA, and every file in `public/brand/` against its checksum in `scripts/brand.json`. The second also needs a build, because
+  it fails on a file that no page shows. Both take `--self-test`.
 - `node scripts/check-structure.mjs` — after a build: the home page, the label above each title and the buttons to the
   previous and next page follow `src/hive.mjs`. It takes `--self-test`.
 - `python3 .github/scripts/check_dependency_advisories.py` — the
