@@ -60,7 +60,7 @@ back between the shoulders. What a prop covers stays covered; no wing floats bes
   pose and expression, the logo, the icons and the 3D model, with the scripts that make and check them. Change a drawing there.
 - `public/brand/` holds copies of the files this site shows, and no others. `node scripts/sync-brand.mjs` overwrites
   them with the originals, and `node scripts/sync-brand.mjs wave` adds the drawing `wave`, for a page to show as
-  `<img src="/brand/wave.svg" alt="">`.
+  `<img src="/brand/wave.svg" alt="">`. The copies are up to date when the script leaves `git status` as it is.
 - After a build, `node scripts/check-brand.mjs` fails on a copy that is not the listed original, and on one that no page shows.
 - Every pose and every expression in `asset-charly` is there to use. Each stage has its own on this site, and on a
   lesson *Try it* and *Where this stops* have a small one. Everywhere else, no picture is better than one that says nothing.
@@ -85,7 +85,7 @@ back between the shoulders. What a prop covers stays covered; no wing floats bes
 ## Before a change lands
 
 `npm run build`, then `node scripts/check-structure.mjs`, `node scripts/check-contrast.mjs`,
-`node scripts/check-brand.mjs` and `node scripts/check-mermaid.mjs`. Look at the changed pages at
+`node scripts/check-brand.mjs`, `node scripts/check-mermaid.mjs` and `python3 .github/scripts/check_links.py dist`. Look at the changed pages at
 390 and 1440 pixels, in both themes, with the keyboard only and at 200 % zoom. Give each changed lesson to a reader
 who has not seen it, and let them do it.
 

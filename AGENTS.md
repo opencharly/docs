@@ -43,7 +43,8 @@ Canonical files:
   (the `astro-mermaid` integration draws every fence in the browser) and on a large chunk that is
   not mermaid's engine.
 - `node scripts/check-contrast.mjs` and `node scripts/check-brand.mjs` — the colours of both themes against
-  WCAG AA, and every file in `public/brand/` against its checksum in `scripts/brand.json`. Both take `--self-test`.
+  WCAG AA, and every file in `public/brand/` against its checksum in `scripts/brand.json`. The second also needs a build, because
+  it fails on a file that no page shows. Both take `--self-test`.
 - `node scripts/check-structure.mjs` — after a build: the home page, the label above each title and the buttons to the
   previous and next page follow `src/hive.mjs`. It takes `--self-test`.
 - `python3 .github/scripts/check_dependency_advisories.py` — the
