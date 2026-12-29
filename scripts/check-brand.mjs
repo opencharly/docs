@@ -5,13 +5,10 @@
 // unlisted file, and, in a finished build, on a drawing that no page shows.
 //
 //   node scripts/check-brand.mjs              after a build: check every file
-//   node scripts/check-brand.mjs --self-test  prove the check can fail
-import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
-const root = fileURLToPath(new URL('../', import.meta.url));
-const sha = (data) => createHash('sha256').update(data).digest('hex');
+//   node scripts/check-brand.mjs --self-test  prove that this check, and the fetching in sync-brand.mjs, can fail
+import { readdirSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { fetched, root, sha } from './sync-brand.mjs';
 
 /** What is wrong with `files` ({ name: content }), given the list and the names the site shows. */
 function problems(files, list, shown) {
@@ -30,7 +27,7 @@ function used(dir, pattern, found = new Set()) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = `${dir}/${entry.name}`;
     if (entry.isDirectory()) used(path, pattern, found);
-    else if (/\.(html|css|astro)$/.test(entry.name)) for (const m of readFileSync(path, 'utf8').matchAll(pattern)) found.add(m[1]);
+    else for (const m of readFileSync(path, 'utf8').matchAll(pattern)) found.add(m[1]);
   }
   return found;
 }
@@ -51,17 +48,27 @@ if (process.argv.includes('--self-test')) {
     bad += !ok;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}: ${found.join('; ') || 'accepted'}`);
   }
-  process.exit(bad ? 1 : 0);
+  // A brand folder with one drawing and one icon, behind a real address.
+  const folder = { '/drawings/a.svg': 'a', '/icons/b.png': 'b' };
+  const server = createServer(({ url }, answer) => { answer.statusCode = url in folder ? 200 : 404; answer.end(folder[url]); });
+  await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+  const home = `http://127.0.0.1:${server.address().port}`;
+  for (const [what, names, expected] of [
+    ['a drawing and an icon, each from its folder', ['a.svg', 'b.png'], 'a.svg=a, b.png=b'],
+    ['a name that has no original', ['a.svg', 'c.svg'], 'c.svg: 404 Not Found'],
+  ]) {
+    const got = await fetched(names, home).then((files) => Object.entries(files).map((file) => file.join('=')).join(', '), (error) => error.message);
+    bad += got !== expected;
+    console.log(`${got === expected ? 'ok  ' : 'FAIL'} ${what}: ${got}`);
+  }
+  server.close();
+  process.exitCode = bad ? 1 : 0;
+} else {
+  const list = JSON.parse(readFileSync(`${root}scripts/brand.json`, 'utf8'));
+  const files = Object.fromEntries(readdirSync(`${root}public/brand`).map((name) => [name, readFileSync(`${root}public/brand/${name}`)]));
+  const shown = new Set([...used(`${root}dist`, /\/brand\/([\w-]+\.\w+)/g), ...used(`${root}src/components`, /public\/brand\/([\w-]+\.\w+)/g)]);
+  const found = problems(files, list, shown);
+  for (const line of found) console.log(`FAIL ${line}`);
+  console.log(`${Object.keys(list).length} brand files, ${found.length} problems`);
+  process.exitCode = found.length ? 1 : 0;
 }
-
-if (!existsSync(`${root}dist`)) {
-  console.error('No dist/: run `npm run build` first.');
-  process.exit(1);
-}
-const list = JSON.parse(readFileSync(`${root}scripts/brand.json`, 'utf8'));
-const files = Object.fromEntries(readdirSync(`${root}public/brand`).map((name) => [name, readFileSync(`${root}public/brand/${name}`)]));
-const shown = new Set([...used(`${root}dist`, /\/brand\/([\w-]+\.\w+)/g), ...used(`${root}src/components`, /public\/brand\/([\w-]+\.\w+)/g)]);
-const found = problems(files, list, shown);
-for (const line of found) console.log(`FAIL ${line}`);
-console.log(`${Object.keys(list).length} brand files, ${found.length} problems`);
-process.exit(found.length ? 1 : 0);
